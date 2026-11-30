@@ -52,7 +52,7 @@ function setMode(mode) {
   r.dispatchEvent(new window.Event("change", { bubbles: true }));
 }
 
-assert(scripts.join() === "questions.js,learn.js,courses.js,navurl.js,app.js,feedback.js,course-ui.js", `scripts loaded: ${scripts.join(", ")}`);
+assert(scripts.join() === "questions.js,learn.js,courses.js,navurl.js,app.js,feedback.js,videos.js,video-ui.js,course-ui.js", `scripts loaded: ${scripts.join(", ")}`);
 const D = window.CC_QUIZ;
 assert(D && Array.isArray(D.questions), "window.CC_QUIZ defined");
 const QS = D.questions;
@@ -406,6 +406,41 @@ assert(missing.length === 0, `all ${refs.length} image refs exist${missing.lengt
     doc.body.appendChild(holder);
     if (fimg) { fimg.click(); assert(visible($("#lightbox")), "clicking an inline figure opens the lightbox"); $("#lightboxClose").click(); }
     holder.remove();
+  }
+}
+
+// video course ("🎬 קורס וידאו": videos.js from tools/video/build_manifest.py + video-ui.js), on the already-booted page
+console.log("video course");
+{
+  const w = window, all = (w.VIDEO_UI && w.VIDEO_UI.all) || [];
+  const VKEY = `${CFG.storePrefix}_video_v1`;
+  if (!all.length) {
+    assert($$(".vid-entry").every(el => el.style.display === "none"), "no videos: the video entries are hidden");
+  } else {
+    const lv = c => (((w.COURSES || {})[c] || {}).levels || []);
+    assert(w.VIDEO_COURSE.courses.every(c => c.videos.every(v => lv(c.id).some(L => L.id === v.level))), `every one of ${all.length} videos maps to a guided level of its course`);
+    $("#vidEntry").click();
+    assert(visible($("#screen-video")) && visible($("#vidListView")), "header entry opens the video list");
+    assert($$("#vidCourses .vid-row").length === all.length, `video list shows ${all.length} videos`);
+    w.VIDEO_UI.openVideo(all[0].id);
+    const ifr = $("#vidFrame iframe");
+    assert(!!ifr && ifr.getAttribute("src").startsWith("https://www.youtube-nocookie.com/embed/" + all[0].youtube), "youtube id -> youtube-nocookie embed");
+    assert($("#vidPrev").disabled && !$("#vidNext").disabled, "first video: prev disabled, next enabled");
+    $("#vidNext").click();
+    assert($("#vidHead").textContent.includes(all[1].id), "next -> second video");
+    $("#vidWatchBtn").click();
+    const st = JSON.parse(w.localStorage.getItem(VKEY) || "{}");
+    assert(st.watched && st.watched[all[1].id], `watched mark saved in ${VKEY}`);
+    $("#vidLevel").click();
+    assert(visible($("#screen-course")) && visible($("#crsLessonView")), `${all[1].id} -> practice opens its guided lesson`);
+    const lb = $$("#crsLesson .vid-open").map(b => b.dataset.vid);
+    assert(lb.includes(all[1].id), `lesson shows its video button (${lb.join()})`);
+    $(`#crsLesson .vid-open[data-vid="${all[1].id}"]`).click();
+    assert(visible($("#vidPlayView")) && $("#vidBack").textContent.includes("לשיעור"), "lesson button opens the player");
+    $("#vidBack").click();
+    assert(visible($("#crsLessonView")), "back from the player returns to the lesson");
+    w.VIDEO_UI.openVideo(all[0].id); $("#brandHome").click();
+    assert(!visible($("#screen-video")) && visible($("#screen-start")), "brand click from the player goes home");
   }
 }
 
