@@ -37,3 +37,8 @@
 .fp-tbl thead th{color:var(--muted);font-weight:600}
 .fp-tbl tbody tr:last-child>*{border-bottom:none}
 .fp-tbl .mono{font-family:Consolas,monospace;direction:ltr}
+
+/* six-option question (I08 q3): compact options, still >= 24px */
+.fp-q3{display:flex;flex-direction:column;gap:10px;width:100%}
+.fp-q3 .opts{gap:8px}
+.fp-q3 .opt{font-size:25px;padding:6px 14px;gap:12px}

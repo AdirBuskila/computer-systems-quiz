@@ -1,0 +1,57 @@
+/* mips_trace widgets (w_mips_trace.py): code listing with PC highlight, registers, memory, C box, code options. Prefix mt- */
+.mt-code{position:relative;font-family:Consolas,monospace;line-height:1.42em;background:var(--card);border:1px solid var(--line);
+  border-radius:14px;padding:6px 0;color:var(--ink);flex:none;white-space:pre;direction:ltr;text-align:left}
+.mt-ln{position:relative;height:1.42em;padding:0 22px 0 14px}
+.mt-ln>span{position:relative}
+.mt-pc{position:absolute;left:4px;right:4px;top:1px;bottom:1px;border-radius:8px;background:rgba(45,212,191,.22);
+  box-shadow:0 0 0 2px var(--brand) inset}
+.mt-dim{position:absolute;left:4px;right:4px;top:0;bottom:0;border-radius:6px;background:rgba(10,12,24,.66)}
+.mt-lab{display:inline-block;width:3.6em;color:var(--brand2)}
+.mt-op{display:inline-block;width:3em;color:var(--warn)}
+.mt-ar{color:var(--ink)}
+.mt-cm{color:var(--muted);margin-left:.7em}
+.mt-nt{margin-left:.7em;color:var(--brand);font-weight:700}
+.mt-hole{position:absolute;left:calc(3.6em + 14px);right:14px;display:flex;align-items:center;justify-content:center;
+  border:3px dashed var(--warn);border-radius:10px;color:var(--warn);background:rgba(251,191,36,.08);box-sizing:border-box}
+.mt-holet{color:var(--warn)}
+
+.mt-regs{display:grid;gap:10px 26px;align-items:center;flex:none;direction:ltr}
+.mt-ttl{grid-column:1/-1;font-family:"Segoe UI",sans-serif;font-size:24px;color:var(--muted);direction:rtl;text-align:center}
+.mt-reg,.mt-mrow{display:flex;align-items:center;gap:12px;font-family:Consolas,monospace;font-size:30px}
+.mt-rn{color:var(--brand2);min-width:2.1em;text-align:right}
+.mt-nm{font-size:24px;color:var(--muted);min-width:1.2em;font-family:Consolas,monospace}
+.mt-val{position:relative;display:inline-block;min-width:4.6em;height:1.5em;background:var(--card);border:2px solid var(--line);
+  border-radius:10px;box-sizing:border-box}
+.mt-v{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;color:var(--ink);font-weight:700}
+.mt-ring{position:absolute;left:-6px;right:-6px;top:-6px;bottom:-6px;border:4px solid var(--brand);border-radius:13px;
+  box-shadow:0 0 14px rgba(45,212,191,.6)}
+.mt-mem{display:flex;flex-direction:column;gap:8px;flex:none;direction:ltr}
+.mt-ma{color:var(--muted);min-width:3.2em;text-align:right;font-size:26px}
+.mt-ml{font-family:"Segoe UI",sans-serif;font-size:24px;color:var(--muted);min-width:5.4em}
+
+.mt-cbox{font-family:Consolas,monospace;line-height:1.42em;background:var(--card);border:1px solid var(--line);
+  border-left:7px solid var(--brand2);border-radius:14px;padding:8px 24px;flex:none;white-space:pre;color:var(--ink);text-align:left}
+.mt-cbox .mt-ttl{text-align:left;direction:ltr}
+
+.mt-tbl{border-collapse:separate;border-spacing:0;background:var(--card2);border:1px solid var(--line);border-radius:14px;
+  overflow:hidden;font-family:Consolas,monospace;flex:none}
+.mt-tbl th,.mt-tbl td{padding:4px 20px;text-align:center;border-bottom:1px solid var(--line)}
+.mt-tbl thead th{color:var(--muted);font-weight:600;font-family:"Segoe UI",Consolas,sans-serif}
+.mt-tbl tbody tr:last-child>*{border-bottom:none}
+
+.mt-ogrid{display:grid;gap:14px 18px;flex:none;direction:ltr}
+.mt-opt{position:relative;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:6px}
+.mt-opt .mt-code{background:none;border:none}
+.mt-onote{font-family:"Segoe UI",sans-serif;font-size:22px;color:var(--bad);direction:rtl;text-align:center;padding:0 8px 4px}
+.mt-ox{position:absolute;left:0;right:0;top:0;bottom:0;border-radius:14px;background:rgba(251,113,133,.16);box-shadow:0 0 0 3px var(--bad) inset}
+.mt-ohl{position:absolute;left:-5px;right:-5px;top:-5px;bottom:-5px;border-radius:17px;border:4px solid var(--warn)}
+.mt-ook{position:absolute;top:2px;right:12px;font-size:44px;color:var(--ok)}
+
+.mt-ic{font-family:Consolas,monospace;font-size:.92em;background:rgba(255,255,255,.07);border-radius:6px;padding:0 6px;
+  unicode-bidi:isolate;white-space:nowrap}
+.mt-rg{font-family:Consolas,monospace;unicode-bidi:isolate;direction:ltr}
+.mt-row{display:flex;gap:40px;align-items:center;justify-content:center;width:100%}
+.mt-col{display:flex;flex-direction:column;gap:18px;align-items:center}
+.mt-big{font-size:38px;direction:rtl;text-align:center}
+.mt-cap{font-size:28px;color:var(--muted);direction:rtl;text-align:center}
+.mt-lt{unicode-bidi:isolate;white-space:nowrap}
