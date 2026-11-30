@@ -1,0 +1,68 @@
+/* mips_enc widgets (w_mips_enc.py): a 32-bit instruction word with hex digits, nibbles, field bands. Prefix me- */
+.me-tok{font-family:Consolas,monospace;unicode-bidi:isolate;white-space:nowrap}
+.me-word{position:relative;height:232px;flex:none;font-family:Consolas,monospace}
+.me-hex{position:absolute;top:0;height:56px;display:flex;align-items:center;justify-content:center;font-size:42px;
+  font-weight:700;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;box-sizing:border-box}
+.me-ns{position:absolute;left:0;top:64px}
+.me-ns>i{position:absolute;top:0;width:2px;height:58px;background:rgba(255,255,255,.45)}
+.me-band{position:absolute;top:68px;height:50px;border-radius:8px}
+.me-bits{position:absolute;left:0;top:70px}
+.me-bit{position:absolute;top:0;width:26px;height:46px;display:flex;align-items:center;justify-content:center;
+  font-size:31px;color:var(--ink)}
+.me-ring{position:absolute;top:62px;height:62px;box-sizing:border-box;border:4px solid var(--brand);border-radius:12px;
+  box-shadow:0 0 14px rgba(45,212,191,.6)}
+.me-lab{position:absolute;top:124px;height:52px;display:flex;flex-direction:column;align-items:center}
+.me-lab>i{display:block;width:100%;height:12px;box-sizing:border-box;border:3px solid currentColor;border-top:none;border-radius:0 0 8px 8px}
+.me-lab>b{font-family:Consolas,monospace;font-size:27px;font-weight:700;color:currentColor;white-space:nowrap;margin-top:2px}
+.me-val{position:absolute;top:182px;height:44px;display:flex;align-items:center;justify-content:center;font-size:28px;
+  color:var(--ink);white-space:nowrap}
+.me-band.me-c-op{background:rgba(251,113,133,.30)}
+.me-band.me-c-rs{background:rgba(251,191,36,.30)}
+.me-band.me-c-rt{background:rgba(52,211,153,.28)}
+.me-band.me-c-rd{background:rgba(167,139,250,.32)}
+.me-band.me-c-sh{background:rgba(154,160,207,.22)}
+.me-band.me-c-fn{background:rgba(56,189,248,.28)}
+.me-band.me-c-im{background:rgba(56,189,248,.24)}
+.me-band.me-c-tg{background:rgba(45,212,191,.24)}
+.me-lab.me-c-op{color:#fb7185}
+.me-lab.me-c-rs{color:#fbbf24}
+.me-lab.me-c-rt{color:#34d399}
+.me-lab.me-c-rd{color:#a78bfa}
+.me-lab.me-c-sh{color:#9aa0cf}
+.me-lab.me-c-fn,.me-lab.me-c-im{color:#38bdf8}
+.me-lab.me-c-tg{color:#2dd4bf}
+
+/* the three formats */
+.me-fmts{display:flex;flex-direction:column;align-items:flex-end;gap:22px}
+.me-fix{position:relative;height:28px;font-size:22px;color:var(--muted);font-family:Consolas,monospace}
+.me-fix>span{position:absolute;top:0;width:26px;text-align:center}
+.me-frow{display:flex;align-items:center;gap:18px}
+.me-fname{font-size:40px;color:var(--ink);width:40px;text-align:center}
+.me-fbox{position:relative;height:84px}
+.me-fld{position:absolute;top:0;height:84px;box-sizing:border-box;border-radius:10px;border:2px solid rgba(255,255,255,.18);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.me-fld>b{font-family:Consolas,monospace;font-size:28px;color:#fff}
+.me-fld>i{font-style:normal;font-size:22px;color:var(--ink)}
+.me-fld.me-c-op{background:rgba(251,113,133,.30)}
+.me-fld.me-c-rs{background:rgba(251,191,36,.30)}
+.me-fld.me-c-rt{background:rgba(52,211,153,.28)}
+.me-fld.me-c-rd{background:rgba(167,139,250,.32)}
+.me-fld.me-c-sh{background:rgba(154,160,207,.22)}
+.me-fld.me-c-fn{background:rgba(56,189,248,.28)}
+.me-fld.me-c-im{background:rgba(56,189,248,.24)}
+.me-fld.me-c-tg{background:rgba(45,212,191,.24)}
+
+/* an assembly line with role tags under the tokens */
+.me-asm{display:flex;align-items:flex-start;font-family:Consolas,monospace;font-size:50px;color:#fff;flex:none;padding-bottom:44px}
+.me-at{position:relative;margin-inline-start:22px}
+.me-at:first-child{margin-inline-start:0;margin-inline-end:6px;color:var(--brand)}
+.me-gtag{position:absolute;left:50%;top:64px;transform:translateX(-50%);font-style:normal;font-size:28px;font-weight:700;
+  color:#0a0c18;background:var(--warn);border-radius:999px;padding:0 12px;white-space:nowrap}
+
+/* tables + stage helpers */
+.me-tbl{border-collapse:separate;border-spacing:0;font-size:32px;background:var(--card2);border:1px solid var(--line);border-radius:14px;overflow:hidden;direction:rtl}
+.me-tbl th,.me-tbl td{padding:8px 24px;text-align:center;border-bottom:1px solid var(--line)}
+.me-tbl thead th{color:var(--muted);font-weight:600}
+.me-tbl tbody tr:last-child>*{border-bottom:none}
+.me-tbl .mono{font-family:Consolas,monospace;direction:ltr;unicode-bidi:isolate}
+.me-stack{display:flex;flex-direction:column;align-items:center;gap:24px;width:100%}
