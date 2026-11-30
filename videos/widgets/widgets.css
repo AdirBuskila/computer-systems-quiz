@@ -1,0 +1,2 @@
+/* app-wide (loaded into every video of this app): \mathtt{0x40B00000}, \mathtt{C} as upright Consolas, not italic math */
+math [mathvariant="monospace"]{font-family:Consolas,monospace;font-style:normal;text-transform:none}

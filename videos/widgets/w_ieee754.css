@@ -1,0 +1,39 @@
+/* ieee754 widgets (w_ieee754.py): a 32-bit word as hex digits over nibbles, S|E|F bands and labels. Prefix fp- */
+.fp-word{position:relative;height:214px;flex:none;font-family:Consolas,monospace}
+.fp-hex{position:absolute;top:0;height:58px;display:flex;align-items:center;justify-content:center;font-size:46px;
+  font-weight:700;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;box-sizing:border-box}
+.fp-band{position:absolute;left:0;top:70px}
+.fp-band>i{position:absolute;top:0;height:46px;border-radius:8px}
+.fp-s>i{background:rgba(251,113,133,.30)}
+.fp-e>i{background:rgba(251,191,36,.30)}
+.fp-f>i{background:rgba(56,189,248,.26)}
+.fp-nib{position:absolute;left:0;top:70px}
+.fp-bit{position:absolute;top:0;width:24px;height:46px;display:flex;align-items:center;justify-content:center;
+  font-size:30px;color:var(--ink)}
+.fp-ring{position:absolute;top:66px;width:32px;height:54px;box-sizing:border-box;border:4px solid var(--brand);border-radius:10px;
+  box-shadow:0 0 14px rgba(45,212,191,.6)}
+.fp-lab{position:absolute;top:124px;height:56px;display:flex;flex-direction:column;align-items:center}
+.fp-lab>i{display:block;width:100%;height:12px;box-sizing:border-box;border:3px solid currentColor;border-top:none;border-radius:0 0 8px 8px}
+.fp-lab>b{font-family:"Segoe UI",sans-serif;font-size:28px;font-weight:700;color:currentColor;white-space:nowrap;margin-top:4px}
+.fp-lab.fp-s{color:var(--bad)}
+.fp-lab.fp-e{color:var(--warn)}
+.fp-lab.fp-f{color:var(--brand2)}
+.fp-ix{position:absolute;left:0;top:186px;font-size:20px;color:var(--muted)}
+.fp-ix>span{position:absolute;top:0;width:24px;text-align:center}
+
+.fp-split{display:flex;gap:18px;align-items:center;font-family:Consolas,monospace;font-size:34px;flex:none}
+.fp-g{padding:6px 14px;border-radius:10px;color:var(--ink)}
+.fp-g.fp-s{background:rgba(251,113,133,.30)}
+.fp-g.fp-e{background:rgba(251,191,36,.30)}
+.fp-g.fp-f{background:rgba(56,189,248,.26)}
+
+/* stage helpers */
+.fp-stack{display:flex;flex-direction:column;align-items:center;gap:26px;width:100%}
+.fp-big{font-size:42px;direction:ltr;text-align:center}
+.fp-mid{font-size:34px;direction:ltr;text-align:center}
+.fp-cap{font-size:28px;color:var(--muted);direction:rtl;text-align:center}
+.fp-tbl{border-collapse:separate;border-spacing:0;font-size:30px;background:var(--card2);border:1px solid var(--line);border-radius:14px;overflow:hidden;direction:rtl}
+.fp-tbl th,.fp-tbl td{padding:6px 22px;text-align:center;border-bottom:1px solid var(--line)}
+.fp-tbl thead th{color:var(--muted);font-weight:600}
+.fp-tbl tbody tr:last-child>*{border-bottom:none}
+.fp-tbl .mono{font-family:Consolas,monospace;direction:ltr}
