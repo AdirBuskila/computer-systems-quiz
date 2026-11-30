@@ -441,6 +441,20 @@ console.log("video course");
     assert(visible($("#crsLessonView")), "back from the player returns to the lesson");
     w.VIDEO_UI.openVideo(all[0].id); $("#brandHome").click();
     assert(!visible($("#screen-video")) && visible($("#screen-start")), "brand click from the player goes home");
+    // an unpublished entry (no youtube id) in videos.js is ignored: inject one after videos.js loads, deep-link to it
+    {
+      const srcs = [...html.matchAll(/<script src="([^"]+)"/g)].map(m => m[1].split("?")[0]).filter(f => !/^(https?:)?\/\//.test(f));
+      const d2 = new JSDOM(html, { pretendToBeVisual: true, runScripts: "outside-only", url: "http://localhost/index.html?video=ZZZ99", virtualConsole: new VirtualConsole() });
+      const W = d2.window; W.scrollTo = () => {}; W.HTMLElement.prototype.scrollIntoView = () => {}; W.confirm = () => true;
+      W.matchMedia = W.matchMedia || (q => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} }));
+      for (const f of srcs) {
+        if (!fs.existsSync(path.join(ROOT, f))) continue;
+        try { W.eval(fs.readFileSync(path.join(ROOT, f), "utf8")); } catch (e) { /* the check below reports */ }
+        if (f === "videos.js") { const c0 = W.VIDEO_COURSE.courses.find(c => c.videos.length); c0.videos.push({ id: "ZZZ99", level: c0.videos[0].level, title: "unpublished" }); }
+      }
+      assert(W.VIDEO_UI && !W.VIDEO_UI.all.some(v => v.id === "ZZZ99"), "unpublished entry (no youtube id) is ignored by video-ui.js");
+      assert(!W.document.querySelector("#vidPlayView:not(.hidden)") || W.document.querySelector("#screen-video").classList.contains("hidden"), "?video=<unpublished id> does not open the player");
+    }
   }
 }
 

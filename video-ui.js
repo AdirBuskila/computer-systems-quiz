@@ -9,7 +9,9 @@
    Loaded before course-ui.js: it exposes window.VIDEO_UI.lessonButtons(levelId, courseId) for the guided lesson
    screen; jumps to a guided level go through the guided-course UI (window.COURSE_UI or window.COURSE), looked up at click time. */
 (function(){
-  const DATA = window.VIDEO_COURSE && Array.isArray(window.VIDEO_COURSE.courses) ? window.VIDEO_COURSE : { courses: [] };
+  const RAW = window.VIDEO_COURSE && Array.isArray(window.VIDEO_COURSE.courses) ? window.VIDEO_COURSE : { courses: [] };
+  // only published videos (with a YouTube id) are ever shown: an entry without one stays hidden until it is published
+  const DATA = { courses: RAW.courses.map(c => Object.assign({}, c, { videos: (c.videos || []).filter(v => v && v.youtube) })) };
   const screen = document.getElementById("screen-video");
   const ALL = [];                                   // flat, in course order
   DATA.courses.forEach(c => (c.videos || []).forEach(v => ALL.push(Object.assign({ course: c }, v))));

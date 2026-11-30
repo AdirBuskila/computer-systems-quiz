@@ -6,25 +6,181 @@ window.VIDEO_COURSE = {
    "id": "ints",
    "title": "בסיסים, unsigned ומשלים ל-2",
    "icon": "🔢",
-   "videos": []
+   "videos": [
+    {
+     "id": "N01",
+     "level": "C01",
+     "title": "ערך מיקומי והמרה בין בסיסים",
+     "minutes": 6
+    },
+    {
+     "id": "N02",
+     "level": "C02",
+     "title": "קיצור דרך: בסיסים שהם חזקות",
+     "minutes": 6
+    },
+    {
+     "id": "N03",
+     "level": "C03",
+     "title": "שברים ושברים מחזוריים",
+     "minutes": 5
+    },
+    {
+     "id": "N04",
+     "level": "C04",
+     "title": "Unsigned: טווח, נקודה קבועה ועיגול"
+    }
+   ]
   },
   {
    "id": "ieee754",
    "title": "נקודה צפה IEEE-754",
    "icon": "🔢",
-   "videos": []
+   "videos": [
+    {
+     "id": "I01",
+     "level": "C01",
+     "title": "מבנה 32 הביטים",
+     "minutes": 6
+    },
+    {
+     "id": "I02",
+     "level": "C02",
+     "title": "פענוח מספר נורמלי",
+     "minutes": 6
+    },
+    {
+     "id": "I03",
+     "level": "C03",
+     "title": "אפס, דנורמלים, אינסוף ו-NaN",
+     "minutes": 6
+    },
+    {
+     "id": "I04",
+     "level": "C04",
+     "title": "קידוד מספר פשוט",
+     "minutes": 6
+    },
+    {
+     "id": "I05",
+     "level": "C05",
+     "title": "שברים מחזוריים ועיגול",
+     "minutes": 6
+    },
+    {
+     "id": "I06",
+     "level": "C06",
+     "title": "מרווחים, יחסים וספירה",
+     "minutes": 6
+    },
+    {
+     "id": "I07",
+     "level": "C07",
+     "title": "חיבור, שגיאת עיגול ודנורמלים",
+     "minutes": 5
+    },
+    {
+     "id": "I08",
+     "level": "C08",
+     "title": "בוס: שאלות מבחן אמיתיות",
+     "minutes": 5
+    }
+   ]
   },
   {
    "id": "boolean",
    "title": "אלגברה בוליאנית ושקילויות",
    "icon": "🧮",
-   "videos": []
+   "videos": [
+    {
+     "id": "B01",
+     "level": "C01",
+     "title": "AND, OR, NOT וטבלת אמת",
+     "minutes": 5
+    },
+    {
+     "id": "B02",
+     "level": "C02",
+     "title": "XOR: ההגדרה והחוקים",
+     "minutes": 5
+    },
+    {
+     "id": "B03",
+     "level": "C03",
+     "title": "דה מורגן, בליעה ופישוט"
+    },
+    {
+     "id": "B04",
+     "level": "C04",
+     "title": "משלים של XOR (XNOR)",
+     "minutes": 4
+    },
+    {
+     "id": "B05",
+     "level": "C05",
+     "title": "בדיקת שקילות והצבה פוסלת",
+     "minutes": 5
+    },
+    {
+     "id": "B06",
+     "level": "C06",
+     "title": "מינטרמים וסכום מכפלות",
+     "minutes": 4
+    },
+    {
+     "id": "B07",
+     "level": "C07",
+     "title": "משוואות ארוכות כמו במבחן",
+     "minutes": 4
+    },
+    {
+     "id": "B08",
+     "level": "C08",
+     "title": "מבחן גמר: שאלות מהמבחנים",
+     "minutes": 4
+    }
+   ]
   },
   {
    "id": "circuits",
    "title": "רכיבי צירוף, מחברים ודלגלגים",
    "icon": "🔌",
-   "videos": []
+   "videos": [
+    {
+     "id": "G01",
+     "level": "C01",
+     "title": "מפענח (Decoder)",
+     "minutes": 4
+    },
+    {
+     "id": "G02",
+     "level": "C02",
+     "title": "מרבב (MUX)",
+     "minutes": 5
+    },
+    {
+     "id": "G03",
+     "level": "C03",
+     "title": "מרבב שכניסותיו קבועים או D",
+     "minutes": 5
+    },
+    {
+     "id": "G04",
+     "level": "C04",
+     "title": "מפענח שמזין מרבב",
+     "minutes": 5
+    },
+    {
+     "id": "G05",
+     "level": "C05",
+     "title": "חצי מחבר, מחבר מלא ומחבר שרשרת"
+    },
+    {
+     "id": "G06",
+     "level": "C06",
+     "title": "מכפל בקבוע מ-HA ומ-FA"
+    }
+   ]
   },
   {
    "id": "mips_enc",
@@ -93,13 +249,87 @@ window.VIDEO_COURSE = {
    "id": "mips_trace",
    "title": "מעקב MIPS ואסמבלי↔C",
    "icon": "🧭",
-   "videos": []
+   "videos": [
+    {
+     "id": "T01",
+     "level": "C01",
+     "title": "קוראים פקודות ועוקבים אחרי אוגרים",
+     "minutes": 5
+    },
+    {
+     "id": "T02",
+     "level": "C02",
+     "title": "חשבון בלי פקודת כפל",
+     "minutes": 4
+    },
+    {
+     "id": "T03",
+     "level": "C03",
+     "title": "השוואה והסתעפות",
+     "minutes": 5
+    },
+    {
+     "id": "T04",
+     "level": "C04",
+     "title": "if ו-else בין C לאסמבלי",
+     "minutes": 4
+    },
+    {
+     "id": "T05",
+     "level": "C05",
+     "title": "לולאות: מעקב וספירה",
+     "minutes": 5
+    },
+    {
+     "id": "T06",
+     "level": "C06",
+     "title": "מערכים ומצביעים",
+     "minutes": 4
+    },
+    {
+     "id": "T07",
+     "level": "C07",
+     "title": "מסכות וביטים",
+     "minutes": 4
+    },
+    {
+     "id": "T08",
+     "level": "C08",
+     "title": "השלמת קוד חסר בלולאה על מערך",
+     "minutes": 4
+    },
+    {
+     "id": "T09",
+     "level": "C09",
+     "title": "בוס: שאלות מבחן אמיתיות",
+     "minutes": 4
+    }
+   ]
   },
   {
    "id": "datapath",
    "title": "נתיב נתונים ובקרה",
    "icon": "🖥️",
-   "videos": []
+   "videos": [
+    {
+     "id": "D01",
+     "level": "C01",
+     "title": "חמשת השלבים של פקודה",
+     "minutes": 5
+    },
+    {
+     "id": "D02",
+     "level": "C02",
+     "title": "פקודה חדשה: אילו שלבים?",
+     "minutes": 5
+    },
+    {
+     "id": "D03",
+     "level": "C03",
+     "title": "רכיבי נתיב הנתונים והמרבבים",
+     "minutes": 6
+    }
+   ]
   }
  ]
 };
