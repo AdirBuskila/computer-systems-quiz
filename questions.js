@@ -141,11 +141,18 @@ window.CC_QUIZ = {
     "label": "אסמבלי MIPS ותרגום ל-C"
    }
   ],
-  "title": "מבוא למערכות מחשב",
+  "title": "מסיליקון לשפה עילית",
   "accent": "#94a3b8",
   "accent2": "#7c3aed",
   "storePrefix": "computer-systems",
   "needHelp": [
+   {
+    "id": "ints",
+    "titleHe": "בסיסים, unsigned ומשלים ל-2",
+    "icon": "🔢",
+    "topic": "signed_twos_complement",
+    "entryLabelHe": "צריך עזרה בייצוג מספרים שלמים?"
+   },
    {
     "id": "ieee754",
     "titleHe": "נקודה צפה IEEE-754",
@@ -161,6 +168,13 @@ window.CC_QUIZ = {
     "entryLabelHe": "צריך עזרה באלגברה בוליאנית?"
    },
    {
+    "id": "circuits",
+    "titleHe": "רכיבי צירוף, מחברים ודלגלגים",
+    "icon": "🔌",
+    "topic": "decoders_muxes",
+    "entryLabelHe": "צריך עזרה במפענחים, מרבבים ודלגלגים?"
+   },
+   {
     "id": "mips_enc",
     "titleHe": "קידוד פקודות MIPS",
     "icon": "💾",
@@ -173,6 +187,13 @@ window.CC_QUIZ = {
     "icon": "🧭",
     "topic": "mips_assembly_c",
     "entryLabelHe": "צריך עזרה במעקב MIPS ובאסמבלי?"
+   },
+   {
+    "id": "datapath",
+    "titleHe": "נתיב נתונים ובקרה",
+    "icon": "🖥️",
+    "topic": "datapath_control",
+    "entryLabelHe": "צריך עזרה בנתיב הנתונים ובאותות הבקרה?"
    }
   ],
   "counts": {

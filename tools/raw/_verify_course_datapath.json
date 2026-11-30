@@ -1,0 +1,88 @@
+{
+ "answers": {
+  "C01-Q1": {
+   "answer": "a",
+   "note": "all 5"
+  },
+  "C01-Q2": {
+   "answer": "a",
+   "note": "no WB"
+  },
+  "C01-Q3": {
+   "answer": "a",
+   "note": "no Memory"
+  },
+  "C01-Q4": {
+   "answer": "a",
+   "note": "per stated convention"
+  },
+  "C02-Q1": {
+   "answer": "a",
+   "note": "I-type ALU op with GPR write"
+  },
+  "C03-Q1": {
+   "answer": "a",
+   "note": "rt, RegDst=0"
+  },
+  "C03-Q2": {
+   "answer": "a",
+   "note": "immediate"
+  },
+  "C03-Q3": {
+   "answer": "a",
+   "note": "only lw needs 1 (sw/beq X, add 0)"
+  },
+  "C03-Q4": {
+   "answer": "a",
+   "note": "0x24+12=0x30"
+  },
+  "C03-Q5": {
+   "answer": "a",
+   "note": "0x44-8=0x3C"
+  },
+  "C04-Q5": {
+   "answer": "a",
+   "note": "sw: RegDst=X, MemtoReg=X; Branch=Jump=0"
+  },
+  "C05-Q1": {
+   "answer": "a",
+   "note": "equal -> Zero=1, Branch=1 -> PCSrc=1"
+  },
+  "C05-Q2": {
+   "answer": "a",
+   "note": "not taken -> PC+4"
+  },
+  "C05-Q5": {
+   "answer": "a",
+   "note": "bne taken when not equal"
+  },
+  "C05-Q6": {
+   "answer": "a",
+   "note": "j writes no GPR"
+  },
+  "C06-Q1": {
+   "answer": "a",
+   "note": "5+(10-1)=14"
+  },
+  "C06-Q2": {
+   "answer": "a",
+   "note": "max stage 200"
+  },
+  "C06-Q3": {
+   "answer": "a",
+   "note": "800 vs 200 per instr -> ~4x; b (5x) is the naive distractor"
+  },
+  "C06-Q4": {
+   "answer": "a",
+   "note": "5 stages * 200 = 1000 latency; 800 (sum of stage times) is a distractor, defensible only if one ignores pipeline registers/clocking"
+  },
+  "C06-Q5": {
+   "answer": "a",
+   "note": "load-use 1 stall even with forwarding"
+  },
+  "C06-Q6": {
+   "answer": "a",
+   "note": "addi independent ($s1), fills load-use slot; c is legal but keeps stall"
+  }
+ }
+}

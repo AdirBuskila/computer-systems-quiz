@@ -1,0 +1,120 @@
+{
+ "answers": {
+  "C01-Q1": {
+   "answer": "a",
+   "note": "2*16+1*4+3=39"
+  },
+  "C01-Q2": {
+   "answer": "a",
+   "note": "45=27+2*9 -> 1200_3"
+  },
+  "C01-Q3": {
+   "answer": "a",
+   "note": "digit 5 invalid in base 5"
+  },
+  "C01-Q4": {
+   "answer": "a",
+   "note": "6666_7=7^4-1=2400"
+  },
+  "C02-Q1": {
+   "answer": "a",
+   "note": "2=0010,F=1111 -> 101111"
+  },
+  "C02-Q2": {
+   "answer": "a",
+   "note": "111 101 110 -> 1 1110 1110 = 1EE"
+  },
+  "C02-Q3": {
+   "answer": "a",
+   "note": "0.11_2=0.75=0.C_16"
+  },
+  "C02-Q4": {
+   "answer": "a",
+   "note": "pairs 1|20|12 -> 1,6,5 (both =140)"
+  },
+  "C03-Q1": {
+   "answer": "a",
+   "note": "3/4+1/16=13/16"
+  },
+  "C03-Q2": {
+   "answer": "a",
+   "note": "1/4+1/8"
+  },
+  "C03-Q3": {
+   "answer": "a",
+   "note": "21_3=7 over 3^2-1=8 -> 7/8; option c 21/99 is a decimal-thinking distractor (=7/33)"
+  },
+  "C03-Q4": {
+   "answer": "a",
+   "note": "1/5+(3/25)/(1-1/5)=7/20"
+  },
+  "C04-Q1": {
+   "answer": "a",
+   "note": "0..2^8-1"
+  },
+  "C04-Q2": {
+   "answer": "a",
+   "note": "2^9=512<1000<=1023 -> 10"
+  },
+  "C04-Q3": {
+   "answer": "a",
+   "note": "2^5-2^-3. Wording note: options are raw TeX without $..$ delimiters, may render as plain text"
+  },
+  "C04-Q4": {
+   "answer": "a",
+   "note": "4+1+0.5+0.25"
+  },
+  "C05-Q1": {
+   "answer": "a",
+   "note": "251-256=-5"
+  },
+  "C05-Q2": {
+   "answer": "a",
+   "note": "~00100101+1=11011011"
+  },
+  "C05-Q3": {
+   "answer": "a",
+   "note": "-2^5..2^5-1"
+  },
+  "C05-Q4": {
+   "answer": "a",
+   "note": "sign-extend"
+  },
+  "C05-Q5": {
+   "answer": "a",
+   "note": "-(-128) wraps to -128"
+  },
+  "C05-Q6": {
+   "answer": "a",
+   "note": "200-256=-56"
+  },
+  "C06-Q1": {
+   "answer": "a",
+   "note": "[4.2]: -2^3 .. 2^3-2^-2"
+  },
+  "C06-Q2": {
+   "answer": "a",
+   "note": "13.5-16=-2.5"
+  },
+  "C06-Q3": {
+   "answer": "a",
+   "note": "3.25=0011.01 -> invert 1100.10 +0.01 = 1100.11"
+  },
+  "C07-Q1": {
+   "answer": "a",
+   "note": "-16+-16=-32, carry-out but no signed overflow"
+  },
+  "C07-Q2": {
+   "answer": "a",
+   "note": "127+1 overflows; others -1,-2,126"
+  },
+  "C07-Q3": {
+   "answer": "a",
+   "note": "-128-1=-129 overflows; others -127,127,0"
+  },
+  "C07-Q4": {
+   "answer": "a",
+   "note": "unsigned 200+100=300>255; signed -56+100=44"
+  }
+ }
+}

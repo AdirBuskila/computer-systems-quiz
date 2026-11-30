@@ -1533,6 +1533,2141 @@ window.COURSES = {
    }
   ]
  },
+ "circuits": {
+  "levels": [
+   {
+    "id": "C01",
+    "order": 1,
+    "icon": "🔓",
+    "title": "מפענח (Decoder)",
+    "goal": "לדעת איזו יציאה של מפענח דולקת לכל קלט, ולבנות פונקציה כ-OR של יציאות המפענח.",
+    "source": "ai-verified",
+    "boss": false,
+    "lesson": {
+     "html": "\n<p>למפענח <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi><mo>→</mo><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding=\"application/x-tex\">n\\to2^n</annotation></semantics></math></span> יש <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi></mrow><annotation encoding=\"application/x-tex\">n</annotation></semantics></math></span> כניסות ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding=\"application/x-tex\">2^n</annotation></semantics></math></span> יציאות. היציאה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>D</mi><mi>i</mi></msub></mrow><annotation encoding=\"application/x-tex\">D_i</annotation></semantics></math></span> דולקת (<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span>) רק כשהכניסות, כמספר בינארי, שוות <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>i</mi></mrow><annotation encoding=\"application/x-tex\">i</annotation></semantics></math></span>. כל שאר היציאות <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span>.</span></p>\n<p>במפענח <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn><mo>→</mo><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">2\\to4</annotation></semantics></math></span> עם הכניסות <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi></mrow><annotation encoding=\"application/x-tex\">A</annotation></semantics></math></span> (הסיבית השמאלית, MSB) ו-<span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">B</annotation></semantics></math></span>:</span></p>\n<table>\n<thead><tr><th><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">AB</annotation></semantics></math></span></th><th>היציאה הדולקת</th><th>הביטוי</th></tr></thead>\n<tbody>\n<tr><td><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>00</mn></mrow><annotation encoding=\"application/x-tex\">00</annotation></semantics></math></span></td><td><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>D</mi><mn>0</mn></msub></mrow><annotation encoding=\"application/x-tex\">D_0</annotation></semantics></math></span></td><td><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mover accent=\"true\"><mi>A</mi><mo>ˉ</mo></mover><mover accent=\"true\"><mi>B</mi><mo>ˉ</mo></mover></mrow><annotation encoding=\"application/x-tex\">\\bar A\\bar B</annotation></semantics></math></span></td></tr>\n<tr><td><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>01</mn></mrow><annotation encoding=\"application/x-tex\">01</annotation></semantics></math></span></td><td><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>D</mi><mn>1</mn></msub></mrow><annotation encoding=\"application/x-tex\">D_1</annotation></semantics></math></span></td><td><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mover accent=\"true\"><mi>A</mi><mo>ˉ</mo></mover><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">\\bar A B</annotation></semantics></math></span></td></tr>\n<tr><td><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>10</mn></mrow><annotation encoding=\"application/x-tex\">10</annotation></semantics></math></span></td><td><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>D</mi><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">D_2</annotation></semantics></math></span></td><td><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mover accent=\"true\"><mi>B</mi><mo>ˉ</mo></mover></mrow><annotation encoding=\"application/x-tex\">A\\bar B</annotation></semantics></math></span></td></tr>\n<tr><td><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>11</mn></mrow><annotation encoding=\"application/x-tex\">11</annotation></semantics></math></span></td><td><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>D</mi><mn>3</mn></msub></mrow><annotation encoding=\"application/x-tex\">D_3</annotation></semantics></math></span></td><td><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">AB</annotation></semantics></math></span></td></tr>\n</tbody></table>\n<div class=\"lesson-rule\">🔑 כל יציאה של מפענח היא מינטרם. לכן OR של כמה יציאות מממש כל פונקציה: לוקחים את היציאות של המינטרמים שבהם הפונקציה שווה <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span>.</span></div>\n<p><b>כניסת Enable:</b> כש-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>E</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">E=0</annotation></semantics></math></span> כל היציאות <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span>, בלי קשר לכניסות. כש-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>E</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">E=1</annotation></semantics></math></span> המפענח עובד כרגיל.</p>\n<div class=\"lesson-ex\">דוגמה: במפענח <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn><mo>→</mo><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">2\\to4</annotation></semantics></math></span> על <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">AB</annotation></semantics></math></span>, הביטוי <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>D</mi><mn>2</mn></msub><mo>+</mo><msub><mi>D</mi><mn>3</mn></msub></mrow><annotation encoding=\"application/x-tex\">D_2+D_3</annotation></semantics></math></span> שווה <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mover accent=\"true\"><mi>B</mi><mo>ˉ</mo></mover><mo>+</mo><mi>A</mi><mi>B</mi><mo>=</mo><mi>A</mi></mrow><annotation encoding=\"application/x-tex\">A\\bar B+AB=A</annotation></semantics></math></span>.</span></div>\n<div class=\"lesson-trap\">⚠️ <strong>סדר הכניסות.</strong> כש-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi></mrow><annotation encoding=\"application/x-tex\">A</annotation></semantics></math></span> היא ה-MSB, הקלט <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mi>C</mi><mo>=</mo><mn>110</mn></mrow><annotation encoding=\"application/x-tex\">ABC=110</annotation></semantics></math></span> מדליק את <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>D</mi><mn>6</mn></msub></mrow><annotation encoding=\"application/x-tex\">D_6</annotation></semantics></math></span>. מי שקורא את הסיביות הפוך מקבל בטעות <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>D</mi><mn>3</mn></msub></mrow><annotation encoding=\"application/x-tex\">D_3</annotation></semantics></math></span>.</span></div>\n"
+    },
+    "questions": [
+     {
+      "id": "C01-Q1",
+      "question": "למפענח $3\\to8$ נכנסים $ABC=110$ ($A$ היא ה-MSB). איזו יציאה דולקת?",
+      "options": [
+       {
+        "id": "a",
+        "type": "math",
+        "value": "D_6",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>D</mi><mn>6</mn></msub></mrow><annotation encoding=\"application/x-tex\">D_6</annotation></semantics></math></span>"
+       },
+       {
+        "id": "b",
+        "type": "math",
+        "value": "D_3",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>D</mi><mn>3</mn></msub></mrow><annotation encoding=\"application/x-tex\">D_3</annotation></semantics></math></span>"
+       },
+       {
+        "id": "c",
+        "type": "math",
+        "value": "D_2",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>D</mi><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">D_2</annotation></semantics></math></span>"
+       },
+       {
+        "id": "d",
+        "type": "math",
+        "value": "D_4",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>D</mi><mn>4</mn></msub></mrow><annotation encoding=\"application/x-tex\">D_4</annotation></semantics></math></span>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "$[110]_2=6$, ולכן $D_6$. $D_3$ מתקבל מקריאת הסיביות בסדר הפוך ($011$). $D_2$ ו-$D_4$ מתאימים לקלטים $010$ ו-$100$, כלומר רק לחלק מהסיביות הדולקות.",
+      "recap": "הקלט כמספר בינארי הוא מספר היציאה",
+      "questionHtml": "למפענח <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn><mo>→</mo><mn>8</mn></mrow><annotation encoding=\"application/x-tex\">3\\to8</annotation></semantics></math></span> נכנסים <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mi>C</mi><mo>=</mo><mn>110</mn></mrow><annotation encoding=\"application/x-tex\">ABC=110</annotation></semantics></math></span> (<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi></mrow><annotation encoding=\"application/x-tex\">A</annotation></semantics></math></span> היא ה-MSB). איזו יציאה דולקת?",
+      "explanationHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>110</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub><mo>=</mo><mn>6</mn></mrow><annotation encoding=\"application/x-tex\">[110]_2=6</annotation></semantics></math></span>, ולכן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>D</mi><mn>6</mn></msub></mrow><annotation encoding=\"application/x-tex\">D_6</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>D</mi><mn>3</mn></msub></mrow><annotation encoding=\"application/x-tex\">D_3</annotation></semantics></math></span> מתקבל מקריאת הסיביות בסדר הפוך (<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>011</mn></mrow><annotation encoding=\"application/x-tex\">011</annotation></semantics></math></span>). <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>D</mi><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">D_2</annotation></semantics></math></span> ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>D</mi><mn>4</mn></msub></mrow><annotation encoding=\"application/x-tex\">D_4</annotation></semantics></math></span> מתאימים לקלטים <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>010</mn></mrow><annotation encoding=\"application/x-tex\">010</annotation></semantics></math></span> ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>100</mn></mrow><annotation encoding=\"application/x-tex\">100</annotation></semantics></math></span>, כלומר רק לחלק מהסיביות הדולקות.",
+      "recapHtml": "הקלט כמספר בינארי הוא מספר היציאה"
+     },
+     {
+      "id": "C01-Q2",
+      "question": "כמה יציאות יש למפענח עם $4$ כניסות (בלי Enable)?",
+      "options": [
+       {
+        "id": "a",
+        "value": "16",
+        "type": "text",
+        "html": "16"
+       },
+       {
+        "id": "b",
+        "value": "8",
+        "type": "text",
+        "html": "8"
+       },
+       {
+        "id": "c",
+        "value": "4",
+        "type": "text",
+        "html": "4"
+       },
+       {
+        "id": "d",
+        "value": "2",
+        "type": "text",
+        "html": "2"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "$2^4=16$ יציאות, אחת לכל צירוף של $4$ הכניסות. $8$ הוא מספר היציאות של מפענח עם $3$ כניסות.",
+      "recap": "$n$ כניסות: $2^n$ יציאות",
+      "questionHtml": "כמה יציאות יש למפענח עם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">4</annotation></semantics></math></span> כניסות (בלי Enable)?",
+      "explanationHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mn>4</mn></msup><mo>=</mo><mn>16</mn></mrow><annotation encoding=\"application/x-tex\">2^4=16</annotation></semantics></math></span> יציאות, אחת לכל צירוף של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">4</annotation></semantics></math></span> הכניסות. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>8</mn></mrow><annotation encoding=\"application/x-tex\">8</annotation></semantics></math></span> הוא מספר היציאות של מפענח עם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">3</annotation></semantics></math></span> כניסות.",
+      "recapHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi></mrow><annotation encoding=\"application/x-tex\">n</annotation></semantics></math></span> כניסות: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding=\"application/x-tex\">2^n</annotation></semantics></math></span> יציאות"
+     },
+     {
+      "id": "C01-Q3",
+      "question": "במפענח $3\\to8$ על $ABC$ ($A$ היא ה-MSB) מחברים את $D_1, D_2, D_4, D_7$ לשער OR. איזו פונקציה מתקבלת?",
+      "options": [
+       {
+        "id": "a",
+        "type": "math",
+        "value": "A\\oplus B\\oplus C",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mo>⊕</mo><mi>B</mi><mo>⊕</mo><mi>C</mi></mrow><annotation encoding=\"application/x-tex\">A\\oplus B\\oplus C</annotation></semantics></math></span>"
+       },
+       {
+        "id": "b",
+        "type": "math",
+        "value": "\\overline{A\\oplus B\\oplus C}",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mrow class=\"ovl\"><mrow><mi>A</mi><mo>⊕</mo><mi>B</mi><mo>⊕</mo><mi>C</mi></mrow></mrow></mrow><annotation encoding=\"application/x-tex\">\\overline{A\\oplus B\\oplus C}</annotation></semantics></math></span>"
+       },
+       {
+        "id": "c",
+        "type": "math",
+        "value": "A+B+C",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mo>+</mo><mi>B</mi><mo>+</mo><mi>C</mi></mrow><annotation encoding=\"application/x-tex\">A+B+C</annotation></semantics></math></span>"
+       },
+       {
+        "id": "d",
+        "type": "math",
+        "value": "AB+AC+BC",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mo>+</mo><mi>A</mi><mi>C</mi><mo>+</mo><mi>B</mi><mi>C</mi></mrow><annotation encoding=\"application/x-tex\">AB+AC+BC</annotation></semantics></math></span>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "המינטרמים $1, 2, 4, 7$ הם $001, 010, 100, 111$: בכל אחד מספר אי זוגי של אחדות, וזו בדיוק $A\\oplus B\\oplus C$. המשלים שלה מכיל את $0, 3, 5, 6$. $A+B+C$ מכיל את כל המינטרמים מלבד $0$. $AB+AC+BC$ (פונקציית הרוב) מכיל את $3, 5, 6, 7$.",
+      "recap": "OR של יציאות = סכום המינטרמים שלהן",
+      "questionHtml": "במפענח <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn><mo>→</mo><mn>8</mn></mrow><annotation encoding=\"application/x-tex\">3\\to8</annotation></semantics></math></span> על <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mi>C</mi></mrow><annotation encoding=\"application/x-tex\">ABC</annotation></semantics></math></span> (<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi></mrow><annotation encoding=\"application/x-tex\">A</annotation></semantics></math></span> היא ה-MSB) מחברים את <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>D</mi><mn>1</mn></msub><mo separator=\"true\">,</mo><msub><mi>D</mi><mn>2</mn></msub><mo separator=\"true\">,</mo><msub><mi>D</mi><mn>4</mn></msub><mo separator=\"true\">,</mo><msub><mi>D</mi><mn>7</mn></msub></mrow><annotation encoding=\"application/x-tex\">D_1, D_2, D_4, D_7</annotation></semantics></math></span> לשער OR. איזו פונקציה מתקבלת?",
+      "explanationHtml": "המינטרמים <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>4</mn><mo separator=\"true\">,</mo><mn>7</mn></mrow><annotation encoding=\"application/x-tex\">1, 2, 4, 7</annotation></semantics></math></span> הם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>001</mn><mo separator=\"true\">,</mo><mn>010</mn><mo separator=\"true\">,</mo><mn>100</mn><mo separator=\"true\">,</mo><mn>111</mn></mrow><annotation encoding=\"application/x-tex\">001, 010, 100, 111</annotation></semantics></math></span>: בכל אחד מספר אי זוגי של אחדות, וזו בדיוק <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mo>⊕</mo><mi>B</mi><mo>⊕</mo><mi>C</mi></mrow><annotation encoding=\"application/x-tex\">A\\oplus B\\oplus C</annotation></semantics></math></span>. המשלים שלה מכיל את <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn><mo separator=\"true\">,</mo><mn>3</mn><mo separator=\"true\">,</mo><mn>5</mn><mo separator=\"true\">,</mo><mn>6</mn></mrow><annotation encoding=\"application/x-tex\">0, 3, 5, 6</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mo>+</mo><mi>B</mi><mo>+</mo><mi>C</mi></mrow><annotation encoding=\"application/x-tex\">A+B+C</annotation></semantics></math></span> מכיל את כל המינטרמים מלבד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mo>+</mo><mi>A</mi><mi>C</mi><mo>+</mo><mi>B</mi><mi>C</mi></mrow><annotation encoding=\"application/x-tex\">AB+AC+BC</annotation></semantics></math></span> (פונקציית הרוב) מכיל את <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn><mo separator=\"true\">,</mo><mn>5</mn><mo separator=\"true\">,</mo><mn>6</mn><mo separator=\"true\">,</mo><mn>7</mn></mrow><annotation encoding=\"application/x-tex\">3, 5, 6, 7</annotation></semantics></math></span>.</span>",
+      "recapHtml": "OR של יציאות = סכום המינטרמים שלהן"
+     },
+     {
+      "id": "C01-Q4",
+      "question": "במפענח $2\\to4$ על $AB$ ($A$ היא ה-MSB) מגדירים $X=D_1+D_3$. למה שווה $X$?",
+      "options": [
+       {
+        "id": "a",
+        "type": "math",
+        "value": "B",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">B</annotation></semantics></math></span>"
+       },
+       {
+        "id": "b",
+        "type": "math",
+        "value": "A",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi></mrow><annotation encoding=\"application/x-tex\">A</annotation></semantics></math></span>"
+       },
+       {
+        "id": "c",
+        "type": "math",
+        "value": "A\\oplus B",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mo>⊕</mo><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">A\\oplus B</annotation></semantics></math></span>"
+       },
+       {
+        "id": "d",
+        "type": "math",
+        "value": "\\bar A",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mover accent=\"true\"><mi>A</mi><mo>ˉ</mo></mover></mrow><annotation encoding=\"application/x-tex\">\\bar A</annotation></semantics></math></span>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "$D_1+D_3=\\bar AB+AB=B$: אלה בדיוק השורות שבהן $B=1$. $A$ הוא $D_2+D_3$. $A\\oplus B$ הוא $D_1+D_2$. $\\bar A$ הוא $D_0+D_1$.",
+      "recap": "מאחדים מינטרמים שנבדלים במשתנה אחד",
+      "questionHtml": "במפענח <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn><mo>→</mo><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">2\\to4</annotation></semantics></math></span> על <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">AB</annotation></semantics></math></span> (<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi></mrow><annotation encoding=\"application/x-tex\">A</annotation></semantics></math></span> היא ה-MSB) מגדירים <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>X</mi><mo>=</mo><msub><mi>D</mi><mn>1</mn></msub><mo>+</mo><msub><mi>D</mi><mn>3</mn></msub></mrow><annotation encoding=\"application/x-tex\">X=D_1+D_3</annotation></semantics></math></span>. למה שווה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>X</mi></mrow><annotation encoding=\"application/x-tex\">X</annotation></semantics></math></span>?",
+      "explanationHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>D</mi><mn>1</mn></msub><mo>+</mo><msub><mi>D</mi><mn>3</mn></msub><mo>=</mo><mover accent=\"true\"><mi>A</mi><mo>ˉ</mo></mover><mi>B</mi><mo>+</mo><mi>A</mi><mi>B</mi><mo>=</mo><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">D_1+D_3=\\bar AB+AB=B</annotation></semantics></math></span>: אלה בדיוק השורות שבהן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>B</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">B=1</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi></mrow><annotation encoding=\"application/x-tex\">A</annotation></semantics></math></span> הוא <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>D</mi><mn>2</mn></msub><mo>+</mo><msub><mi>D</mi><mn>3</mn></msub></mrow><annotation encoding=\"application/x-tex\">D_2+D_3</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mo>⊕</mo><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">A\\oplus B</annotation></semantics></math></span> הוא <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>D</mi><mn>1</mn></msub><mo>+</mo><msub><mi>D</mi><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">D_1+D_2</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mover accent=\"true\"><mi>A</mi><mo>ˉ</mo></mover></mrow><annotation encoding=\"application/x-tex\">\\bar A</annotation></semantics></math></span> הוא <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>D</mi><mn>0</mn></msub><mo>+</mo><msub><mi>D</mi><mn>1</mn></msub></mrow><annotation encoding=\"application/x-tex\">D_0+D_1</annotation></semantics></math></span>.</span>",
+      "recapHtml": "מאחדים מינטרמים שנבדלים במשתנה אחד"
+     },
+     {
+      "id": "C01-Q5",
+      "question": "למפענח $2\\to4$ עם כניסת Enable נכנסים $E=0$ ו-$AB=11$. מה ביציאות?",
+      "options": [
+       {
+        "id": "a",
+        "value": "כל היציאות $0$",
+        "type": "text",
+        "html": "כל היציאות <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span>"
+       },
+       {
+        "id": "b",
+        "value": "רק $D_3$ דולקת",
+        "type": "text",
+        "html": "רק <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>D</mi><mn>3</mn></msub></mrow><annotation encoding=\"application/x-tex\">D_3</annotation></semantics></math></span> דולקת"
+       },
+       {
+        "id": "c",
+        "value": "רק $D_0$ דולקת",
+        "type": "text",
+        "html": "רק <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>D</mi><mn>0</mn></msub></mrow><annotation encoding=\"application/x-tex\">D_0</annotation></semantics></math></span> דולקת"
+       },
+       {
+        "id": "d",
+        "value": "כל היציאות $1$",
+        "type": "text",
+        "html": "כל היציאות <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "כש-$E=0$ המפענח כבוי וכל היציאות $0$, בלי קשר ל-$AB$. רק $D_3$ הייתה דולקת אילו $E=1$.",
+      "recap": "$E=0$: כל היציאות $0$",
+      "questionHtml": "למפענח <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn><mo>→</mo><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">2\\to4</annotation></semantics></math></span> עם כניסת Enable נכנסים <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>E</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">E=0</annotation></semantics></math></span> ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mo>=</mo><mn>11</mn></mrow><annotation encoding=\"application/x-tex\">AB=11</annotation></semantics></math></span>. מה ביציאות?",
+      "explanationHtml": "כש-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>E</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">E=0</annotation></semantics></math></span> המפענח כבוי וכל היציאות <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span>, בלי קשר ל-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">AB</annotation></semantics></math></span>. רק <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>D</mi><mn>3</mn></msub></mrow><annotation encoding=\"application/x-tex\">D_3</annotation></semantics></math></span> הייתה דולקת אילו <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>E</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">E=1</annotation></semantics></math></span>.</span>",
+      "recapHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>E</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">E=0</annotation></semantics></math></span>: כל היציאות <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span>"
+     }
+    ]
+   },
+   {
+    "id": "C02",
+    "order": 2,
+    "icon": "🔀",
+    "title": "מרבב (MUX)",
+    "goal": "לדעת איזו כניסה מרבב בוחר, לכתוב את המשוואה שלו, ולממש פונקציה במרבב.",
+    "source": "ai-verified",
+    "boss": false,
+    "lesson": {
+     "html": "\n<p>למרבב <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mi>k</mi></msup><mo>:</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">2^k:1</annotation></semantics></math></span> יש <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mi>k</mi></msup></mrow><annotation encoding=\"application/x-tex\">2^k</annotation></semantics></math></span> כניסות נתונים <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>0</mn></msub><mo separator=\"true\">,</mo><msub><mi>I</mi><mn>1</mn></msub><mo separator=\"true\">,</mo><mo>…</mo></mrow><annotation encoding=\"application/x-tex\">I_0, I_1, \\ldots</annotation></semantics></math></span> ועוד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>k</mi></mrow><annotation encoding=\"application/x-tex\">k</annotation></semantics></math></span> קווי בחירה. היציאה שווה לכניסה שמספרה הוא ערך קווי הבחירה כמספר בינארי.</p>\n<div class=\"lesson-formula\">מרבב <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn><mo>:</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">2:1</annotation></semantics></math></span>: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>F</mi><mo>=</mo><mover accent=\"true\"><mi>S</mi><mo>ˉ</mo></mover><mtext> </mtext><msub><mi>I</mi><mn>0</mn></msub><mo>+</mo><mi>S</mi><mtext> </mtext><msub><mi>I</mi><mn>1</mn></msub></mrow><annotation encoding=\"application/x-tex\">F=\\bar S\\,I_0+S\\,I_1</annotation></semantics></math></span></div>\n<div class=\"lesson-formula\">מרבב <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn><mo>:</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">4:1</annotation></semantics></math></span> עם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>S</mi><mn>1</mn></msub><msub><mi>S</mi><mn>0</mn></msub></mrow><annotation encoding=\"application/x-tex\">S_1S_0</annotation></semantics></math></span>: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>F</mi><mo>=</mo><msub><mover accent=\"true\"><mi>S</mi><mo>ˉ</mo></mover><mn>1</mn></msub><msub><mover accent=\"true\"><mi>S</mi><mo>ˉ</mo></mover><mn>0</mn></msub><msub><mi>I</mi><mn>0</mn></msub><mo>+</mo><msub><mover accent=\"true\"><mi>S</mi><mo>ˉ</mo></mover><mn>1</mn></msub><msub><mi>S</mi><mn>0</mn></msub><msub><mi>I</mi><mn>1</mn></msub><mo>+</mo><msub><mi>S</mi><mn>1</mn></msub><msub><mover accent=\"true\"><mi>S</mi><mo>ˉ</mo></mover><mn>0</mn></msub><msub><mi>I</mi><mn>2</mn></msub><mo>+</mo><msub><mi>S</mi><mn>1</mn></msub><msub><mi>S</mi><mn>0</mn></msub><msub><mi>I</mi><mn>3</mn></msub></mrow><annotation encoding=\"application/x-tex\">F=\\bar S_1\\bar S_0 I_0+\\bar S_1 S_0 I_1+S_1\\bar S_0 I_2+S_1 S_0 I_3</annotation></semantics></math></span></div>\n<div class=\"lesson-rule\">🔑 כל מחובר הוא מינטרם של קווי הבחירה כפול הכניסה שהוא בוחר. מרבב עם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>k</mi></mrow><annotation encoding=\"application/x-tex\">k</annotation></semantics></math></span> קווי בחירה מממש כל פונקציה של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>k</mi></mrow><annotation encoding=\"application/x-tex\">k</annotation></semantics></math></span> משתנים: מחברים לקווי הבחירה את המשתנים, ולכל כניסה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mi>i</mi></msub></mrow><annotation encoding=\"application/x-tex\">I_i</annotation></semantics></math></span> את ערך הפונקציה (<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span> או <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span>) בשורה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>i</mi></mrow><annotation encoding=\"application/x-tex\">i</annotation></semantics></math></span> של טבלת האמת.</div>\n<div class=\"lesson-ex\">דוגמה: מרבב <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn><mo>:</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">2:1</annotation></semantics></math></span> עם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>S</mi><mo>=</mo><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">S=B</annotation></semantics></math></span>, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>0</mn></msub><mo>=</mo><mi>A</mi></mrow><annotation encoding=\"application/x-tex\">I_0=A</annotation></semantics></math></span> ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>1</mn></msub><mo>=</mo><mover accent=\"true\"><mi>A</mi><mo>ˉ</mo></mover></mrow><annotation encoding=\"application/x-tex\">I_1=\\bar A</annotation></semantics></math></span>. <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>F</mi><mo>=</mo><mover accent=\"true\"><mi>B</mi><mo>ˉ</mo></mover><mi>A</mi><mo>+</mo><mi>B</mi><mover accent=\"true\"><mi>A</mi><mo>ˉ</mo></mover><mo>=</mo><mi>A</mi><mo>⊕</mo><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">F=\\bar B A+B\\bar A=A\\oplus B</annotation></semantics></math></span>.</span></div>\n<div class=\"lesson-trap\">⚠️ <strong>סדר קווי הבחירה.</strong> <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>S</mi><mn>1</mn></msub></mrow><annotation encoding=\"application/x-tex\">S_1</annotation></semantics></math></span> הוא ה-MSB. עם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>S</mi><mn>1</mn></msub><msub><mi>S</mi><mn>0</mn></msub><mo>=</mo><mn>10</mn></mrow><annotation encoding=\"application/x-tex\">S_1S_0=10</annotation></semantics></math></span> נבחרת <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">I_2</annotation></semantics></math></span>, ולא <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>1</mn></msub></mrow><annotation encoding=\"application/x-tex\">I_1</annotation></semantics></math></span>.</span></div>\n"
+    },
+    "questions": [
+     {
+      "id": "C02-Q1",
+      "question": "במרבב $4:1$ קווי הבחירה הם $S_1S_0=10$. איזו כניסה מגיעה ליציאה?",
+      "options": [
+       {
+        "id": "a",
+        "type": "math",
+        "value": "I_2",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">I_2</annotation></semantics></math></span>"
+       },
+       {
+        "id": "b",
+        "type": "math",
+        "value": "I_1",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>1</mn></msub></mrow><annotation encoding=\"application/x-tex\">I_1</annotation></semantics></math></span>"
+       },
+       {
+        "id": "c",
+        "type": "math",
+        "value": "I_0",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>0</mn></msub></mrow><annotation encoding=\"application/x-tex\">I_0</annotation></semantics></math></span>"
+       },
+       {
+        "id": "d",
+        "type": "math",
+        "value": "I_3",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>3</mn></msub></mrow><annotation encoding=\"application/x-tex\">I_3</annotation></semantics></math></span>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "$[10]_2=2$, ולכן $I_2$. $I_1$ מתקבל מקריאת קווי הבחירה בסדר הפוך.",
+      "recap": "קווי הבחירה כמספר בינארי, $S_1$ הוא ה-MSB",
+      "questionHtml": "במרבב <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn><mo>:</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">4:1</annotation></semantics></math></span> קווי הבחירה הם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>S</mi><mn>1</mn></msub><msub><mi>S</mi><mn>0</mn></msub><mo>=</mo><mn>10</mn></mrow><annotation encoding=\"application/x-tex\">S_1S_0=10</annotation></semantics></math></span>. איזו כניסה מגיעה ליציאה?",
+      "explanationHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>10</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">[10]_2=2</annotation></semantics></math></span>, ולכן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">I_2</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>1</mn></msub></mrow><annotation encoding=\"application/x-tex\">I_1</annotation></semantics></math></span> מתקבל מקריאת קווי הבחירה בסדר הפוך.",
+      "recapHtml": "קווי הבחירה כמספר בינארי, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>S</mi><mn>1</mn></msub></mrow><annotation encoding=\"application/x-tex\">S_1</annotation></semantics></math></span> הוא ה-MSB"
+     },
+     {
+      "id": "C02-Q2",
+      "question": "כמה קווי בחירה יש למרבב $16:1$?",
+      "options": [
+       {
+        "id": "a",
+        "value": "4",
+        "type": "text",
+        "html": "4"
+       },
+       {
+        "id": "b",
+        "value": "16",
+        "type": "text",
+        "html": "16"
+       },
+       {
+        "id": "c",
+        "value": "8",
+        "type": "text",
+        "html": "8"
+       },
+       {
+        "id": "d",
+        "value": "2",
+        "type": "text",
+        "html": "2"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "$2^4=16$, ולכן $4$ קווי בחירה. $16$ הוא מספר כניסות הנתונים, לא מספר קווי הבחירה.",
+      "recap": "$2^k$ כניסות: $k$ קווי בחירה",
+      "questionHtml": "כמה קווי בחירה יש למרבב <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>16</mn><mo>:</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">16:1</annotation></semantics></math></span>?",
+      "explanationHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mn>4</mn></msup><mo>=</mo><mn>16</mn></mrow><annotation encoding=\"application/x-tex\">2^4=16</annotation></semantics></math></span>, ולכן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">4</annotation></semantics></math></span> קווי בחירה. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>16</mn></mrow><annotation encoding=\"application/x-tex\">16</annotation></semantics></math></span> הוא מספר כניסות הנתונים, לא מספר קווי הבחירה.",
+      "recapHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mi>k</mi></msup></mrow><annotation encoding=\"application/x-tex\">2^k</annotation></semantics></math></span> כניסות: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>k</mi></mrow><annotation encoding=\"application/x-tex\">k</annotation></semantics></math></span> קווי בחירה"
+     },
+     {
+      "id": "C02-Q3",
+      "question": "במרבב $2:1$ מחברים $S=A$, $I_0=0$ ו-$I_1=B$. למה שווה היציאה?",
+      "options": [
+       {
+        "id": "a",
+        "type": "math",
+        "value": "AB",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">AB</annotation></semantics></math></span>"
+       },
+       {
+        "id": "b",
+        "type": "math",
+        "value": "A+B",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mo>+</mo><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">A+B</annotation></semantics></math></span>"
+       },
+       {
+        "id": "c",
+        "type": "math",
+        "value": "\\bar A B",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mover accent=\"true\"><mi>A</mi><mo>ˉ</mo></mover><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">\\bar A B</annotation></semantics></math></span>"
+       },
+       {
+        "id": "d",
+        "type": "math",
+        "value": "A\\oplus B",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mo>⊕</mo><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">A\\oplus B</annotation></semantics></math></span>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "$F=\\bar A\\cdot0+A\\cdot B=AB$. $\\bar AB$ מתקבל אם מחליפים בין $I_0$ ל-$I_1$. $A+B$ דורש $I_0=B$ ו-$I_1=1$.",
+      "recap": "$F=\\bar S I_0+S I_1$",
+      "questionHtml": "במרבב <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn><mo>:</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">2:1</annotation></semantics></math></span> מחברים <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>S</mi><mo>=</mo><mi>A</mi></mrow><annotation encoding=\"application/x-tex\">S=A</annotation></semantics></math></span>, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">I_0=0</annotation></semantics></math></span> ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>1</mn></msub><mo>=</mo><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">I_1=B</annotation></semantics></math></span>. למה שווה היציאה?",
+      "explanationHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>F</mi><mo>=</mo><mover accent=\"true\"><mi>A</mi><mo>ˉ</mo></mover><mo>⋅</mo><mn>0</mn><mo>+</mo><mi>A</mi><mo>⋅</mo><mi>B</mi><mo>=</mo><mi>A</mi><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">F=\\bar A\\cdot0+A\\cdot B=AB</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mover accent=\"true\"><mi>A</mi><mo>ˉ</mo></mover><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">\\bar AB</annotation></semantics></math></span> מתקבל אם מחליפים בין <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>0</mn></msub></mrow><annotation encoding=\"application/x-tex\">I_0</annotation></semantics></math></span> ל-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>1</mn></msub></mrow><annotation encoding=\"application/x-tex\">I_1</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mo>+</mo><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">A+B</annotation></semantics></math></span> דורש <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>0</mn></msub><mo>=</mo><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">I_0=B</annotation></semantics></math></span> ו-<span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">I_1=1</annotation></semantics></math></span>.</span>",
+      "recapHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>F</mi><mo>=</mo><mover accent=\"true\"><mi>S</mi><mo>ˉ</mo></mover><msub><mi>I</mi><mn>0</mn></msub><mo>+</mo><mi>S</mi><msub><mi>I</mi><mn>1</mn></msub></mrow><annotation encoding=\"application/x-tex\">F=\\bar S I_0+S I_1</annotation></semantics></math></span>"
+     },
+     {
+      "id": "C02-Q4",
+      "question": "במרבב $4:1$ קווי הבחירה הם $AB$ ($A$ הוא ה-MSB), והכניסות הן $I_0=0$, $I_1=1$, $I_2=1$, $I_3=0$. למה שווה היציאה?",
+      "options": [
+       {
+        "id": "a",
+        "type": "math",
+        "value": "A\\oplus B",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mo>⊕</mo><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">A\\oplus B</annotation></semantics></math></span>"
+       },
+       {
+        "id": "b",
+        "type": "math",
+        "value": "\\overline{A\\oplus B}",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mrow class=\"ovl\"><mrow><mi>A</mi><mo>⊕</mo><mi>B</mi></mrow></mrow></mrow><annotation encoding=\"application/x-tex\">\\overline{A\\oplus B}</annotation></semantics></math></span>"
+       },
+       {
+        "id": "c",
+        "type": "math",
+        "value": "A+B",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mo>+</mo><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">A+B</annotation></semantics></math></span>"
+       },
+       {
+        "id": "d",
+        "type": "math",
+        "value": "AB",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">AB</annotation></semantics></math></span>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "היציאה $1$ רק ב-$AB=01$ וב-$AB=10$: $\\bar AB+A\\bar B=A\\oplus B$. $\\overline{A\\oplus B}$ דורש $1$ ב-$I_0$ וב-$I_3$. $A+B$ דורש גם $I_3=1$. $AB$ דורש רק $I_3=1$.",
+      "recap": "הכניסות הן עמודת טבלת האמת",
+      "questionHtml": "במרבב <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn><mo>:</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">4:1</annotation></semantics></math></span> קווי הבחירה הם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">AB</annotation></semantics></math></span> (<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi></mrow><annotation encoding=\"application/x-tex\">A</annotation></semantics></math></span> הוא ה-MSB), והכניסות הן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">I_0=0</annotation></semantics></math></span>, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">I_1=1</annotation></semantics></math></span>, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">I_2=1</annotation></semantics></math></span>, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>3</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">I_3=0</annotation></semantics></math></span>. למה שווה היציאה?",
+      "explanationHtml": "היציאה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span> רק ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mo>=</mo><mn>01</mn></mrow><annotation encoding=\"application/x-tex\">AB=01</annotation></semantics></math></span> וב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding=\"application/x-tex\">AB=10</annotation></semantics></math></span>: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mover accent=\"true\"><mi>A</mi><mo>ˉ</mo></mover><mi>B</mi><mo>+</mo><mi>A</mi><mover accent=\"true\"><mi>B</mi><mo>ˉ</mo></mover><mo>=</mo><mi>A</mi><mo>⊕</mo><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">\\bar AB+A\\bar B=A\\oplus B</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mrow class=\"ovl\"><mrow><mi>A</mi><mo>⊕</mo><mi>B</mi></mrow></mrow></mrow><annotation encoding=\"application/x-tex\">\\overline{A\\oplus B}</annotation></semantics></math></span> דורש <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span> ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>0</mn></msub></mrow><annotation encoding=\"application/x-tex\">I_0</annotation></semantics></math></span> וב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>3</mn></msub></mrow><annotation encoding=\"application/x-tex\">I_3</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mo>+</mo><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">A+B</annotation></semantics></math></span> דורש גם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>3</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">I_3=1</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">AB</annotation></semantics></math></span> דורש רק <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>3</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">I_3=1</annotation></semantics></math></span>.</span>",
+      "recapHtml": "הכניסות הן עמודת טבלת האמת"
+     },
+     {
+      "id": "C02-Q5",
+      "question": "במרבב $8:1$ קווי הבחירה הם $ABC$ ($A$ הוא ה-MSB), והכניסות $I_0$ עד $I_7$ הן $0,0,0,1,0,1,1,1$ לפי הסדר. למה שווה היציאה?",
+      "options": [
+       {
+        "id": "a",
+        "type": "math",
+        "value": "AB+AC+BC",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mo>+</mo><mi>A</mi><mi>C</mi><mo>+</mo><mi>B</mi><mi>C</mi></mrow><annotation encoding=\"application/x-tex\">AB+AC+BC</annotation></semantics></math></span>"
+       },
+       {
+        "id": "b",
+        "type": "math",
+        "value": "A\\oplus B\\oplus C",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mo>⊕</mo><mi>B</mi><mo>⊕</mo><mi>C</mi></mrow><annotation encoding=\"application/x-tex\">A\\oplus B\\oplus C</annotation></semantics></math></span>"
+       },
+       {
+        "id": "c",
+        "type": "math",
+        "value": "A+B+C",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mo>+</mo><mi>B</mi><mo>+</mo><mi>C</mi></mrow><annotation encoding=\"application/x-tex\">A+B+C</annotation></semantics></math></span>"
+       },
+       {
+        "id": "d",
+        "type": "math",
+        "value": "ABC",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mi>C</mi></mrow><annotation encoding=\"application/x-tex\">ABC</annotation></semantics></math></span>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "הפונקציה $1$ במינטרמים $3, 5, 6, 7$ ($011, 101, 110, 111$): לפחות שתי אחדות, וזו פונקציית הרוב $AB+AC+BC$. $A\\oplus B\\oplus C$ הוא $1$ במינטרמים $1, 2, 4, 7$. $A+B+C$ בכולם מלבד $0$. $ABC$ רק ב-$7$.",
+      "recap": "$I_i=1$ פירושו שהמינטרם $i$ בפונקציה",
+      "questionHtml": "במרבב <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>8</mn><mo>:</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">8:1</annotation></semantics></math></span> קווי הבחירה הם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mi>C</mi></mrow><annotation encoding=\"application/x-tex\">ABC</annotation></semantics></math></span> (<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi></mrow><annotation encoding=\"application/x-tex\">A</annotation></semantics></math></span> הוא ה-MSB), והכניסות <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>0</mn></msub></mrow><annotation encoding=\"application/x-tex\">I_0</annotation></semantics></math></span> עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>7</mn></msub></mrow><annotation encoding=\"application/x-tex\">I_7</annotation></semantics></math></span> הן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">0,0,0,1,0,1,1,1</annotation></semantics></math></span> לפי הסדר. למה שווה היציאה?",
+      "explanationHtml": "הפונקציה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span> במינטרמים <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn><mo separator=\"true\">,</mo><mn>5</mn><mo separator=\"true\">,</mo><mn>6</mn><mo separator=\"true\">,</mo><mn>7</mn></mrow><annotation encoding=\"application/x-tex\">3, 5, 6, 7</annotation></semantics></math></span> (<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>011</mn><mo separator=\"true\">,</mo><mn>101</mn><mo separator=\"true\">,</mo><mn>110</mn><mo separator=\"true\">,</mo><mn>111</mn></mrow><annotation encoding=\"application/x-tex\">011, 101, 110, 111</annotation></semantics></math></span>): לפחות שתי אחדות, וזו פונקציית הרוב <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mo>+</mo><mi>A</mi><mi>C</mi><mo>+</mo><mi>B</mi><mi>C</mi></mrow><annotation encoding=\"application/x-tex\">AB+AC+BC</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mo>⊕</mo><mi>B</mi><mo>⊕</mo><mi>C</mi></mrow><annotation encoding=\"application/x-tex\">A\\oplus B\\oplus C</annotation></semantics></math></span> הוא <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span> במינטרמים <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>4</mn><mo separator=\"true\">,</mo><mn>7</mn></mrow><annotation encoding=\"application/x-tex\">1, 2, 4, 7</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mo>+</mo><mi>B</mi><mo>+</mo><mi>C</mi></mrow><annotation encoding=\"application/x-tex\">A+B+C</annotation></semantics></math></span> בכולם מלבד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mi>C</mi></mrow><annotation encoding=\"application/x-tex\">ABC</annotation></semantics></math></span> רק ב-<span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>7</mn></mrow><annotation encoding=\"application/x-tex\">7</annotation></semantics></math></span>.</span>",
+      "recapHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">I_i=1</annotation></semantics></math></span> פירושו שהמינטרם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>i</mi></mrow><annotation encoding=\"application/x-tex\">i</annotation></semantics></math></span> בפונקציה"
+     }
+    ]
+   },
+   {
+    "id": "C03",
+    "order": 3,
+    "icon": "🧩",
+    "title": "מרבב שכניסותיו קבועים או D",
+    "goal": "לפתח את המשוואה של מרבב שכניסותיו הן קבועים או משתנה נוסף, ולבחור את המשוואה הנכונה מבין כמה.",
+    "source": "ai-verified",
+    "boss": false,
+    "lesson": {
+     "html": "\n<p>במבחן מופיע מרבב <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>8</mn><mo>:</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">8:1</annotation></semantics></math></span> שקווי הבחירה שלו הם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mi>C</mi></mrow><annotation encoding=\"application/x-tex\">ABC</annotation></semantics></math></span>, והכניסות שלו הן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span>, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span>, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>D</mi></mrow><annotation encoding=\"application/x-tex\">D</annotation></semantics></math></span> או <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mover accent=\"true\"><mi>D</mi><mo>ˉ</mo></mover></mrow><annotation encoding=\"application/x-tex\">\\bar D</annotation></semantics></math></span>. כך מממשים פונקציה של <b>ארבעה</b> משתנים במרבב עם שלושה קווי בחירה.</p>\n<ul>\n<li>כל שורה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mi>C</mi><mo>=</mo><mi>i</mi></mrow><annotation encoding=\"application/x-tex\">ABC=i</annotation></semantics></math></span> תורמת את המינטרם של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mi>C</mi></mrow><annotation encoding=\"application/x-tex\">ABC</annotation></semantics></math></span> כפול <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mi>i</mi></msub></mrow><annotation encoding=\"application/x-tex\">I_i</annotation></semantics></math></span>.</span></li>\n<li><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">I_i=1</annotation></semantics></math></span>: שני המינטרמים (<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>D</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">D=0</annotation></semantics></math></span> וגם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>D</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">D=1</annotation></semantics></math></span>). <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mi>i</mi></msub><mo>=</mo><mi>D</mi></mrow><annotation encoding=\"application/x-tex\">I_i=D</annotation></semantics></math></span>: רק עם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>D</mi></mrow><annotation encoding=\"application/x-tex\">D</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mi>i</mi></msub><mo>=</mo><mover accent=\"true\"><mi>D</mi><mo>ˉ</mo></mover></mrow><annotation encoding=\"application/x-tex\">I_i=\\bar D</annotation></semantics></math></span>: רק עם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mover accent=\"true\"><mi>D</mi><mo>ˉ</mo></mover></mrow><annotation encoding=\"application/x-tex\">\\bar D</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mi>i</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">I_i=0</annotation></semantics></math></span>: כלום.</li>\n<li>אחר כך מפשטים (מאחדים מינטרמים שנבדלים במשתנה אחד), או בודקים כל תשובה בהצבות.</li>\n</ul>\n<div class=\"lesson-ex\">דוגמה: מרבב <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn><mo>:</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">4:1</annotation></semantics></math></span> עם קווי בחירה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">AB</annotation></semantics></math></span> וכניסות <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>0</mn></msub><mo>=</mo><mi>C</mi></mrow><annotation encoding=\"application/x-tex\">I_0=C</annotation></semantics></math></span>, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">I_1=1</annotation></semantics></math></span>, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>2</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">I_2=0</annotation></semantics></math></span>, <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>3</mn></msub><mo>=</mo><mover accent=\"true\"><mi>C</mi><mo>ˉ</mo></mover></mrow><annotation encoding=\"application/x-tex\">I_3=\\bar C</annotation></semantics></math></span>.</span><br>\n<span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>F</mi><mo>=</mo><mover accent=\"true\"><mi>A</mi><mo>ˉ</mo></mover><mover accent=\"true\"><mi>B</mi><mo>ˉ</mo></mover><mi>C</mi><mo>+</mo><mover accent=\"true\"><mi>A</mi><mo>ˉ</mo></mover><mi>B</mi><mo>+</mo><mi>A</mi><mi>B</mi><mover accent=\"true\"><mi>C</mi><mo>ˉ</mo></mover></mrow><annotation encoding=\"application/x-tex\">F=\\bar A\\bar B C+\\bar A B+AB\\bar C</annotation></semantics></math></span>.</span><br>\n<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mover accent=\"true\"><mi>A</mi><mo>ˉ</mo></mover><mover accent=\"true\"><mi>B</mi><mo>ˉ</mo></mover><mi>C</mi><mo>+</mo><mover accent=\"true\"><mi>A</mi><mo>ˉ</mo></mover><mi>B</mi><mo>=</mo><mover accent=\"true\"><mi>A</mi><mo>ˉ</mo></mover><mo stretchy=\"false\">(</mo><mi>B</mi><mo>+</mo><mi>C</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\bar A\\bar BC+\\bar AB=\\bar A(B+C)</annotation></semantics></math></span>, ובנוסף <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mover accent=\"true\"><mi>A</mi><mo>ˉ</mo></mover><mi>B</mi><mo>+</mo><mi>A</mi><mi>B</mi><mover accent=\"true\"><mi>C</mi><mo>ˉ</mo></mover><mo>=</mo><mi>B</mi><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>A</mi><mo>ˉ</mo></mover><mo>+</mo><mover accent=\"true\"><mi>C</mi><mo>ˉ</mo></mover><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">\\bar AB+AB\\bar C=B(\\bar A+\\bar C)</annotation></semantics></math></span>.</span><br>\nהתוצאה: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>F</mi><mo>=</mo><mover accent=\"true\"><mi>A</mi><mo>ˉ</mo></mover><mi>C</mi><mo>+</mo><mi>B</mi><mover accent=\"true\"><mi>C</mi><mo>ˉ</mo></mover></mrow><annotation encoding=\"application/x-tex\">F=\\bar AC+B\\bar C</annotation></semantics></math></span>. בדיקה בהצבה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mi>C</mi><mo>=</mo><mn>010</mn></mrow><annotation encoding=\"application/x-tex\">ABC=010</annotation></semantics></math></span>: המרבב בוחר את <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">I_1=1</annotation></semantics></math></span>, ואכן <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>B</mi><mover accent=\"true\"><mi>C</mi><mo>ˉ</mo></mover><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">B\\bar C=1</annotation></semantics></math></span>.</span></div>\n<div class=\"lesson-rule\">🔑 <strong>כדי לפסול תשובה מספיקה הצבה אחת:</strong> בוחרים <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></mrow><annotation encoding=\"application/x-tex\">ABCD</annotation></semantics></math></span>, קובעים איזו כניסה נבחרת ומה ערכה, ומשווים לביטוי.</div>\n<div class=\"lesson-trap\">⚠️ <strong>כניסה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span> אינה \"בחינם\".</strong> היא תורמת את המינטרם של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mi>C</mi></mrow><annotation encoding=\"application/x-tex\">ABC</annotation></semantics></math></span> בלי <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>D</mi></mrow><annotation encoding=\"application/x-tex\">D</annotation></semantics></math></span>, כלומר מינטרם של שלושה משתנים, וזה שני מינטרמים של ארבעה משתנים.</div>\n"
+    },
+    "questions": [
+     {
+      "id": "C03-Q1",
+      "question": "במרבב $8:1$ קווי הבחירה הם $ABC$ ($A$ הוא ה-MSB), והכניסות $I_0$ עד $I_7$ הן $D, 0, 1, \\bar D, 0, 0, 1, 1$ לפי הסדר. מה היציאה כש-$ABCD=0111$?",
+      "options": [
+       {
+        "id": "a",
+        "value": "0",
+        "type": "text",
+        "html": "0"
+       },
+       {
+        "id": "b",
+        "value": "1",
+        "type": "text",
+        "html": "1"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "$ABC=011$, ולכן נבחרת $I_3=\\bar D$. עם $D=1$ מתקבל $\\bar D=0$. התשובה $1$ מתקבלת מבחירת $I_6$ (קריאת $ABC$ בסדר הפוך, $110$) או משכחת הקו על $D$.",
+      "recap": "קודם איזו כניסה נבחרת, ורק אז מציבים $D$",
+      "questionHtml": "במרבב <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>8</mn><mo>:</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">8:1</annotation></semantics></math></span> קווי הבחירה הם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mi>C</mi></mrow><annotation encoding=\"application/x-tex\">ABC</annotation></semantics></math></span> (<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi></mrow><annotation encoding=\"application/x-tex\">A</annotation></semantics></math></span> הוא ה-MSB), והכניסות <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>0</mn></msub></mrow><annotation encoding=\"application/x-tex\">I_0</annotation></semantics></math></span> עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>7</mn></msub></mrow><annotation encoding=\"application/x-tex\">I_7</annotation></semantics></math></span> הן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>D</mi><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mover accent=\"true\"><mi>D</mi><mo>ˉ</mo></mover><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">D, 0, 1, \\bar D, 0, 0, 1, 1</annotation></semantics></math></span> לפי הסדר. מה היציאה כש-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi><mo>=</mo><mn>0111</mn></mrow><annotation encoding=\"application/x-tex\">ABCD=0111</annotation></semantics></math></span>?",
+      "explanationHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mi>C</mi><mo>=</mo><mn>011</mn></mrow><annotation encoding=\"application/x-tex\">ABC=011</annotation></semantics></math></span>, ולכן נבחרת <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>3</mn></msub><mo>=</mo><mover accent=\"true\"><mi>D</mi><mo>ˉ</mo></mover></mrow><annotation encoding=\"application/x-tex\">I_3=\\bar D</annotation></semantics></math></span>. עם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>D</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">D=1</annotation></semantics></math></span> מתקבל <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mover accent=\"true\"><mi>D</mi><mo>ˉ</mo></mover><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">\\bar D=0</annotation></semantics></math></span>. התשובה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span> מתקבלת מבחירת <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>6</mn></msub></mrow><annotation encoding=\"application/x-tex\">I_6</annotation></semantics></math></span> (קריאת <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mi>C</mi></mrow><annotation encoding=\"application/x-tex\">ABC</annotation></semantics></math></span> בסדר הפוך, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>110</mn></mrow><annotation encoding=\"application/x-tex\">110</annotation></semantics></math></span>) או משכחת הקו על <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>D</mi></mrow><annotation encoding=\"application/x-tex\">D</annotation></semantics></math></span>.</span>",
+      "recapHtml": "קודם איזו כניסה נבחרת, ורק אז מציבים <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>D</mi></mrow><annotation encoding=\"application/x-tex\">D</annotation></semantics></math></span>"
+     },
+     {
+      "id": "C03-Q2",
+      "question": "במרבב $8:1$ על $ABC$ אחת הכניסות מחוברת ל-$1$. כמה מינטרמים של ארבעת המשתנים $ABCD$ היא תורמת ל-$F$?",
+      "options": [
+       {
+        "id": "a",
+        "value": "2",
+        "type": "text",
+        "html": "2"
+       },
+       {
+        "id": "b",
+        "value": "1",
+        "type": "text",
+        "html": "1"
+       },
+       {
+        "id": "c",
+        "value": "4",
+        "type": "text",
+        "html": "4"
+       },
+       {
+        "id": "d",
+        "value": "0",
+        "type": "text",
+        "html": "0"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "הכניסה תורמת את המינטרם של $ABC$ לבדו, וזה מכסה גם את $D=0$ וגם את $D=1$: שני מינטרמים. כניסה $D$ או $\\bar D$ תורמת מינטרם אחד, וכניסה $0$ אינה תורמת.",
+      "recap": "כניסה $1$: שני מינטרמים. $D$ או $\\bar D$: אחד",
+      "questionHtml": "במרבב <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>8</mn><mo>:</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">8:1</annotation></semantics></math></span> על <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mi>C</mi></mrow><annotation encoding=\"application/x-tex\">ABC</annotation></semantics></math></span> אחת הכניסות מחוברת ל-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span>. כמה מינטרמים של ארבעת המשתנים <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi></mrow><annotation encoding=\"application/x-tex\">ABCD</annotation></semantics></math></span> היא תורמת ל-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>F</mi></mrow><annotation encoding=\"application/x-tex\">F</annotation></semantics></math></span>?",
+      "explanationHtml": "הכניסה תורמת את המינטרם של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mi>C</mi></mrow><annotation encoding=\"application/x-tex\">ABC</annotation></semantics></math></span> לבדו, וזה מכסה גם את <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>D</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">D=0</annotation></semantics></math></span> וגם את <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>D</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">D=1</annotation></semantics></math></span>: שני מינטרמים. כניסה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>D</mi></mrow><annotation encoding=\"application/x-tex\">D</annotation></semantics></math></span> או <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mover accent=\"true\"><mi>D</mi><mo>ˉ</mo></mover></mrow><annotation encoding=\"application/x-tex\">\\bar D</annotation></semantics></math></span> תורמת מינטרם אחד, וכניסה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span> אינה תורמת.",
+      "recapHtml": "כניסה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span>: שני מינטרמים. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>D</mi></mrow><annotation encoding=\"application/x-tex\">D</annotation></semantics></math></span> או <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mover accent=\"true\"><mi>D</mi><mo>ˉ</mo></mover></mrow><annotation encoding=\"application/x-tex\">\\bar D</annotation></semantics></math></span>: אחד"
+     },
+     {
+      "id": "C03-Q3",
+      "question": "מרבב $4:1$ עם קווי בחירה $AB$ ($A$ הוא ה-MSB) והכניסות $I_0=0$, $I_1=C$, $I_2=\\bar C$, $I_3=1$. איזו משוואה מתארת את היציאה?",
+      "options": [
+       {
+        "id": "a",
+        "type": "math",
+        "value": "BC+A\\bar C",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>B</mi><mi>C</mi><mo>+</mo><mi>A</mi><mover accent=\"true\"><mi>C</mi><mo>ˉ</mo></mover></mrow><annotation encoding=\"application/x-tex\">BC+A\\bar C</annotation></semantics></math></span>"
+       },
+       {
+        "id": "b",
+        "type": "math",
+        "value": "AB+\\bar BC",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mo>+</mo><mover accent=\"true\"><mi>B</mi><mo>ˉ</mo></mover><mi>C</mi></mrow><annotation encoding=\"application/x-tex\">AB+\\bar BC</annotation></semantics></math></span>"
+       },
+       {
+        "id": "c",
+        "type": "math",
+        "value": "A\\bar C+\\bar AC",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mover accent=\"true\"><mi>C</mi><mo>ˉ</mo></mover><mo>+</mo><mover accent=\"true\"><mi>A</mi><mo>ˉ</mo></mover><mi>C</mi></mrow><annotation encoding=\"application/x-tex\">A\\bar C+\\bar AC</annotation></semantics></math></span>"
+       },
+       {
+        "id": "d",
+        "type": "math",
+        "value": "BC+\\bar A\\bar C",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>B</mi><mi>C</mi><mo>+</mo><mover accent=\"true\"><mi>A</mi><mo>ˉ</mo></mover><mover accent=\"true\"><mi>C</mi><mo>ˉ</mo></mover></mrow><annotation encoding=\"application/x-tex\">BC+\\bar A\\bar C</annotation></semantics></math></span>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "$F=\\bar ABC+A\\bar B\\bar C+AB$. $AB+\\bar ABC=B(A+C)$, ובנוסף $AB+A\\bar B\\bar C=A(B+\\bar C)$, ולכן $F=AB+BC+A\\bar C=BC+A\\bar C$ (המחובר $AB$ מכוסה). הצבות פוסלות: $AB+\\bar BC$ שווה $1$ ב-$ABC=001$, אבל המרבב בוחר שם את $I_0=0$. $A\\bar C+\\bar AC$ שווה $1$ ב-$001$. $BC+\\bar A\\bar C$ שווה $1$ ב-$000$.",
+      "recap": "מפתחים לפי הכניסות, ופוסלים בהצבה",
+      "questionHtml": "מרבב <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn><mo>:</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">4:1</annotation></semantics></math></span> עם קווי בחירה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">AB</annotation></semantics></math></span> (<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi></mrow><annotation encoding=\"application/x-tex\">A</annotation></semantics></math></span> הוא ה-MSB) והכניסות <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">I_0=0</annotation></semantics></math></span>, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>1</mn></msub><mo>=</mo><mi>C</mi></mrow><annotation encoding=\"application/x-tex\">I_1=C</annotation></semantics></math></span>, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>2</mn></msub><mo>=</mo><mover accent=\"true\"><mi>C</mi><mo>ˉ</mo></mover></mrow><annotation encoding=\"application/x-tex\">I_2=\\bar C</annotation></semantics></math></span>, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>3</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">I_3=1</annotation></semantics></math></span>. איזו משוואה מתארת את היציאה?",
+      "explanationHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>F</mi><mo>=</mo><mover accent=\"true\"><mi>A</mi><mo>ˉ</mo></mover><mi>B</mi><mi>C</mi><mo>+</mo><mi>A</mi><mover accent=\"true\"><mi>B</mi><mo>ˉ</mo></mover><mover accent=\"true\"><mi>C</mi><mo>ˉ</mo></mover><mo>+</mo><mi>A</mi><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">F=\\bar ABC+A\\bar B\\bar C+AB</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mo>+</mo><mover accent=\"true\"><mi>A</mi><mo>ˉ</mo></mover><mi>B</mi><mi>C</mi><mo>=</mo><mi>B</mi><mo stretchy=\"false\">(</mo><mi>A</mi><mo>+</mo><mi>C</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">AB+\\bar ABC=B(A+C)</annotation></semantics></math></span>, ובנוסף <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mo>+</mo><mi>A</mi><mover accent=\"true\"><mi>B</mi><mo>ˉ</mo></mover><mover accent=\"true\"><mi>C</mi><mo>ˉ</mo></mover><mo>=</mo><mi>A</mi><mo stretchy=\"false\">(</mo><mi>B</mi><mo>+</mo><mover accent=\"true\"><mi>C</mi><mo>ˉ</mo></mover><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">AB+A\\bar B\\bar C=A(B+\\bar C)</annotation></semantics></math></span>, ולכן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>F</mi><mo>=</mo><mi>A</mi><mi>B</mi><mo>+</mo><mi>B</mi><mi>C</mi><mo>+</mo><mi>A</mi><mover accent=\"true\"><mi>C</mi><mo>ˉ</mo></mover><mo>=</mo><mi>B</mi><mi>C</mi><mo>+</mo><mi>A</mi><mover accent=\"true\"><mi>C</mi><mo>ˉ</mo></mover></mrow><annotation encoding=\"application/x-tex\">F=AB+BC+A\\bar C=BC+A\\bar C</annotation></semantics></math></span> (המחובר <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">AB</annotation></semantics></math></span> מכוסה). הצבות פוסלות: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mo>+</mo><mover accent=\"true\"><mi>B</mi><mo>ˉ</mo></mover><mi>C</mi></mrow><annotation encoding=\"application/x-tex\">AB+\\bar BC</annotation></semantics></math></span> שווה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span> ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mi>C</mi><mo>=</mo><mn>001</mn></mrow><annotation encoding=\"application/x-tex\">ABC=001</annotation></semantics></math></span>, אבל המרבב בוחר שם את <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">I_0=0</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mover accent=\"true\"><mi>C</mi><mo>ˉ</mo></mover><mo>+</mo><mover accent=\"true\"><mi>A</mi><mo>ˉ</mo></mover><mi>C</mi></mrow><annotation encoding=\"application/x-tex\">A\\bar C+\\bar AC</annotation></semantics></math></span> שווה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span> ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>001</mn></mrow><annotation encoding=\"application/x-tex\">001</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>B</mi><mi>C</mi><mo>+</mo><mover accent=\"true\"><mi>A</mi><mo>ˉ</mo></mover><mover accent=\"true\"><mi>C</mi><mo>ˉ</mo></mover></mrow><annotation encoding=\"application/x-tex\">BC+\\bar A\\bar C</annotation></semantics></math></span> שווה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span> ב-<span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>000</mn></mrow><annotation encoding=\"application/x-tex\">000</annotation></semantics></math></span>.</span>",
+      "recapHtml": "מפתחים לפי הכניסות, ופוסלים בהצבה"
+     },
+     {
+      "bankId": "22B-B-Q14",
+      "recap": "$F=D(\\bar AC+B)+A\\bar B=BD+CD+A\\bar B$",
+      "recapHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>F</mi><mo>=</mo><mi>D</mi><mo stretchy=\"false\">(</mo><mover accent=\"true\"><mi>A</mi><mo>ˉ</mo></mover><mi>C</mi><mo>+</mo><mi>B</mi><mo stretchy=\"false\">)</mo><mo>+</mo><mi>A</mi><mover accent=\"true\"><mi>B</mi><mo>ˉ</mo></mover><mo>=</mo><mi>B</mi><mi>D</mi><mo>+</mo><mi>C</mi><mi>D</mi><mo>+</mo><mi>A</mi><mover accent=\"true\"><mi>B</mi><mo>ˉ</mo></mover></mrow><annotation encoding=\"application/x-tex\">F=D(\\bar AC+B)+A\\bar B=BD+CD+A\\bar B</annotation></semantics></math></span>"
+     },
+     {
+      "bankId": "24A-A-Q14",
+      "recap": "מקבצים: $A\\bar B$ מהכניסות $1$, ו-$BD$ מהכניסות $D$",
+      "recapHtml": "מקבצים: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mover accent=\"true\"><mi>B</mi><mo>ˉ</mo></mover></mrow><annotation encoding=\"application/x-tex\">A\\bar B</annotation></semantics></math></span> מהכניסות <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span>, ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>B</mi><mi>D</mi></mrow><annotation encoding=\"application/x-tex\">BD</annotation></semantics></math></span> מהכניסות <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>D</mi></mrow><annotation encoding=\"application/x-tex\">D</annotation></semantics></math></span>"
+     },
+     {
+      "bankId": "23A-B-Q14",
+      "recap": "ארבע כניסות $D$ נאספות ל-$CD$",
+      "recapHtml": "ארבע כניסות <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>D</mi></mrow><annotation encoding=\"application/x-tex\">D</annotation></semantics></math></span> נאספות ל-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>C</mi><mi>D</mi></mrow><annotation encoding=\"application/x-tex\">CD</annotation></semantics></math></span>"
+     }
+    ]
+   },
+   {
+    "id": "C04",
+    "order": 4,
+    "icon": "🔗",
+    "title": "מפענח שמזין מרבב",
+    "goal": "לבנות טבלה של AB אל XY אל הכניסה הנבחרת, ולכתוב ממנה את משוואת היציאה.",
+    "source": "ai-verified",
+    "boss": false,
+    "lesson": {
+     "html": "\n<p>במעגל הזה מפענח <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn><mo>→</mo><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">2\\to4</annotation></semantics></math></span> על <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">AB</annotation></semantics></math></span> ושערי OR בונים שני אותות <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>X</mi></mrow><annotation encoding=\"application/x-tex\">X</annotation></semantics></math></span> ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>Y</mi></mrow><annotation encoding=\"application/x-tex\">Y</annotation></semantics></math></span>, והם קווי הבחירה של מרבב <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn><mo>:</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">4:1</annotation></semantics></math></span> (<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>X</mi></mrow><annotation encoding=\"application/x-tex\">X</annotation></semantics></math></span> הוא ה-MSB). כניסות המרבב הן ביטויים ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>C</mi></mrow><annotation encoding=\"application/x-tex\">C</annotation></semantics></math></span> וב-<span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>D</mi></mrow><annotation encoding=\"application/x-tex\">D</annotation></semantics></math></span>.</span></p>\n<div class=\"lesson-rule\">🔑 בונים טבלה של ארבע שורות: לכל <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">AB</annotation></semantics></math></span> מחשבים את <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>X</mi></mrow><annotation encoding=\"application/x-tex\">X</annotation></semantics></math></span> ואת <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>Y</mi></mrow><annotation encoding=\"application/x-tex\">Y</annotation></semantics></math></span>, קובעים איזו כניסה נבחרת, ורושמים את ערכה. אחר כך:\n<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>F</mi><mo>=</mo><mover accent=\"true\"><mi>A</mi><mo>ˉ</mo></mover><mover accent=\"true\"><mi>B</mi><mo>ˉ</mo></mover><mo>⋅</mo><mo stretchy=\"false\">(</mo><mo>…</mo><mo stretchy=\"false\">)</mo><mo>+</mo><mover accent=\"true\"><mi>A</mi><mo>ˉ</mo></mover><mi>B</mi><mo>⋅</mo><mo stretchy=\"false\">(</mo><mo>…</mo><mo stretchy=\"false\">)</mo><mo>+</mo><mi>A</mi><mover accent=\"true\"><mi>B</mi><mo>ˉ</mo></mover><mo>⋅</mo><mo stretchy=\"false\">(</mo><mo>…</mo><mo stretchy=\"false\">)</mo><mo>+</mo><mi>A</mi><mi>B</mi><mo>⋅</mo><mo stretchy=\"false\">(</mo><mo>…</mo><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">F=\\bar A\\bar B\\cdot(\\ldots)+\\bar AB\\cdot(\\ldots)+A\\bar B\\cdot(\\ldots)+AB\\cdot(\\ldots)</annotation></semantics></math></span></div>\n<div class=\"lesson-ex\">דוגמה: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>X</mi><mo>=</mo><msub><mi>D</mi><mn>1</mn></msub></mrow><annotation encoding=\"application/x-tex\">X=D_1</annotation></semantics></math></span> ו-<span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>Y</mi><mo>=</mo><msub><mi>D</mi><mn>2</mn></msub><mo>+</mo><msub><mi>D</mi><mn>3</mn></msub></mrow><annotation encoding=\"application/x-tex\">Y=D_2+D_3</annotation></semantics></math></span>.</span><br>\n<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mo>=</mo><mn>00</mn></mrow><annotation encoding=\"application/x-tex\">AB=00</annotation></semantics></math></span>: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>X</mi><mi>Y</mi><mo>=</mo><mn>00</mn></mrow><annotation encoding=\"application/x-tex\">XY=00</annotation></semantics></math></span>, נבחרת <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>0</mn></msub></mrow><annotation encoding=\"application/x-tex\">I_0</annotation></semantics></math></span>.</span><br>\n<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mo>=</mo><mn>01</mn></mrow><annotation encoding=\"application/x-tex\">AB=01</annotation></semantics></math></span>: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>X</mi><mi>Y</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding=\"application/x-tex\">XY=10</annotation></semantics></math></span>, נבחרת <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">I_2</annotation></semantics></math></span>.</span><br>\n<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding=\"application/x-tex\">AB=10</annotation></semantics></math></span>: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>X</mi><mi>Y</mi><mo>=</mo><mn>01</mn></mrow><annotation encoding=\"application/x-tex\">XY=01</annotation></semantics></math></span>, נבחרת <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>1</mn></msub></mrow><annotation encoding=\"application/x-tex\">I_1</annotation></semantics></math></span>.</span><br>\n<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mo>=</mo><mn>11</mn></mrow><annotation encoding=\"application/x-tex\">AB=11</annotation></semantics></math></span>: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>X</mi><mi>Y</mi><mo>=</mo><mn>01</mn></mrow><annotation encoding=\"application/x-tex\">XY=01</annotation></semantics></math></span>, נבחרת <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>1</mn></msub></mrow><annotation encoding=\"application/x-tex\">I_1</annotation></semantics></math></span>.</span><br>\nלכן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>F</mi><mo>=</mo><mover accent=\"true\"><mi>A</mi><mo>ˉ</mo></mover><mover accent=\"true\"><mi>B</mi><mo>ˉ</mo></mover><mtext> </mtext><msub><mi>I</mi><mn>0</mn></msub><mo>+</mo><mover accent=\"true\"><mi>A</mi><mo>ˉ</mo></mover><mi>B</mi><mtext> </mtext><msub><mi>I</mi><mn>2</mn></msub><mo>+</mo><mi>A</mi><mtext> </mtext><msub><mi>I</mi><mn>1</mn></msub></mrow><annotation encoding=\"application/x-tex\">F=\\bar A\\bar B\\,I_0+\\bar AB\\,I_2+A\\,I_1</annotation></semantics></math></span>, והכניסה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>3</mn></msub></mrow><annotation encoding=\"application/x-tex\">I_3</annotation></semantics></math></span> לא נבחרת אף פעם.</div>\n<div class=\"lesson-trap\">⚠️ <strong>כניסה שלא נבחרת לא משפיעה.</strong> אם צירוף של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>X</mi><mi>Y</mi></mrow><annotation encoding=\"application/x-tex\">XY</annotation></semantics></math></span> לא מופיע בטבלה, מה שמחובר לכניסה שלו לא נכנס למשוואה, גם אם הוא נראה מסובך בציור.</div>\n"
+    },
+    "questions": [
+     {
+      "id": "C04-Q1",
+      "question": "מפענח $2\\to4$ על $AB$ ($A$ הוא ה-MSB). $X=D_2+D_3$ ו-$Y=D_1+D_3$ הם קווי הבחירה של מרבב $4:1$ ($X$ הוא ה-MSB). איזו כניסה נבחרת כש-$AB=10$?",
+      "options": [
+       {
+        "id": "a",
+        "type": "math",
+        "value": "I_2",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">I_2</annotation></semantics></math></span>"
+       },
+       {
+        "id": "b",
+        "type": "math",
+        "value": "I_1",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>1</mn></msub></mrow><annotation encoding=\"application/x-tex\">I_1</annotation></semantics></math></span>"
+       },
+       {
+        "id": "c",
+        "type": "math",
+        "value": "I_0",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>0</mn></msub></mrow><annotation encoding=\"application/x-tex\">I_0</annotation></semantics></math></span>"
+       },
+       {
+        "id": "d",
+        "type": "math",
+        "value": "I_3",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>3</mn></msub></mrow><annotation encoding=\"application/x-tex\">I_3</annotation></semantics></math></span>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "$AB=10$ מדליק את $D_2$, ולכן $X=1$ ו-$Y=0$: $XY=10$, כלומר $I_2$. למעשה $X=A$ ו-$Y=B$. $I_1$ מתקבל מהחלפת התפקידים של $X$ ו-$Y$.",
+      "recap": "$AB$ אל יציאת המפענח, אחר כך $X$ ו-$Y$, ובסוף הכניסה",
+      "questionHtml": "מפענח <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn><mo>→</mo><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">2\\to4</annotation></semantics></math></span> על <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">AB</annotation></semantics></math></span> (<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi></mrow><annotation encoding=\"application/x-tex\">A</annotation></semantics></math></span> הוא ה-MSB). <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>X</mi><mo>=</mo><msub><mi>D</mi><mn>2</mn></msub><mo>+</mo><msub><mi>D</mi><mn>3</mn></msub></mrow><annotation encoding=\"application/x-tex\">X=D_2+D_3</annotation></semantics></math></span> ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>Y</mi><mo>=</mo><msub><mi>D</mi><mn>1</mn></msub><mo>+</mo><msub><mi>D</mi><mn>3</mn></msub></mrow><annotation encoding=\"application/x-tex\">Y=D_1+D_3</annotation></semantics></math></span> הם קווי הבחירה של מרבב <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn><mo>:</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">4:1</annotation></semantics></math></span> (<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>X</mi></mrow><annotation encoding=\"application/x-tex\">X</annotation></semantics></math></span> הוא ה-MSB). איזו כניסה נבחרת כש-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding=\"application/x-tex\">AB=10</annotation></semantics></math></span>?",
+      "explanationHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding=\"application/x-tex\">AB=10</annotation></semantics></math></span> מדליק את <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>D</mi><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">D_2</annotation></semantics></math></span>, ולכן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>X</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">X=1</annotation></semantics></math></span> ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>Y</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">Y=0</annotation></semantics></math></span>: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>X</mi><mi>Y</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding=\"application/x-tex\">XY=10</annotation></semantics></math></span>, כלומר <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">I_2</annotation></semantics></math></span>. למעשה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>X</mi><mo>=</mo><mi>A</mi></mrow><annotation encoding=\"application/x-tex\">X=A</annotation></semantics></math></span> ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>Y</mi><mo>=</mo><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">Y=B</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>1</mn></msub></mrow><annotation encoding=\"application/x-tex\">I_1</annotation></semantics></math></span> מתקבל מהחלפת התפקידים של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>X</mi></mrow><annotation encoding=\"application/x-tex\">X</annotation></semantics></math></span> ו-<span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>Y</mi></mrow><annotation encoding=\"application/x-tex\">Y</annotation></semantics></math></span>.</span>",
+      "recapHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">AB</annotation></semantics></math></span> אל יציאת המפענח, אחר כך <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>X</mi></mrow><annotation encoding=\"application/x-tex\">X</annotation></semantics></math></span> ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>Y</mi></mrow><annotation encoding=\"application/x-tex\">Y</annotation></semantics></math></span>, ובסוף הכניסה"
+     },
+     {
+      "id": "C04-Q2",
+      "question": "מפענח $2\\to4$ על $AB$. $X=D_1$ ו-$Y=D_1+D_2$ הם קווי הבחירה של מרבב $4:1$ ($X$ הוא ה-MSB). איזו כניסה של המרבב לא נבחרת אף פעם?",
+      "options": [
+       {
+        "id": "a",
+        "type": "math",
+        "value": "I_2",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">I_2</annotation></semantics></math></span>"
+       },
+       {
+        "id": "b",
+        "type": "math",
+        "value": "I_0",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>0</mn></msub></mrow><annotation encoding=\"application/x-tex\">I_0</annotation></semantics></math></span>"
+       },
+       {
+        "id": "c",
+        "type": "math",
+        "value": "I_1",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>1</mn></msub></mrow><annotation encoding=\"application/x-tex\">I_1</annotation></semantics></math></span>"
+       },
+       {
+        "id": "d",
+        "type": "math",
+        "value": "I_3",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>3</mn></msub></mrow><annotation encoding=\"application/x-tex\">I_3</annotation></semantics></math></span>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "$AB=00$ נותן $XY=00$, $AB=01$ נותן $11$, $AB=10$ נותן $01$, ו-$AB=11$ נותן $00$. הצירוף $XY=10$ לא מופיע, ולכן $I_2$ לא נבחרת. $I_0$ נבחרת פעמיים.",
+      "recap": "צירוף $XY$ שחסר בטבלה: הכניסה שלו לא משפיעה",
+      "questionHtml": "מפענח <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn><mo>→</mo><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">2\\to4</annotation></semantics></math></span> על <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">AB</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>X</mi><mo>=</mo><msub><mi>D</mi><mn>1</mn></msub></mrow><annotation encoding=\"application/x-tex\">X=D_1</annotation></semantics></math></span> ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>Y</mi><mo>=</mo><msub><mi>D</mi><mn>1</mn></msub><mo>+</mo><msub><mi>D</mi><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">Y=D_1+D_2</annotation></semantics></math></span> הם קווי הבחירה של מרבב <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn><mo>:</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">4:1</annotation></semantics></math></span> (<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>X</mi></mrow><annotation encoding=\"application/x-tex\">X</annotation></semantics></math></span> הוא ה-MSB). איזו כניסה של המרבב לא נבחרת אף פעם?",
+      "explanationHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mo>=</mo><mn>00</mn></mrow><annotation encoding=\"application/x-tex\">AB=00</annotation></semantics></math></span> נותן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>X</mi><mi>Y</mi><mo>=</mo><mn>00</mn></mrow><annotation encoding=\"application/x-tex\">XY=00</annotation></semantics></math></span>, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mo>=</mo><mn>01</mn></mrow><annotation encoding=\"application/x-tex\">AB=01</annotation></semantics></math></span> נותן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>11</mn></mrow><annotation encoding=\"application/x-tex\">11</annotation></semantics></math></span>, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding=\"application/x-tex\">AB=10</annotation></semantics></math></span> נותן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>01</mn></mrow><annotation encoding=\"application/x-tex\">01</annotation></semantics></math></span>, ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mo>=</mo><mn>11</mn></mrow><annotation encoding=\"application/x-tex\">AB=11</annotation></semantics></math></span> נותן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>00</mn></mrow><annotation encoding=\"application/x-tex\">00</annotation></semantics></math></span>. הצירוף <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>X</mi><mi>Y</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding=\"application/x-tex\">XY=10</annotation></semantics></math></span> לא מופיע, ולכן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">I_2</annotation></semantics></math></span> לא נבחרת. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>0</mn></msub></mrow><annotation encoding=\"application/x-tex\">I_0</annotation></semantics></math></span> נבחרת פעמיים.",
+      "recapHtml": "צירוף <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>X</mi><mi>Y</mi></mrow><annotation encoding=\"application/x-tex\">XY</annotation></semantics></math></span> שחסר בטבלה: הכניסה שלו לא משפיעה"
+     },
+     {
+      "id": "C04-Q3",
+      "question": "מפענח $2\\to4$ על $AB$. $X=D_3$ ו-$Y=D_0$ הם קווי הבחירה של מרבב $4:1$ ($X$ הוא ה-MSB), והכניסות הן $I_0=C$, $I_1=D$, $I_2=\\bar C$, $I_3=1$. איזו משוואה מתארת את היציאה?",
+      "options": [
+       {
+        "id": "a",
+        "type": "math",
+        "value": "\\bar A\\bar BD+(A\\oplus B)C+AB\\bar C",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mover accent=\"true\"><mi>A</mi><mo>ˉ</mo></mover><mover accent=\"true\"><mi>B</mi><mo>ˉ</mo></mover><mi>D</mi><mo>+</mo><mo stretchy=\"false\">(</mo><mi>A</mi><mo>⊕</mo><mi>B</mi><mo stretchy=\"false\">)</mo><mi>C</mi><mo>+</mo><mi>A</mi><mi>B</mi><mover accent=\"true\"><mi>C</mi><mo>ˉ</mo></mover></mrow><annotation encoding=\"application/x-tex\">\\bar A\\bar BD+(A\\oplus B)C+AB\\bar C</annotation></semantics></math></span>"
+       },
+       {
+        "id": "b",
+        "type": "math",
+        "value": "\\bar A\\bar BC+(A\\oplus B)D+AB\\bar C",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mover accent=\"true\"><mi>A</mi><mo>ˉ</mo></mover><mover accent=\"true\"><mi>B</mi><mo>ˉ</mo></mover><mi>C</mi><mo>+</mo><mo stretchy=\"false\">(</mo><mi>A</mi><mo>⊕</mo><mi>B</mi><mo stretchy=\"false\">)</mo><mi>D</mi><mo>+</mo><mi>A</mi><mi>B</mi><mover accent=\"true\"><mi>C</mi><mo>ˉ</mo></mover></mrow><annotation encoding=\"application/x-tex\">\\bar A\\bar BC+(A\\oplus B)D+AB\\bar C</annotation></semantics></math></span>"
+       },
+       {
+        "id": "c",
+        "type": "math",
+        "value": "\\bar A\\bar BD+(A\\oplus B)C+ABC",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mover accent=\"true\"><mi>A</mi><mo>ˉ</mo></mover><mover accent=\"true\"><mi>B</mi><mo>ˉ</mo></mover><mi>D</mi><mo>+</mo><mo stretchy=\"false\">(</mo><mi>A</mi><mo>⊕</mo><mi>B</mi><mo stretchy=\"false\">)</mo><mi>C</mi><mo>+</mo><mi>A</mi><mi>B</mi><mi>C</mi></mrow><annotation encoding=\"application/x-tex\">\\bar A\\bar BD+(A\\oplus B)C+ABC</annotation></semantics></math></span>"
+       },
+       {
+        "id": "d",
+        "type": "math",
+        "value": "ABD+(A\\oplus B)C+\\bar A\\bar B\\bar C",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mi>D</mi><mo>+</mo><mo stretchy=\"false\">(</mo><mi>A</mi><mo>⊕</mo><mi>B</mi><mo stretchy=\"false\">)</mo><mi>C</mi><mo>+</mo><mover accent=\"true\"><mi>A</mi><mo>ˉ</mo></mover><mover accent=\"true\"><mi>B</mi><mo>ˉ</mo></mover><mover accent=\"true\"><mi>C</mi><mo>ˉ</mo></mover></mrow><annotation encoding=\"application/x-tex\">ABD+(A\\oplus B)C+\\bar A\\bar B\\bar C</annotation></semantics></math></span>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "$AB=00$: $XY=01$, נבחרת $I_1=D$. $AB=01$ ו-$AB=10$: $XY=00$, נבחרת $I_0=C$. $AB=11$: $XY=10$, נבחרת $I_2=\\bar C$. כניסה $I_3$ לא נבחרת. התשובה השנייה מחליפה בין $I_0$ ל-$I_1$. השלישית שוכחת את הקו על $C$. הרביעית מחליפה בין $X$ ל-$Y$.",
+      "recap": "טבלה של ארבע שורות, ואז סכום של $m(AB)$ כפול הכניסה",
+      "questionHtml": "מפענח <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn><mo>→</mo><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">2\\to4</annotation></semantics></math></span> על <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">AB</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>X</mi><mo>=</mo><msub><mi>D</mi><mn>3</mn></msub></mrow><annotation encoding=\"application/x-tex\">X=D_3</annotation></semantics></math></span> ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>Y</mi><mo>=</mo><msub><mi>D</mi><mn>0</mn></msub></mrow><annotation encoding=\"application/x-tex\">Y=D_0</annotation></semantics></math></span> הם קווי הבחירה של מרבב <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn><mo>:</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">4:1</annotation></semantics></math></span> (<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>X</mi></mrow><annotation encoding=\"application/x-tex\">X</annotation></semantics></math></span> הוא ה-MSB), והכניסות הן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>0</mn></msub><mo>=</mo><mi>C</mi></mrow><annotation encoding=\"application/x-tex\">I_0=C</annotation></semantics></math></span>, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>1</mn></msub><mo>=</mo><mi>D</mi></mrow><annotation encoding=\"application/x-tex\">I_1=D</annotation></semantics></math></span>, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>2</mn></msub><mo>=</mo><mover accent=\"true\"><mi>C</mi><mo>ˉ</mo></mover></mrow><annotation encoding=\"application/x-tex\">I_2=\\bar C</annotation></semantics></math></span>, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>3</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">I_3=1</annotation></semantics></math></span>. איזו משוואה מתארת את היציאה?",
+      "explanationHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mo>=</mo><mn>00</mn></mrow><annotation encoding=\"application/x-tex\">AB=00</annotation></semantics></math></span>: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>X</mi><mi>Y</mi><mo>=</mo><mn>01</mn></mrow><annotation encoding=\"application/x-tex\">XY=01</annotation></semantics></math></span>, נבחרת <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>1</mn></msub><mo>=</mo><mi>D</mi></mrow><annotation encoding=\"application/x-tex\">I_1=D</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mo>=</mo><mn>01</mn></mrow><annotation encoding=\"application/x-tex\">AB=01</annotation></semantics></math></span> ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding=\"application/x-tex\">AB=10</annotation></semantics></math></span>: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>X</mi><mi>Y</mi><mo>=</mo><mn>00</mn></mrow><annotation encoding=\"application/x-tex\">XY=00</annotation></semantics></math></span>, נבחרת <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>0</mn></msub><mo>=</mo><mi>C</mi></mrow><annotation encoding=\"application/x-tex\">I_0=C</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mo>=</mo><mn>11</mn></mrow><annotation encoding=\"application/x-tex\">AB=11</annotation></semantics></math></span>: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>X</mi><mi>Y</mi><mo>=</mo><mn>10</mn></mrow><annotation encoding=\"application/x-tex\">XY=10</annotation></semantics></math></span>, נבחרת <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>2</mn></msub><mo>=</mo><mover accent=\"true\"><mi>C</mi><mo>ˉ</mo></mover></mrow><annotation encoding=\"application/x-tex\">I_2=\\bar C</annotation></semantics></math></span>. כניסה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>3</mn></msub></mrow><annotation encoding=\"application/x-tex\">I_3</annotation></semantics></math></span> לא נבחרת. התשובה השנייה מחליפה בין <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>0</mn></msub></mrow><annotation encoding=\"application/x-tex\">I_0</annotation></semantics></math></span> ל-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>I</mi><mn>1</mn></msub></mrow><annotation encoding=\"application/x-tex\">I_1</annotation></semantics></math></span>. השלישית שוכחת את הקו על <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>C</mi></mrow><annotation encoding=\"application/x-tex\">C</annotation></semantics></math></span>. הרביעית מחליפה בין <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>X</mi></mrow><annotation encoding=\"application/x-tex\">X</annotation></semantics></math></span> ל-<span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>Y</mi></mrow><annotation encoding=\"application/x-tex\">Y</annotation></semantics></math></span>.</span>",
+      "recapHtml": "טבלה של ארבע שורות, ואז סכום של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>m</mi><mo stretchy=\"false\">(</mo><mi>A</mi><mi>B</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">m(AB)</annotation></semantics></math></span> כפול הכניסה"
+     },
+     {
+      "bankId": "23A-A-Q15",
+      "recap": "$AB=00$ ו-$11$ בוחרים את $D$, ו-$01$ ו-$10$ בוחרים כניסות שונות",
+      "recapHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mo>=</mo><mn>00</mn></mrow><annotation encoding=\"application/x-tex\">AB=00</annotation></semantics></math></span> ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>11</mn></mrow><annotation encoding=\"application/x-tex\">11</annotation></semantics></math></span> בוחרים את <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>D</mi></mrow><annotation encoding=\"application/x-tex\">D</annotation></semantics></math></span>, ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>01</mn></mrow><annotation encoding=\"application/x-tex\">01</annotation></semantics></math></span> ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>10</mn></mrow><annotation encoding=\"application/x-tex\">10</annotation></semantics></math></span> בוחרים כניסות שונות"
+     },
+     {
+      "bankId": "24B-A-Q15",
+      "recap": "$AB=00$ ו-$01$ בוחרים את אותה כניסה, ולכן $\\bar A\\,C$",
+      "recapHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mo>=</mo><mn>00</mn></mrow><annotation encoding=\"application/x-tex\">AB=00</annotation></semantics></math></span> ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>01</mn></mrow><annotation encoding=\"application/x-tex\">01</annotation></semantics></math></span> בוחרים את אותה כניסה, ולכן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mover accent=\"true\"><mi>A</mi><mo>ˉ</mo></mover><mtext> </mtext><mi>C</mi></mrow><annotation encoding=\"application/x-tex\">\\bar A\\,C</annotation></semantics></math></span>"
+     }
+    ]
+   },
+   {
+    "id": "C05",
+    "order": 5,
+    "icon": "➕",
+    "title": "חצי מחבר, מחבר מלא ומחבר שרשרת",
+    "goal": "לחשב את היציאות של HA ושל FA, לבנות מחבר של כמה סיביות, ולהפוך אותו למחסר.",
+    "source": "ai-verified",
+    "boss": false,
+    "lesson": {
+     "html": "\n<table>\n<thead><tr><th>רכיב</th><th>כניסות</th><th>סכום</th><th>נשא</th></tr></thead>\n<tbody>\n<tr><td>חצי מחבר (HA)</td><td><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mo separator=\"true\">,</mo><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">A, B</annotation></semantics></math></span></td><td><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>S</mi><mo>=</mo><mi>A</mi><mo>⊕</mo><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">S=A\\oplus B</annotation></semantics></math></span></td><td><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>C</mi><mo>=</mo><mi>A</mi><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">C=AB</annotation></semantics></math></span></td></tr>\n<tr><td>מחבר מלא (FA)</td><td><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mo separator=\"true\">,</mo><mi>B</mi><mo separator=\"true\">,</mo><msub><mi>C</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub></mrow><annotation encoding=\"application/x-tex\">A, B, C_{in}</annotation></semantics></math></span></td><td><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>S</mi><mo>=</mo><mi>A</mi><mo>⊕</mo><mi>B</mi><mo>⊕</mo><msub><mi>C</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub></mrow><annotation encoding=\"application/x-tex\">S=A\\oplus B\\oplus C_{in}</annotation></semantics></math></span></td><td><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>C</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>=</mo><mi>A</mi><mi>B</mi><mo>+</mo><msub><mi>C</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>A</mi><mo>⊕</mo><mi>B</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">C_{out}=AB+C_{in}(A\\oplus B)</annotation></semantics></math></span></td></tr>\n</tbody></table>\n<ul>\n<li>FA סופר כמה מהכניסות שלו הן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span>: הסכום הוא הסיבית הימנית של הספירה, והנשא הוא השמאלית.</li>\n<li>FA בנוי משני HA ושער OR: HA ראשון על <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mo separator=\"true\">,</mo><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">A, B</annotation></semantics></math></span>, השני על הסכום ועל <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>C</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub></mrow><annotation encoding=\"application/x-tex\">C_{in}</annotation></semantics></math></span>, וה-OR מאחד את שני הנשאים.</li>\n<li><b>מחבר שרשרת (Ripple Carry) של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi></mrow><annotation encoding=\"application/x-tex\">n</annotation></semantics></math></span> סיביות:</b> <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi></mrow><annotation encoding=\"application/x-tex\">n</annotation></semantics></math></span> רכיבי FA, והנשא של כל אחד נכנס לבא אחריו. אם אין נשא נכנס לסיבית הימנית, מספיק בה HA.</li>\n<li><b>מחסר:</b> <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mo>−</mo><mi>B</mi><mo>=</mo><mi>A</mi><mo>+</mo><mover accent=\"true\"><mi>B</mi><mo>ˉ</mo></mover><mo>+</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">A-B=A+\\bar B+1</annotation></semantics></math></span>. מעבירים כל סיבית של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">B</annotation></semantics></math></span> דרך XOR עם אות <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>S</mi><mi>U</mi><mi>B</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">SUB=1</annotation></semantics></math></span> (שהופך אותה), ומכניסים <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>C</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">C_{in}=1</annotation></semantics></math></span> לסיבית הימנית. עם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>S</mi><mi>U</mi><mi>B</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">SUB=0</annotation></semantics></math></span> אותו מעגל מחבר. זה הבסיס של ה-ALU.</li>\n</ul>\n<div class=\"lesson-ex\">דוגמה: FA עם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">A=1</annotation></semantics></math></span>, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>B</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">B=0</annotation></semantics></math></span> ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>C</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">C_{in}=1</annotation></semantics></math></span>. יש שתי אחדות, ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn><mo>=</mo><mo stretchy=\"false\">[</mo><mn>10</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">2=[10]_2</annotation></semantics></math></span>, ולכן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>S</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">S=0</annotation></semantics></math></span> ו-<span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>C</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">C_{out}=1</annotation></semantics></math></span>.</span></div>\n<div class=\"lesson-trap\">⚠️ <strong>הנשא אינו XOR.</strong> כששלוש הכניסות <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span> גם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>S</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">S=1</annotation></semantics></math></span> וגם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>C</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">C_{out}=1</annotation></semantics></math></span>, כי <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn><mo>=</mo><mo stretchy=\"false\">[</mo><mn>11</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">3=[11]_2</annotation></semantics></math></span>.</span></div>\n"
+    },
+    "questions": [
+     {
+      "id": "C05-Q1",
+      "question": "מה היציאות של מחבר מלא כש-$A=1$, $B=1$ ו-$C_{in}=1$?",
+      "options": [
+       {
+        "id": "a",
+        "value": "$S=1$ וגם $C_{out}=1$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>S</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">S=1</annotation></semantics></math></span> וגם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>C</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">C_{out}=1</annotation></semantics></math></span>"
+       },
+       {
+        "id": "b",
+        "value": "$S=0$ וגם $C_{out}=1$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>S</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">S=0</annotation></semantics></math></span> וגם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>C</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">C_{out}=1</annotation></semantics></math></span>"
+       },
+       {
+        "id": "c",
+        "value": "$S=1$ וגם $C_{out}=0$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>S</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">S=1</annotation></semantics></math></span> וגם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>C</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">C_{out}=0</annotation></semantics></math></span>"
+       },
+       {
+        "id": "d",
+        "value": "$S=0$ וגם $C_{out}=0$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>S</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">S=0</annotation></semantics></math></span> וגם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>C</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">C_{out}=0</annotation></semantics></math></span>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "שלוש אחדות: $3=[11]_2$, ולכן $S=1$ ו-$C_{out}=1$. $S=0$ עם $C_{out}=1$ היא התוצאה של שתי אחדות בלבד.",
+      "recap": "FA סופר אחדות: $S$ היא הסיבית הימנית, $C_{out}$ השמאלית",
+      "questionHtml": "מה היציאות של מחבר מלא כש-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">A=1</annotation></semantics></math></span>, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>B</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">B=1</annotation></semantics></math></span> ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>C</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">C_{in}=1</annotation></semantics></math></span>?",
+      "explanationHtml": "שלוש אחדות: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn><mo>=</mo><mo stretchy=\"false\">[</mo><mn>11</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">3=[11]_2</annotation></semantics></math></span>, ולכן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>S</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">S=1</annotation></semantics></math></span> ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>C</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">C_{out}=1</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>S</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">S=0</annotation></semantics></math></span> עם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>C</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">C_{out}=1</annotation></semantics></math></span> היא התוצאה של שתי אחדות בלבד.",
+      "recapHtml": "FA סופר אחדות: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>S</mi></mrow><annotation encoding=\"application/x-tex\">S</annotation></semantics></math></span> היא הסיבית הימנית, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>C</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub></mrow><annotation encoding=\"application/x-tex\">C_{out}</annotation></semantics></math></span> השמאלית"
+     },
+     {
+      "id": "C05-Q2",
+      "question": "ממה בונים מחבר מלא אחד, אם יש רק חצאי מחברים ושער אחד נוסף?",
+      "options": [
+       {
+        "id": "a",
+        "value": "שני HA ושער OR",
+        "type": "text",
+        "html": "שני HA ושער OR"
+       },
+       {
+        "id": "b",
+        "value": "שני HA ושער AND",
+        "type": "text",
+        "html": "שני HA ושער AND"
+       },
+       {
+        "id": "c",
+        "value": "שלושה HA בלי שער נוסף",
+        "type": "text",
+        "html": "שלושה HA בלי שער נוסף"
+       },
+       {
+        "id": "d",
+        "value": "HA אחד ושער XOR",
+        "type": "text",
+        "html": "HA אחד ושער XOR"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "HA ראשון מחבר את $A$ ו-$B$, השני מחבר את הסכום עם $C_{in}$ ונותן את $S$. שני הנשאים לא יכולים להיות $1$ יחד, ולכן OR שלהם הוא $C_{out}$. שער AND היה מפספס נשא שמגיע רק מאחד מהם.",
+      "recap": "FA $=$ שני HA ועוד OR על הנשאים",
+      "questionHtml": "ממה בונים מחבר מלא אחד, אם יש רק חצאי מחברים ושער אחד נוסף?",
+      "explanationHtml": "HA ראשון מחבר את <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi></mrow><annotation encoding=\"application/x-tex\">A</annotation></semantics></math></span> ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">B</annotation></semantics></math></span>, השני מחבר את הסכום עם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>C</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub></mrow><annotation encoding=\"application/x-tex\">C_{in}</annotation></semantics></math></span> ונותן את <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>S</mi></mrow><annotation encoding=\"application/x-tex\">S</annotation></semantics></math></span>. שני הנשאים לא יכולים להיות <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span> יחד, ולכן OR שלהם הוא <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>C</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub></mrow><annotation encoding=\"application/x-tex\">C_{out}</annotation></semantics></math></span>. שער AND היה מפספס נשא שמגיע רק מאחד מהם.",
+      "recapHtml": "FA <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>=</mo></mrow><annotation encoding=\"application/x-tex\">=</annotation></semantics></math></span> שני HA ועוד OR על הנשאים"
+     },
+     {
+      "id": "C05-Q3",
+      "question": "מחבר שרשרת של $4$ סיביות (unsigned) מחבר את `0111` ואת `0101`. מה התוצאה ומה הנשא היוצא?",
+      "options": [
+       {
+        "id": "a",
+        "value": "`1100`, נשא יוצא $0$",
+        "type": "text",
+        "html": "<code class=\"tok\" dir=\"ltr\">1100</code>, נשא יוצא <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span>"
+       },
+       {
+        "id": "b",
+        "value": "`0010`, נשא יוצא $1$",
+        "type": "text",
+        "html": "<code class=\"tok\" dir=\"ltr\">0010</code>, נשא יוצא <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span>"
+       },
+       {
+        "id": "c",
+        "value": "`1100`, נשא יוצא $1$",
+        "type": "text",
+        "html": "<code class=\"tok\" dir=\"ltr\">1100</code>, נשא יוצא <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span>"
+       },
+       {
+        "id": "d",
+        "value": "`0010`, נשא יוצא $0$",
+        "type": "text",
+        "html": "<code class=\"tok\" dir=\"ltr\">0010</code>, נשא יוצא <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "$7+5=12=[1100]_2$, וזה נכנס ב-$4$ סיביות, ולכן הנשא היוצא $0$. התשובות עם `0010` הן XOR של הסיביות בלי נשאים.",
+      "recap": "נשא יוצא $1$ רק כשהסכום גדול מ-$15$",
+      "questionHtml": "מחבר שרשרת של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">4</annotation></semantics></math></span> סיביות (unsigned) מחבר את <code class=\"tok\" dir=\"ltr\">0111</code> ואת <code class=\"tok\" dir=\"ltr\">0101</code>. מה התוצאה ומה הנשא היוצא?",
+      "explanationHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>7</mn><mo>+</mo><mn>5</mn><mo>=</mo><mn>12</mn><mo>=</mo><mo stretchy=\"false\">[</mo><mn>1100</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">7+5=12=[1100]_2</annotation></semantics></math></span>, וזה נכנס ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">4</annotation></semantics></math></span> סיביות, ולכן הנשא היוצא <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span>. התשובות עם <code class=\"tok\" dir=\"ltr\">0010</code> הן XOR של הסיביות בלי נשאים.",
+      "recapHtml": "נשא יוצא <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span> רק כשהסכום גדול מ-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>15</mn></mrow><annotation encoding=\"application/x-tex\">15</annotation></semantics></math></span>"
+     },
+     {
+      "id": "C05-Q4",
+      "question": "מחבר של $n$ סיביות צריך לחשב $A-B$. מה מחברים לכניסות?",
+      "options": [
+       {
+        "id": "a",
+        "value": "כל סיבית של $B$ דרך XOR עם $1$, ו-$C_{in}=1$",
+        "type": "text",
+        "html": "כל סיבית של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">B</annotation></semantics></math></span> דרך XOR עם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span>, ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>C</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">C_{in}=1</annotation></semantics></math></span>"
+       },
+       {
+        "id": "b",
+        "value": "כל סיבית של $B$ דרך XOR עם $1$, ו-$C_{in}=0$",
+        "type": "text",
+        "html": "כל סיבית של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">B</annotation></semantics></math></span> דרך XOR עם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span>, ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>C</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">C_{in}=0</annotation></semantics></math></span>"
+       },
+       {
+        "id": "c",
+        "value": "כל סיבית של $B$ דרך XOR עם $0$, ו-$C_{in}=1$",
+        "type": "text",
+        "html": "כל סיבית של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">B</annotation></semantics></math></span> דרך XOR עם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span>, ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>C</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">C_{in}=1</annotation></semantics></math></span>"
+       },
+       {
+        "id": "d",
+        "value": "כל סיבית של $B$ דרך AND עם $1$, ו-$C_{in}=1$",
+        "type": "text",
+        "html": "כל סיבית של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">B</annotation></semantics></math></span> דרך AND עם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span>, ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>C</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">C_{in}=1</annotation></semantics></math></span>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "$A-B=A+\\bar B+1$. XOR עם $1$ הופך את הסיבית ($\\bar B$), ו-$C_{in}=1$ מוסיף את ה-$1$. עם $C_{in}=0$ מתקבל $A-B-1$. XOR עם $0$ ו-AND עם $1$ משאירים את $B$ כמו שהוא, ואז מתקבל $A+B+1$.",
+      "recap": "מחסר: $\\bar B$ דרך XOR, ועוד $C_{in}=1$",
+      "questionHtml": "מחבר של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi></mrow><annotation encoding=\"application/x-tex\">n</annotation></semantics></math></span> סיביות צריך לחשב <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mo>−</mo><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">A-B</annotation></semantics></math></span>. מה מחברים לכניסות?",
+      "explanationHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mo>−</mo><mi>B</mi><mo>=</mo><mi>A</mi><mo>+</mo><mover accent=\"true\"><mi>B</mi><mo>ˉ</mo></mover><mo>+</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">A-B=A+\\bar B+1</annotation></semantics></math></span>. XOR עם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span> הופך את הסיבית (<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mover accent=\"true\"><mi>B</mi><mo>ˉ</mo></mover></mrow><annotation encoding=\"application/x-tex\">\\bar B</annotation></semantics></math></span>), ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>C</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">C_{in}=1</annotation></semantics></math></span> מוסיף את ה-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span>. עם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>C</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">C_{in}=0</annotation></semantics></math></span> מתקבל <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mo>−</mo><mi>B</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">A-B-1</annotation></semantics></math></span>. XOR עם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span> ו-AND עם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span> משאירים את <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">B</annotation></semantics></math></span> כמו שהוא, ואז מתקבל <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mo>+</mo><mi>B</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">A+B+1</annotation></semantics></math></span>.</span>",
+      "recapHtml": "מחסר: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mover accent=\"true\"><mi>B</mi><mo>ˉ</mo></mover></mrow><annotation encoding=\"application/x-tex\">\\bar B</annotation></semantics></math></span> דרך XOR, ועוד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>C</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">C_{in}=1</annotation></semantics></math></span>"
+     },
+     {
+      "id": "C05-Q5",
+      "question": "איזה ביטוי שווה ל-$C_{out}$ של מחבר מלא?",
+      "options": [
+       {
+        "id": "a",
+        "type": "math",
+        "value": "AB+C_{in}(A\\oplus B)",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mo>+</mo><msub><mi>C</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><mo stretchy=\"false\">(</mo><mi>A</mi><mo>⊕</mo><mi>B</mi><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">AB+C_{in}(A\\oplus B)</annotation></semantics></math></span>"
+       },
+       {
+        "id": "b",
+        "type": "math",
+        "value": "A\\oplus B\\oplus C_{in}",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mo>⊕</mo><mi>B</mi><mo>⊕</mo><msub><mi>C</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub></mrow><annotation encoding=\"application/x-tex\">A\\oplus B\\oplus C_{in}</annotation></semantics></math></span>"
+       },
+       {
+        "id": "c",
+        "type": "math",
+        "value": "AB\\,C_{in}",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mtext> </mtext><msub><mi>C</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub></mrow><annotation encoding=\"application/x-tex\">AB\\,C_{in}</annotation></semantics></math></span>"
+       },
+       {
+        "id": "d",
+        "type": "math",
+        "value": "(A+B)\\oplus C_{in}",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">(</mo><mi>A</mi><mo>+</mo><mi>B</mi><mo stretchy=\"false\">)</mo><mo>⊕</mo><msub><mi>C</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub></mrow><annotation encoding=\"application/x-tex\">(A+B)\\oplus C_{in}</annotation></semantics></math></span>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "יש נשא כששתי כניסות לפחות הן $1$: או $A=B=1$, או שאחת מהן $1$ וגם $C_{in}=1$. $A\\oplus B\\oplus C_{in}$ הוא הסכום $S$. $ABC_{in}$ מפספס את המקרה של שתי אחדות בדיוק. $(A+B)\\oplus C_{in}$ שווה $0$ כשכל הכניסות $1$, אבל אז יש נשא.",
+      "recap": "$C_{out}$ היא פונקציית הרוב של שלוש הכניסות",
+      "questionHtml": "איזה ביטוי שווה ל-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>C</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub></mrow><annotation encoding=\"application/x-tex\">C_{out}</annotation></semantics></math></span> של מחבר מלא?",
+      "explanationHtml": "יש נשא כששתי כניסות לפחות הן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span>: או <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mo>=</mo><mi>B</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">A=B=1</annotation></semantics></math></span>, או שאחת מהן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span> וגם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>C</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">C_{in}=1</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mo>⊕</mo><mi>B</mi><mo>⊕</mo><msub><mi>C</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub></mrow><annotation encoding=\"application/x-tex\">A\\oplus B\\oplus C_{in}</annotation></semantics></math></span> הוא הסכום <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>S</mi></mrow><annotation encoding=\"application/x-tex\">S</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><msub><mi>C</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub></mrow><annotation encoding=\"application/x-tex\">ABC_{in}</annotation></semantics></math></span> מפספס את המקרה של שתי אחדות בדיוק. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">(</mo><mi>A</mi><mo>+</mo><mi>B</mi><mo stretchy=\"false\">)</mo><mo>⊕</mo><msub><mi>C</mi><mrow><mi>i</mi><mi>n</mi></mrow></msub></mrow><annotation encoding=\"application/x-tex\">(A+B)\\oplus C_{in}</annotation></semantics></math></span> שווה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span> כשכל הכניסות <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span>, אבל אז יש נשא.",
+      "recapHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>C</mi><mrow><mi>o</mi><mi>u</mi><mi>t</mi></mrow></msub></mrow><annotation encoding=\"application/x-tex\">C_{out}</annotation></semantics></math></span> היא פונקציית הרוב של שלוש הכניסות"
+     }
+    ]
+   },
+   {
+    "id": "C06",
+    "order": 6,
+    "icon": "✖️",
+    "title": "מכפל בקבוע מ-HA ומ-FA",
+    "goal": "לספור כמה רכיבי HA ו-FA וכמה יציאות יש במעגל שכופל מספר unsigned בקבוע.",
+    "source": "ai-verified",
+    "boss": false,
+    "lesson": {
+     "html": "\n<p>כפל של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi></mrow><annotation encoding=\"application/x-tex\">A</annotation></semantics></math></span> (בן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi></mrow><annotation encoding=\"application/x-tex\">n</annotation></semantics></math></span> סיביות) בקבוע <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>K</mi></mrow><annotation encoding=\"application/x-tex\">K</annotation></semantics></math></span> הוא סכום של עותקים מוזזים של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi></mrow><annotation encoding=\"application/x-tex\">A</annotation></semantics></math></span>: עותק מוזז ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>i</mi></mrow><annotation encoding=\"application/x-tex\">i</annotation></semantics></math></span> מקומות לכל סיבית <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span> של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>K</mi></mrow><annotation encoding=\"application/x-tex\">K</annotation></semantics></math></span>. למשל <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>13</mn><mo>=</mo><mo stretchy=\"false\">[</mo><mn>1101</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">13=[1101]_2</annotation></semantics></math></span>, ולכן <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>13</mn><mi>A</mi><mo>=</mo><mi>A</mi><mo>+</mo><mn>4</mn><mi>A</mi><mo>+</mo><mn>8</mn><mi>A</mi></mrow><annotation encoding=\"application/x-tex\">13A=A+4A+8A</annotation></semantics></math></span>.</span></p>\n<h3>ספירה לפי עמודות</h3>\n<ul>\n<li>רושמים כמה סיביות יש בכל עמודה (מיקום <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>j</mi></mrow><annotation encoding=\"application/x-tex\">j</annotation></semantics></math></span>), מימין לשמאל.</li>\n<li>בכל עמודה: כל עוד יש בה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">3</annotation></semantics></math></span> סיביות או יותר, FA מחליף שלוש סיביות בסיבית סכום אחת שנשארת בעמודה, ושולח נשא לעמודה הבאה. אם נשארו <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">2</annotation></semantics></math></span> סיביות, HA. סיבית אחת היא יציאה.</li>\n<li>הנשאים נוספים לעמודה הבאה לפני שמטפלים בה.</li>\n</ul>\n<div class=\"lesson-rule\">🔑 <strong>בדיקות מהירות:</strong> מספר היציאות הוא מספר הסיביות של המכפלה הגדולה ביותר, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>K</mi><mo>⋅</mo><mo stretchy=\"false\">(</mo><msup><mn>2</mn><mi>n</mi></msup><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">K\\cdot(2^n-1)</annotation></semantics></math></span>. ומספר ה-FA שווה למספר הסיביות שנכנסות (מספר האחדות ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>K</mi></mrow><annotation encoding=\"application/x-tex\">K</annotation></semantics></math></span> כפול <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi></mrow><annotation encoding=\"application/x-tex\">n</annotation></semantics></math></span>) פחות מספר היציאות, כי כל FA מקטין את מספר הסיביות באחת ו-HA לא.</div>\n<div class=\"lesson-ex\">דוגמה: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi></mrow><annotation encoding=\"application/x-tex\">A</annotation></semantics></math></span> בן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">3</annotation></semantics></math></span> סיביות כפול <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>7</mn><mo>=</mo><mo stretchy=\"false\">[</mo><mn>111</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">7=[111]_2</annotation></semantics></math></span>. שלוש שורות מוזזות ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">0, 1, 2</annotation></semantics></math></span>, והעמודות <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>j</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">j=0</annotation></semantics></math></span> עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">4</annotation></semantics></math></span> מכילות <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>3</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1, 2, 3, 2, 1</annotation></semantics></math></span> סיביות.<br>\nעמודה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span>: יציאה. עמודה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span>: HA (נשא אחד). עמודה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">2</annotation></semantics></math></span>: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">3+1=4</annotation></semantics></math></span> סיביות, FA ואחריו HA (שני נשאים). עמודה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">3</annotation></semantics></math></span>: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">2+2=4</annotation></semantics></math></span>, שוב FA ו-HA. עמודה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">4</annotation></semantics></math></span>: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">1+2=3</annotation></semantics></math></span>, FA. עמודה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>5</mn></mrow><annotation encoding=\"application/x-tex\">5</annotation></semantics></math></span>: הנשא האחרון הוא יציאה.<br>\nסך הכול <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">3</annotation></semantics></math></span> HA, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">3</annotation></semantics></math></span> FA ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>6</mn></mrow><annotation encoding=\"application/x-tex\">6</annotation></semantics></math></span> יציאות. בדיקה: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>7</mn><mo>⋅</mo><mn>7</mn><mo>=</mo><mn>49</mn><mo>&lt;</mo><mn>64</mn></mrow><annotation encoding=\"application/x-tex\">7\\cdot7=49&lt;64</annotation></semantics></math></span>, כלומר <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>6</mn></mrow><annotation encoding=\"application/x-tex\">6</annotation></semantics></math></span> סיביות, וגם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>9</mn><mo>−</mo><mn>6</mn><mo>=</mo><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">9-6=3</annotation></semantics></math></span> רכיבי FA.</div>\n<div class=\"lesson-trap\">⚠️ <strong>לא סופרים יציאות לפי אורך השורות.</strong> <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi></mrow><annotation encoding=\"application/x-tex\">n</annotation></semantics></math></span> ועוד מספר הסיביות של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>K</mi></mrow><annotation encoding=\"application/x-tex\">K</annotation></semantics></math></span> הוא רק חסם עליון. מספר היציאות נקבע לפי המכפלה הגדולה ביותר: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">3</annotation></semantics></math></span> סיביות כפול <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>17</mn></mrow><annotation encoding=\"application/x-tex\">17</annotation></semantics></math></span> נותן לכל היותר <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>119</mn></mrow><annotation encoding=\"application/x-tex\">119</annotation></semantics></math></span>, כלומר <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>7</mn></mrow><annotation encoding=\"application/x-tex\">7</annotation></semantics></math></span> יציאות ולא <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>8</mn></mrow><annotation encoding=\"application/x-tex\">8</annotation></semantics></math></span>.</span></div>\n"
+    },
+    "questions": [
+     {
+      "id": "C06-Q1",
+      "question": "מעגל כופל מספר unsigned בן $4$ סיביות ב-$9$. כמה יציאות יש לו?",
+      "options": [
+       {
+        "id": "a",
+        "value": "8",
+        "type": "text",
+        "html": "8"
+       },
+       {
+        "id": "b",
+        "value": "7",
+        "type": "text",
+        "html": "7"
+       },
+       {
+        "id": "c",
+        "value": "9",
+        "type": "text",
+        "html": "9"
+       },
+       {
+        "id": "d",
+        "value": "16",
+        "type": "text",
+        "html": "16"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "המכפלה הגדולה ביותר היא $9\\cdot15=135$, ו-$128\\le135<256$, ולכן $8$ יציאות. $7$ סיביות מגיעות רק עד $127$. $9$ ו-$16$ הם יותר מהדרוש.",
+      "recap": "יציאות: מספר הסיביות של $K\\cdot(2^n-1)$",
+      "questionHtml": "מעגל כופל מספר unsigned בן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">4</annotation></semantics></math></span> סיביות ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>9</mn></mrow><annotation encoding=\"application/x-tex\">9</annotation></semantics></math></span>. כמה יציאות יש לו?",
+      "explanationHtml": "המכפלה הגדולה ביותר היא <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>9</mn><mo>⋅</mo><mn>15</mn><mo>=</mo><mn>135</mn></mrow><annotation encoding=\"application/x-tex\">9\\cdot15=135</annotation></semantics></math></span>, ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>128</mn><mo>≤</mo><mn>135</mn><mo>&lt;</mo><mn>256</mn></mrow><annotation encoding=\"application/x-tex\">128\\le135&lt;256</annotation></semantics></math></span>, ולכן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>8</mn></mrow><annotation encoding=\"application/x-tex\">8</annotation></semantics></math></span> יציאות. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>7</mn></mrow><annotation encoding=\"application/x-tex\">7</annotation></semantics></math></span> סיביות מגיעות רק עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>127</mn></mrow><annotation encoding=\"application/x-tex\">127</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>9</mn></mrow><annotation encoding=\"application/x-tex\">9</annotation></semantics></math></span> ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>16</mn></mrow><annotation encoding=\"application/x-tex\">16</annotation></semantics></math></span> הם יותר מהדרוש.",
+      "recapHtml": "יציאות: מספר הסיביות של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>K</mi><mo>⋅</mo><mo stretchy=\"false\">(</mo><msup><mn>2</mn><mi>n</mi></msup><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">K\\cdot(2^n-1)</annotation></semantics></math></span>"
+     },
+     {
+      "id": "C06-Q2",
+      "question": "מעגל כופל מספר unsigned בן $4$ סיביות ב-$5$, בעזרת רכיבי HA ו-FA (כמה שפחות רכיבים). מה נכון?",
+      "options": [
+       {
+        "id": "a",
+        "value": "$3$ HA, $1$ FA ו-$7$ יציאות",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">3</annotation></semantics></math></span> HA, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span> FA ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>7</mn></mrow><annotation encoding=\"application/x-tex\">7</annotation></semantics></math></span> יציאות"
+       },
+       {
+        "id": "b",
+        "value": "$4$ HA, $0$ FA ו-$7$ יציאות",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">4</annotation></semantics></math></span> HA, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span> FA ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>7</mn></mrow><annotation encoding=\"application/x-tex\">7</annotation></semantics></math></span> יציאות"
+       },
+       {
+        "id": "c",
+        "value": "$3$ HA, $1$ FA ו-$8$ יציאות",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">3</annotation></semantics></math></span> HA, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span> FA ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>8</mn></mrow><annotation encoding=\"application/x-tex\">8</annotation></semantics></math></span> יציאות"
+       },
+       {
+        "id": "d",
+        "value": "$2$ HA, $2$ FA ו-$7$ יציאות",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">2</annotation></semantics></math></span> HA, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">2</annotation></semantics></math></span> FA ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>7</mn></mrow><annotation encoding=\"application/x-tex\">7</annotation></semantics></math></span> יציאות"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "$5=[101]_2$: שתי שורות מוזזות ב-$0$ וב-$2$. בעמודות $0$ עד $5$ יש $1, 1, 2, 2, 1, 1$ סיביות. עמודה $2$: HA. עמודה $3$: $2+1=3$, FA. עמודות $4$ ו-$5$: $1+1=2$, HA בכל אחת. עמודה $6$: הנשא הוא יציאה. סך הכול $3$ HA ו-$1$ FA. בדיקה: $5\\cdot15=75$ דורש $7$ סיביות, וגם $8-7=1$ FA.",
+      "recap": "עמודה עם $3$ סיביות: FA. עם $2$: HA",
+      "questionHtml": "מעגל כופל מספר unsigned בן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">4</annotation></semantics></math></span> סיביות ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>5</mn></mrow><annotation encoding=\"application/x-tex\">5</annotation></semantics></math></span>, בעזרת רכיבי HA ו-FA (כמה שפחות רכיבים). מה נכון?",
+      "explanationHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>5</mn><mo>=</mo><mo stretchy=\"false\">[</mo><mn>101</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">5=[101]_2</annotation></semantics></math></span>: שתי שורות מוזזות ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span> וב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">2</annotation></semantics></math></span>. בעמודות <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span> עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>5</mn></mrow><annotation encoding=\"application/x-tex\">5</annotation></semantics></math></span> יש <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>2</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1, 1, 2, 2, 1, 1</annotation></semantics></math></span> סיביות. עמודה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">2</annotation></semantics></math></span>: HA. עמודה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">3</annotation></semantics></math></span>: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">2+1=3</annotation></semantics></math></span>, FA. עמודות <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">4</annotation></semantics></math></span> ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>5</mn></mrow><annotation encoding=\"application/x-tex\">5</annotation></semantics></math></span>: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">1+1=2</annotation></semantics></math></span>, HA בכל אחת. עמודה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>6</mn></mrow><annotation encoding=\"application/x-tex\">6</annotation></semantics></math></span>: הנשא הוא יציאה. סך הכול <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">3</annotation></semantics></math></span> HA ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span> FA. בדיקה: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>5</mn><mo>⋅</mo><mn>15</mn><mo>=</mo><mn>75</mn></mrow><annotation encoding=\"application/x-tex\">5\\cdot15=75</annotation></semantics></math></span> דורש <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>7</mn></mrow><annotation encoding=\"application/x-tex\">7</annotation></semantics></math></span> סיביות, וגם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>8</mn><mo>−</mo><mn>7</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">8-7=1</annotation></semantics></math></span> FA.",
+      "recapHtml": "עמודה עם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">3</annotation></semantics></math></span> סיביות: FA. עם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">2</annotation></semantics></math></span>: HA"
+     },
+     {
+      "id": "C06-Q3",
+      "question": "מעגל כופל מספר unsigned בן $5$ סיביות ב-$21$. כמה רכיבי FA יש בו?",
+      "options": [
+       {
+        "id": "a",
+        "value": "5",
+        "type": "text",
+        "html": "5"
+       },
+       {
+        "id": "b",
+        "value": "10",
+        "type": "text",
+        "html": "10"
+       },
+       {
+        "id": "c",
+        "value": "15",
+        "type": "text",
+        "html": "15"
+       },
+       {
+        "id": "d",
+        "value": "6",
+        "type": "text",
+        "html": "6"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "$21=[10101]_2$: שלוש שורות של $5$ סיביות, כלומר $15$ סיביות נכנסות. המכפלה הגדולה ביותר $21\\cdot31=651$ דורשת $10$ יציאות. כל FA מקטין באחת את מספר הסיביות, ולכן $15-10=5$ רכיבי FA. $15$ הוא מספר הסיביות שנכנסות, ו-$10$ הוא מספר היציאות.",
+      "recap": "FA $=$ סיביות שנכנסות פחות יציאות",
+      "questionHtml": "מעגל כופל מספר unsigned בן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>5</mn></mrow><annotation encoding=\"application/x-tex\">5</annotation></semantics></math></span> סיביות ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>21</mn></mrow><annotation encoding=\"application/x-tex\">21</annotation></semantics></math></span>. כמה רכיבי FA יש בו?",
+      "explanationHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>21</mn><mo>=</mo><mo stretchy=\"false\">[</mo><mn>10101</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">21=[10101]_2</annotation></semantics></math></span>: שלוש שורות של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>5</mn></mrow><annotation encoding=\"application/x-tex\">5</annotation></semantics></math></span> סיביות, כלומר <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>15</mn></mrow><annotation encoding=\"application/x-tex\">15</annotation></semantics></math></span> סיביות נכנסות. המכפלה הגדולה ביותר <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>21</mn><mo>⋅</mo><mn>31</mn><mo>=</mo><mn>651</mn></mrow><annotation encoding=\"application/x-tex\">21\\cdot31=651</annotation></semantics></math></span> דורשת <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>10</mn></mrow><annotation encoding=\"application/x-tex\">10</annotation></semantics></math></span> יציאות. כל FA מקטין באחת את מספר הסיביות, ולכן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>15</mn><mo>−</mo><mn>10</mn><mo>=</mo><mn>5</mn></mrow><annotation encoding=\"application/x-tex\">15-10=5</annotation></semantics></math></span> רכיבי FA. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>15</mn></mrow><annotation encoding=\"application/x-tex\">15</annotation></semantics></math></span> הוא מספר הסיביות שנכנסות, ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>10</mn></mrow><annotation encoding=\"application/x-tex\">10</annotation></semantics></math></span> הוא מספר היציאות.",
+      "recapHtml": "FA <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>=</mo></mrow><annotation encoding=\"application/x-tex\">=</annotation></semantics></math></span> סיביות שנכנסות פחות יציאות"
+     },
+     {
+      "bankId": "22A-A-Q16",
+      "recap": "$13=[1101]_2$: שלוש שורות, $4$ HA, $6$ FA ו-$9$ יציאות",
+      "recapHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>13</mn><mo>=</mo><mo stretchy=\"false\">[</mo><mn>1101</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">13=[1101]_2</annotation></semantics></math></span>: שלוש שורות, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">4</annotation></semantics></math></span> HA, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>6</mn></mrow><annotation encoding=\"application/x-tex\">6</annotation></semantics></math></span> FA ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>9</mn></mrow><annotation encoding=\"application/x-tex\">9</annotation></semantics></math></span> יציאות"
+     },
+     {
+      "bankId": "23A-B-Q16",
+      "recap": "$25\\cdot31=775$: $10$ יציאות, ו-$15-10=5$ FA",
+      "recapHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>25</mn><mo>⋅</mo><mn>31</mn><mo>=</mo><mn>775</mn></mrow><annotation encoding=\"application/x-tex\">25\\cdot31=775</annotation></semantics></math></span>: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>10</mn></mrow><annotation encoding=\"application/x-tex\">10</annotation></semantics></math></span> יציאות, ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>15</mn><mo>−</mo><mn>10</mn><mo>=</mo><mn>5</mn></mrow><annotation encoding=\"application/x-tex\">15-10=5</annotation></semantics></math></span> FA"
+     },
+     {
+      "bankId": "24S-A-Q16",
+      "recap": "$15\\cdot15=225<256$: $8$ יציאות, ו-$16-8=8$ FA",
+      "recapHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>15</mn><mo>⋅</mo><mn>15</mn><mo>=</mo><mn>225</mn><mo>&lt;</mo><mn>256</mn></mrow><annotation encoding=\"application/x-tex\">15\\cdot15=225&lt;256</annotation></semantics></math></span>: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>8</mn></mrow><annotation encoding=\"application/x-tex\">8</annotation></semantics></math></span> יציאות, ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>16</mn><mo>−</mo><mn>8</mn><mo>=</mo><mn>8</mn></mrow><annotation encoding=\"application/x-tex\">16-8=8</annotation></semantics></math></span> FA"
+     }
+    ]
+   },
+   {
+    "id": "C07",
+    "order": 7,
+    "icon": "⏱️",
+    "title": "דלגלגים ואוגרי הזזה",
+    "goal": "להבדיל בין נועל לדלגלג, ולעקוב אחרי אוגר הזזה עם משוב קדימה, במחזוריות ואחורה.",
+    "source": "ai-verified",
+    "boss": false,
+    "lesson": {
+     "html": "\n<ul>\n<li><b>נועל D (latch):</b> שקוף כל עוד השעון <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span>: היציאה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>Q</mi></mrow><annotation encoding=\"application/x-tex\">Q</annotation></semantics></math></span> עוקבת אחרי <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>D</mi></mrow><annotation encoding=\"application/x-tex\">D</annotation></semantics></math></span>. כשהשעון <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span> הוא שומר את הערך.</li>\n<li><b>דלגלג D (flip-flop):</b> <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>Q</mi></mrow><annotation encoding=\"application/x-tex\">Q</annotation></semantics></math></span> מקבל את הערך של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>D</mi></mrow><annotation encoding=\"application/x-tex\">D</annotation></semantics></math></span> <b>רק בעליית שעון</b>, ושומר אותו עד העלייה הבאה.</li>\n<li><b>אוגר:</b> <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi></mrow><annotation encoding=\"application/x-tex\">n</annotation></semantics></math></span> דלגלגים עם שעון משותף. זיכרון בנוי ממערך של אוגרים, ומפענח כתובת בוחר אחד מהם.</li>\n</ul>\n<h3>אוגר הזזה עם משוב</h3>\n<p>בכל עליית שעון כל הדלגלגים מתעדכנים <b>יחד</b>, לפי הערכים שהיו לפני העלייה: כל ערך עובר מקום אחד ימינה, והדלגלג השמאלי מקבל את המשוב (למשל XOR של כמה יציאות).</p>\n<div class=\"lesson-ex\">דוגמה: שלושה דלגלגים, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>D</mi><mn>2</mn></msub><mo>=</mo><msub><mi>Q</mi><mn>1</mn></msub><mo>⊕</mo><msub><mi>Q</mi><mn>0</mn></msub></mrow><annotation encoding=\"application/x-tex\">D_2=Q_1\\oplus Q_0</annotation></semantics></math></span>, ומצב התחלה <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><msub><mi>Q</mi><mn>2</mn></msub><mo separator=\"true\">,</mo><msub><mi>Q</mi><mn>1</mn></msub><mo separator=\"true\">,</mo><msub><mi>Q</mi><mn>0</mn></msub><mo stretchy=\"false\">]</mo><mo>=</mo><mo stretchy=\"false\">[</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>0</mn><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">[Q_2,Q_1,Q_0]=[1,0,0]</annotation></semantics></math></span>.</span><br>\n<span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>0</mn><mo stretchy=\"false\">]</mo><mo>→</mo><mo stretchy=\"false\">[</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>0</mn><mo stretchy=\"false\">]</mo><mo>→</mo><mo stretchy=\"false\">[</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo stretchy=\"false\">]</mo><mo>→</mo><mo stretchy=\"false\">[</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>0</mn><mo stretchy=\"false\">]</mo><mo>→</mo><mo stretchy=\"false\">[</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>1</mn><mo stretchy=\"false\">]</mo><mo>→</mo><mo stretchy=\"false\">[</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>1</mn><mo stretchy=\"false\">]</mo><mo>→</mo><mo stretchy=\"false\">[</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo stretchy=\"false\">]</mo><mo>→</mo><mo stretchy=\"false\">[</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>0</mn><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">[1,0,0]\\to[0,1,0]\\to[1,0,1]\\to[1,1,0]\\to[1,1,1]\\to[0,1,1]\\to[0,0,1]\\to[1,0,0]</annotation></semantics></math></span>.</span><br>\nאחרי <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>7</mn></mrow><annotation encoding=\"application/x-tex\">7</annotation></semantics></math></span> עליות חוזרים להתחלה, ולכן אחרי <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>N</mi></mrow><annotation encoding=\"application/x-tex\">N</annotation></semantics></math></span> עליות המצב הוא המצב אחרי <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>N</mi><mtext> </mtext><mo lspace=\"0.22em\" rspace=\"0.22em\"><mrow><mi mathvariant=\"normal\">m</mi><mi mathvariant=\"normal\">o</mi><mi mathvariant=\"normal\">d</mi></mrow></mo><mtext> </mtext><mn>7</mn></mrow><annotation encoding=\"application/x-tex\">N \\bmod 7</annotation></semantics></math></span> עליות.</div>\n<div class=\"lesson-rule\">🔑 <strong>אחורה:</strong> הערכים הוזזו ימינה, ולכן במצב הקודם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>Q</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding=\"application/x-tex\">Q_{i+1}</annotation></semantics></math></span> הוא <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>Q</mi><mi>i</mi></msub></mrow><annotation encoding=\"application/x-tex\">Q_i</annotation></semantics></math></span> של עכשיו. רק הסיבית הימנית של המצב הקודם לא ידועה: מנסים <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span> ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span>, ובוחרים את הערך שהמשוב שלו נותן את <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>Q</mi></mrow><annotation encoding=\"application/x-tex\">Q</annotation></semantics></math></span> השמאלי של עכשיו.</div>\n<div class=\"lesson-trap\">⚠️ <strong>לא מעדכנים ערך-אחר-ערך.</strong> המשוב מחושב מהמצב שלפני העלייה, לא מהערכים שכבר הוזזו באותה עלייה.</div>\n"
+    },
+    "questions": [
+     {
+      "id": "C07-Q1",
+      "question": "מתי משתנה היציאה $Q$ של דלגלג D שמגיב לעליית שעון?",
+      "options": [
+       {
+        "id": "a",
+        "value": "רק ברגע עליית השעון",
+        "type": "text",
+        "html": "רק ברגע עליית השעון"
+       },
+       {
+        "id": "b",
+        "value": "בכל שינוי של $D$ כל עוד השעון $1$",
+        "type": "text",
+        "html": "בכל שינוי של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>D</mi></mrow><annotation encoding=\"application/x-tex\">D</annotation></semantics></math></span> כל עוד השעון <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span>"
+       },
+       {
+        "id": "c",
+        "value": "רק ברגע ירידת השעון",
+        "type": "text",
+        "html": "רק ברגע ירידת השעון"
+       },
+       {
+        "id": "d",
+        "value": "בכל שינוי של $D$, בלי קשר לשעון",
+        "type": "text",
+        "html": "בכל שינוי של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>D</mi></mrow><annotation encoding=\"application/x-tex\">D</annotation></semantics></math></span>, בלי קשר לשעון"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "דלגלג דוגם את $D$ רק בעליית השעון. מעקב אחרי $D$ כל עוד השעון $1$ הוא ההתנהגות של נועל (latch). דלגלג שמגיב לירידה הוא סוג אחר, ומעקב בלי שעון הוא חוט.",
+      "recap": "נועל: שקוף כשהשעון $1$. דלגלג: רק בעלייה",
+      "questionHtml": "מתי משתנה היציאה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>Q</mi></mrow><annotation encoding=\"application/x-tex\">Q</annotation></semantics></math></span> של דלגלג D שמגיב לעליית שעון?",
+      "explanationHtml": "דלגלג דוגם את <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>D</mi></mrow><annotation encoding=\"application/x-tex\">D</annotation></semantics></math></span> רק בעליית השעון. מעקב אחרי <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>D</mi></mrow><annotation encoding=\"application/x-tex\">D</annotation></semantics></math></span> כל עוד השעון <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span> הוא ההתנהגות של נועל (latch). דלגלג שמגיב לירידה הוא סוג אחר, ומעקב בלי שעון הוא חוט.",
+      "recapHtml": "נועל: שקוף כשהשעון <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span>. דלגלג: רק בעלייה"
+     },
+     {
+      "id": "C07-Q2",
+      "question": "אוגר הזזה של שלושה דלגלגים עם $D_2=Q_0$ (סיבוב). מצב התחלה $[Q_2,Q_1,Q_0]=[1,0,0]$. מה המצב אחרי $3$ עליות שעון?",
+      "options": [
+       {
+        "id": "a",
+        "value": "$[1,0,0]$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>0</mn><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">[1,0,0]</annotation></semantics></math></span>"
+       },
+       {
+        "id": "b",
+        "value": "$[0,0,1]$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">[0,0,1]</annotation></semantics></math></span>"
+       },
+       {
+        "id": "c",
+        "value": "$[0,1,0]$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>0</mn><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">[0,1,0]</annotation></semantics></math></span>"
+       },
+       {
+        "id": "d",
+        "value": "$[0,0,0]$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>0</mn><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">[0,0,0]</annotation></semantics></math></span>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "$[1,0,0]\\to[0,1,0]\\to[0,0,1]\\to[1,0,0]$. ה-$1$ מסתובב וחוזר למקומו אחרי $3$ עליות. $[0,0,0]$ מתקבל אם שוכחים שהיציאה $Q_0$ חוזרת ל-$D_2$.",
+      "recap": "סיבוב של $n$ דלגלגים חוזר אחרי $n$ עליות",
+      "questionHtml": "אוגר הזזה של שלושה דלגלגים עם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>D</mi><mn>2</mn></msub><mo>=</mo><msub><mi>Q</mi><mn>0</mn></msub></mrow><annotation encoding=\"application/x-tex\">D_2=Q_0</annotation></semantics></math></span> (סיבוב). מצב התחלה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><msub><mi>Q</mi><mn>2</mn></msub><mo separator=\"true\">,</mo><msub><mi>Q</mi><mn>1</mn></msub><mo separator=\"true\">,</mo><msub><mi>Q</mi><mn>0</mn></msub><mo stretchy=\"false\">]</mo><mo>=</mo><mo stretchy=\"false\">[</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>0</mn><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">[Q_2,Q_1,Q_0]=[1,0,0]</annotation></semantics></math></span>. מה המצב אחרי <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">3</annotation></semantics></math></span> עליות שעון?",
+      "explanationHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>0</mn><mo stretchy=\"false\">]</mo><mo>→</mo><mo stretchy=\"false\">[</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>0</mn><mo stretchy=\"false\">]</mo><mo>→</mo><mo stretchy=\"false\">[</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo stretchy=\"false\">]</mo><mo>→</mo><mo stretchy=\"false\">[</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>0</mn><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">[1,0,0]\\to[0,1,0]\\to[0,0,1]\\to[1,0,0]</annotation></semantics></math></span>. ה-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span> מסתובב וחוזר למקומו אחרי <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">3</annotation></semantics></math></span> עליות. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>0</mn><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">[0,0,0]</annotation></semantics></math></span> מתקבל אם שוכחים שהיציאה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>Q</mi><mn>0</mn></msub></mrow><annotation encoding=\"application/x-tex\">Q_0</annotation></semantics></math></span> חוזרת ל-<span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>D</mi><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">D_2</annotation></semantics></math></span>.</span>",
+      "recapHtml": "סיבוב של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi></mrow><annotation encoding=\"application/x-tex\">n</annotation></semantics></math></span> דלגלגים חוזר אחרי <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi></mrow><annotation encoding=\"application/x-tex\">n</annotation></semantics></math></span> עליות"
+     },
+     {
+      "id": "C07-Q3",
+      "question": "אוגר הזזה של ארבעה דלגלגים עם $D_3=Q_1\\oplus Q_0$, ומצב התחלה $[Q_3,Q_2,Q_1,Q_0]=[0,0,1,1]$. מה המצב אחרי $3$ עליות שעון?",
+      "options": [
+       {
+        "id": "a",
+        "value": "$[0,1,0,0]$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>0</mn><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">[0,1,0,0]</annotation></semantics></math></span>"
+       },
+       {
+        "id": "b",
+        "value": "$[1,0,0,0]$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>0</mn><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">[1,0,0,0]</annotation></semantics></math></span>"
+       },
+       {
+        "id": "c",
+        "value": "$[0,0,0,1]$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">[0,0,0,1]</annotation></semantics></math></span>"
+       },
+       {
+        "id": "d",
+        "value": "$[1,1,0,0]$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>0</mn><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">[1,1,0,0]</annotation></semantics></math></span>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "עלייה 1: $D_3=1\\oplus1=0$, ולכן $[0,0,0,1]$. עלייה 2: $D_3=0\\oplus1=1$, ולכן $[1,0,0,0]$. עלייה 3: $D_3=0\\oplus0=0$, ולכן $[0,1,0,0]$. $[0,0,0,1]$ ו-$[1,0,0,0]$ הם המצבים אחרי עלייה אחת ואחרי שתיים.",
+      "recap": "בכל עלייה: משוב מהמצב הנוכחי, והזזה ימינה",
+      "questionHtml": "אוגר הזזה של ארבעה דלגלגים עם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>D</mi><mn>3</mn></msub><mo>=</mo><msub><mi>Q</mi><mn>1</mn></msub><mo>⊕</mo><msub><mi>Q</mi><mn>0</mn></msub></mrow><annotation encoding=\"application/x-tex\">D_3=Q_1\\oplus Q_0</annotation></semantics></math></span>, ומצב התחלה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><msub><mi>Q</mi><mn>3</mn></msub><mo separator=\"true\">,</mo><msub><mi>Q</mi><mn>2</mn></msub><mo separator=\"true\">,</mo><msub><mi>Q</mi><mn>1</mn></msub><mo separator=\"true\">,</mo><msub><mi>Q</mi><mn>0</mn></msub><mo stretchy=\"false\">]</mo><mo>=</mo><mo stretchy=\"false\">[</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>1</mn><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">[Q_3,Q_2,Q_1,Q_0]=[0,0,1,1]</annotation></semantics></math></span>. מה המצב אחרי <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">3</annotation></semantics></math></span> עליות שעון?",
+      "explanationHtml": "עלייה 1: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>D</mi><mn>3</mn></msub><mo>=</mo><mn>1</mn><mo>⊕</mo><mn>1</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">D_3=1\\oplus1=0</annotation></semantics></math></span>, ולכן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">[0,0,0,1]</annotation></semantics></math></span>. עלייה 2: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>D</mi><mn>3</mn></msub><mo>=</mo><mn>0</mn><mo>⊕</mo><mn>1</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">D_3=0\\oplus1=1</annotation></semantics></math></span>, ולכן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>0</mn><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">[1,0,0,0]</annotation></semantics></math></span>. עלייה 3: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>D</mi><mn>3</mn></msub><mo>=</mo><mn>0</mn><mo>⊕</mo><mn>0</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">D_3=0\\oplus0=0</annotation></semantics></math></span>, ולכן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>0</mn><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">[0,1,0,0]</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">[0,0,0,1]</annotation></semantics></math></span> ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>0</mn><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">[1,0,0,0]</annotation></semantics></math></span> הם המצבים אחרי עלייה אחת ואחרי שתיים.",
+      "recapHtml": "בכל עלייה: משוב מהמצב הנוכחי, והזזה ימינה"
+     },
+     {
+      "id": "C07-Q4",
+      "question": "אוגר הזזה של ארבעה דלגלגים עם $D_3=Q_2\\oplus Q_0$. המצב עכשיו הוא $[Q_3,Q_2,Q_1,Q_0]=[1,0,1,1]$. מה היה המצב עלייה אחת קודם?",
+      "options": [
+       {
+        "id": "a",
+        "value": "$[0,1,1,0]$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>0</mn><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">[0,1,1,0]</annotation></semantics></math></span>"
+       },
+       {
+        "id": "b",
+        "value": "$[0,1,1,1]$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>1</mn><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">[0,1,1,1]</annotation></semantics></math></span>"
+       },
+       {
+        "id": "c",
+        "value": "$[1,1,0,1]$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">[1,1,0,1]</annotation></semantics></math></span>"
+       },
+       {
+        "id": "d",
+        "value": "$[0,1,0,1]$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">[0,1,0,1]</annotation></semantics></math></span>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "ההזזה ימינה אומרת שהמצב הקודם הוא $[0,1,1,x]$. המשוב שלו הוא $Q_2\\oplus Q_0=1\\oplus x$, וצריך לצאת $Q_3=1$ של עכשיו, ולכן $x=0$. בדיקה קדימה: מ-$[0,1,1,0]$ מתקבל $D_3=1\\oplus0=1$, כלומר $[1,0,1,1]$. עם $x=1$ המשוב היה $0$.",
+      "recap": "אחורה: מזיזים שמאלה ומשלימים את הסיבית הימנית לפי המשוב",
+      "questionHtml": "אוגר הזזה של ארבעה דלגלגים עם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>D</mi><mn>3</mn></msub><mo>=</mo><msub><mi>Q</mi><mn>2</mn></msub><mo>⊕</mo><msub><mi>Q</mi><mn>0</mn></msub></mrow><annotation encoding=\"application/x-tex\">D_3=Q_2\\oplus Q_0</annotation></semantics></math></span>. המצב עכשיו הוא <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><msub><mi>Q</mi><mn>3</mn></msub><mo separator=\"true\">,</mo><msub><mi>Q</mi><mn>2</mn></msub><mo separator=\"true\">,</mo><msub><mi>Q</mi><mn>1</mn></msub><mo separator=\"true\">,</mo><msub><mi>Q</mi><mn>0</mn></msub><mo stretchy=\"false\">]</mo><mo>=</mo><mo stretchy=\"false\">[</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>1</mn><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">[Q_3,Q_2,Q_1,Q_0]=[1,0,1,1]</annotation></semantics></math></span>. מה היה המצב עלייה אחת קודם?",
+      "explanationHtml": "ההזזה ימינה אומרת שהמצב הקודם הוא <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mi>x</mi><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">[0,1,1,x]</annotation></semantics></math></span>. המשוב שלו הוא <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>Q</mi><mn>2</mn></msub><mo>⊕</mo><msub><mi>Q</mi><mn>0</mn></msub><mo>=</mo><mn>1</mn><mo>⊕</mo><mi>x</mi></mrow><annotation encoding=\"application/x-tex\">Q_2\\oplus Q_0=1\\oplus x</annotation></semantics></math></span>, וצריך לצאת <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>Q</mi><mn>3</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">Q_3=1</annotation></semantics></math></span> של עכשיו, ולכן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">x=0</annotation></semantics></math></span>. בדיקה קדימה: מ-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>0</mn><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">[0,1,1,0]</annotation></semantics></math></span> מתקבל <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>D</mi><mn>3</mn></msub><mo>=</mo><mn>1</mn><mo>⊕</mo><mn>0</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">D_3=1\\oplus0=1</annotation></semantics></math></span>, כלומר <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>0</mn><mo separator=\"true\">,</mo><mn>1</mn><mo separator=\"true\">,</mo><mn>1</mn><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">[1,0,1,1]</annotation></semantics></math></span>. עם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">x=1</annotation></semantics></math></span> המשוב היה <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span>.</span>",
+      "recapHtml": "אחורה: מזיזים שמאלה ומשלימים את הסיבית הימנית לפי המשוב"
+     },
+     {
+      "bankId": "23A-A-Q9",
+      "recap": "מחזור באורך $6$: אחרי $12$ עליות חוזרים להתחלה",
+      "recapHtml": "מחזור באורך <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>6</mn></mrow><annotation encoding=\"application/x-tex\">6</annotation></semantics></math></span>: אחרי <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>12</mn></mrow><annotation encoding=\"application/x-tex\">12</annotation></semantics></math></span> עליות חוזרים להתחלה"
+     },
+     {
+      "bankId": "23A-B-Q9",
+      "recap": "ארבע פעמים צעד אחורה",
+      "recapHtml": "ארבע פעמים צעד אחורה"
+     }
+    ]
+   },
+   {
+    "id": "C08",
+    "order": 8,
+    "icon": "🏆",
+    "title": "בוס: שאלות מבחן אמיתיות",
+    "goal": "לפתור בלי רמזים שאלות מבחן על מרבבים, מפענחים, מכפלים ואוגרי הזזה.",
+    "source": "ai-verified",
+    "boss": true,
+    "lesson": {
+     "html": "\n<p>אלה שש שאלות אמיתיות מהמבחנים. רשימת בדיקה:</p>\n<ul>\n<li><b>מרבב <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>8</mn><mo>:</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">8:1</annotation></semantics></math></span>:</span></b> מפתחים לפי <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi><mi>C</mi></mrow><annotation encoding=\"application/x-tex\">ABC</annotation></semantics></math></span>, ופוסלים תשובות בהצבה אחת.</li>\n<li><b>מפענח שמזין מרבב:</b> טבלה של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">AB</annotation></semantics></math></span> אל <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>X</mi><mi>Y</mi></mrow><annotation encoding=\"application/x-tex\">XY</annotation></semantics></math></span> אל הכניסה הנבחרת.</li>\n<li><b>מכפל בקבוע:</b> יציאות לפי <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>K</mi><mo>⋅</mo><mo stretchy=\"false\">(</mo><msup><mn>2</mn><mi>n</mi></msup><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">K\\cdot(2^n-1)</annotation></semantics></math></span>, ומספר ה-FA הוא סיביות שנכנסות פחות יציאות.</li>\n<li><b>אוגר הזזה:</b> טבלת מצבים, מציאת המחזור, ומספר העליות מודולו המחזור.</li>\n</ul>\n"
+    },
+    "questions": [
+     {
+      "bankId": "25B-A-Q14",
+      "recap": "$F=\\bar C\\bar D+B\\bar D+AD$",
+      "recapHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>F</mi><mo>=</mo><mover accent=\"true\"><mi>C</mi><mo>ˉ</mo></mover><mover accent=\"true\"><mi>D</mi><mo>ˉ</mo></mover><mo>+</mo><mi>B</mi><mover accent=\"true\"><mi>D</mi><mo>ˉ</mo></mover><mo>+</mo><mi>A</mi><mi>D</mi></mrow><annotation encoding=\"application/x-tex\">F=\\bar C\\bar D+B\\bar D+AD</annotation></semantics></math></span>"
+     },
+     {
+      "bankId": "25B-A-Q15",
+      "recap": "$AB$ אל $XY$, ואז הכניסה הנבחרת לכל שורה",
+      "recapHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">AB</annotation></semantics></math></span> אל <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>X</mi><mi>Y</mi></mrow><annotation encoding=\"application/x-tex\">XY</annotation></semantics></math></span>, ואז הכניסה הנבחרת לכל שורה"
+     },
+     {
+      "bankId": "24S-A-Q15",
+      "recap": "הכניסה $00$ היא $B+\\bar A\\bar B=\\bar A+B$",
+      "recapHtml": "הכניסה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>00</mn></mrow><annotation encoding=\"application/x-tex\">00</annotation></semantics></math></span> היא <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>B</mi><mo>+</mo><mover accent=\"true\"><mi>A</mi><mo>ˉ</mo></mover><mover accent=\"true\"><mi>B</mi><mo>ˉ</mo></mover><mo>=</mo><mover accent=\"true\"><mi>A</mi><mo>ˉ</mo></mover><mo>+</mo><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">B+\\bar A\\bar B=\\bar A+B</annotation></semantics></math></span>"
+     },
+     {
+      "bankId": "25B-A-Q16",
+      "recap": "$27=[11011]_2$: $16$ סיביות, $9$ יציאות, $7$ FA",
+      "recapHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>27</mn><mo>=</mo><mo stretchy=\"false\">[</mo><mn>11011</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">27=[11011]_2</annotation></semantics></math></span>: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>16</mn></mrow><annotation encoding=\"application/x-tex\">16</annotation></semantics></math></span> סיביות, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>9</mn></mrow><annotation encoding=\"application/x-tex\">9</annotation></semantics></math></span> יציאות, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>7</mn></mrow><annotation encoding=\"application/x-tex\">7</annotation></semantics></math></span> FA"
+     },
+     {
+      "bankId": "25A-A-Q9",
+      "recap": "מחזור באורך $5$: אחרי $36$ עליות כמו אחרי עלייה אחת",
+      "recapHtml": "מחזור באורך <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>5</mn></mrow><annotation encoding=\"application/x-tex\">5</annotation></semantics></math></span>: אחרי <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>36</mn></mrow><annotation encoding=\"application/x-tex\">36</annotation></semantics></math></span> עליות כמו אחרי עלייה אחת"
+     },
+     {
+      "bankId": "25B-A-Q9",
+      "recap": "$D_3=Q_3\\oplus Q_2\\oplus Q_0$, חמש עליות קדימה",
+      "recapHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>D</mi><mn>3</mn></msub><mo>=</mo><msub><mi>Q</mi><mn>3</mn></msub><mo>⊕</mo><msub><mi>Q</mi><mn>2</mn></msub><mo>⊕</mo><msub><mi>Q</mi><mn>0</mn></msub></mrow><annotation encoding=\"application/x-tex\">D_3=Q_3\\oplus Q_2\\oplus Q_0</annotation></semantics></math></span>, חמש עליות קדימה"
+     }
+    ]
+   }
+  ]
+ },
+ "datapath": {
+  "levels": [
+   {
+    "id": "C01",
+    "order": 1,
+    "icon": "🪜",
+    "title": "חמשת השלבים של פקודה",
+    "goal": "לדעת אילו מחמשת השלבים כל סוג פקודה עובר במעבד Single Cycle.",
+    "source": "ai-verified",
+    "boss": false,
+    "lesson": {
+     "html": "\n<p>במעבד ה-MIPS שבנינו (Single Cycle) כל פקודה מתבצעת במחזור שעון אחד ארוך, ועוברת עד חמישה שלבים:</p>\n<ul>\n<li><b>Fetch:</b> קוראים את הפקודה מזיכרון הפקודות בכתובת PC. מחבר נפרד (לא ה-ALU) מחשב PC+4.</li>\n<li><b>Decode:</b> יחידת הבקרה מפענחת את ה-opcode, קובץ האוגרים קורא את rs ואת rt, וה-immediate עובר הרחבת סימן.</li>\n<li><b>ALU:</b> חישוב: פעולה אריתמטית או לוגית, חישוב כתובת ל-lw ול-sw, או השוואה (חיסור) להסתעפות.</li>\n<li><b>Memory:</b> קריאה מזיכרון הנתונים (lw) או כתיבה אליו (sw).</li>\n<li><b>Write-Back:</b> כתיבת תוצאה לקובץ האוגרים.</li>\n</ul>\n<table>\n<thead><tr><th>פקודה</th><th>השלבים</th></tr></thead>\n<tbody>\n<tr><td>R-type (add, sub, slt...)</td><td>Fetch, Decode, ALU, Write-Back</td></tr>\n<tr><td>addi, ori, slti</td><td>Fetch, Decode, ALU, Write-Back</td></tr>\n<tr><td>lw</td><td>Fetch, Decode, ALU, Memory, Write-Back</td></tr>\n<tr><td>sw</td><td>Fetch, Decode, ALU, Memory</td></tr>\n<tr><td>beq, bne</td><td>Fetch, Decode, ALU</td></tr>\n<tr><td>j</td><td>Fetch, Decode</td></tr>\n</tbody></table>\n<div class=\"lesson-trap\">⚠️ <strong>כתיבה ל-PC אינה Write-Back.</strong> Write-Back פירושו כתיבה לקובץ האוגרים (GPR). קפיצה או הסתעפות משנות רק את ה-PC, ולכן אין בהן Write-Back.</div>\n"
+    },
+    "questions": [
+     {
+      "id": "C01-Q1",
+      "question": "אילו שלבים מתבצעים בפקודה `lw`?",
+      "options": [
+       {
+        "id": "a",
+        "value": "Fetch, Decode, ALU, Memory, Write-Back",
+        "type": "text",
+        "html": "Fetch, Decode, ALU, Memory, Write-Back"
+       },
+       {
+        "id": "b",
+        "value": "Fetch, Decode, Memory, Write-Back",
+        "type": "text",
+        "html": "Fetch, Decode, Memory, Write-Back"
+       },
+       {
+        "id": "c",
+        "value": "Fetch, Decode, ALU, Write-Back",
+        "type": "text",
+        "html": "Fetch, Decode, ALU, Write-Back"
+       },
+       {
+        "id": "d",
+        "value": "Fetch, Decode, ALU, Memory",
+        "type": "text",
+        "html": "Fetch, Decode, ALU, Memory"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "ה-ALU מחשב את הכתובת (rs ועוד ה-immediate), Memory קורא את המילה, ו-Write-Back כותב אותה ל-rt. בלי ALU אין כתובת. בלי Memory אין נתון. בלי Write-Back הערך לא מגיע לאוגר.",
+      "recap": "lw עוברת את כל חמשת השלבים",
+      "questionHtml": "אילו שלבים מתבצעים בפקודה <code class=\"tok\" dir=\"ltr\">lw</code>?",
+      "explanationHtml": "ה-ALU מחשב את הכתובת (rs ועוד ה-immediate), Memory קורא את המילה, ו-Write-Back כותב אותה ל-rt. בלי ALU אין כתובת. בלי Memory אין נתון. בלי Write-Back הערך לא מגיע לאוגר.",
+      "recapHtml": "lw עוברת את כל חמשת השלבים"
+     },
+     {
+      "id": "C01-Q2",
+      "question": "אילו שלבים מתבצעים בפקודה `sw`?",
+      "options": [
+       {
+        "id": "a",
+        "value": "Fetch, Decode, ALU, Memory",
+        "type": "text",
+        "html": "Fetch, Decode, ALU, Memory"
+       },
+       {
+        "id": "b",
+        "value": "Fetch, Decode, ALU, Memory, Write-Back",
+        "type": "text",
+        "html": "Fetch, Decode, ALU, Memory, Write-Back"
+       },
+       {
+        "id": "c",
+        "value": "Fetch, Decode, Memory",
+        "type": "text",
+        "html": "Fetch, Decode, Memory"
+       },
+       {
+        "id": "d",
+        "value": "Fetch, Decode, ALU, Write-Back",
+        "type": "text",
+        "html": "Fetch, Decode, ALU, Write-Back"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "ה-ALU מחשב את הכתובת, ו-Memory כותב לזיכרון הנתונים. sw לא כותבת לאף אוגר, ולכן אין Write-Back.",
+      "recap": "sw: כתיבה לזיכרון, בלי Write-Back",
+      "questionHtml": "אילו שלבים מתבצעים בפקודה <code class=\"tok\" dir=\"ltr\">sw</code>?",
+      "explanationHtml": "ה-ALU מחשב את הכתובת, ו-Memory כותב לזיכרון הנתונים. sw לא כותבת לאף אוגר, ולכן אין Write-Back.",
+      "recapHtml": "sw: כתיבה לזיכרון, בלי Write-Back"
+     },
+     {
+      "id": "C01-Q3",
+      "question": "אילו שלבים מתבצעים בפקודה `add`?",
+      "options": [
+       {
+        "id": "a",
+        "value": "Fetch, Decode, ALU, Write-Back",
+        "type": "text",
+        "html": "Fetch, Decode, ALU, Write-Back"
+       },
+       {
+        "id": "b",
+        "value": "Fetch, Decode, ALU, Memory, Write-Back",
+        "type": "text",
+        "html": "Fetch, Decode, ALU, Memory, Write-Back"
+       },
+       {
+        "id": "c",
+        "value": "Fetch, Decode, ALU",
+        "type": "text",
+        "html": "Fetch, Decode, ALU"
+       },
+       {
+        "id": "d",
+        "value": "Fetch, Decode, Write-Back",
+        "type": "text",
+        "html": "Fetch, Decode, Write-Back"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "ה-ALU מחבר את rs ו-rt, והתוצאה נכתבת ל-rd ב-Write-Back. אין גישה לזיכרון הנתונים.",
+      "recap": "R-type: בלי Memory",
+      "questionHtml": "אילו שלבים מתבצעים בפקודה <code class=\"tok\" dir=\"ltr\">add</code>?",
+      "explanationHtml": "ה-ALU מחבר את rs ו-rt, והתוצאה נכתבת ל-rd ב-Write-Back. אין גישה לזיכרון הנתונים.",
+      "recapHtml": "R-type: בלי Memory"
+     },
+     {
+      "id": "C01-Q4",
+      "question": "אילו שלבים מתבצעים בפקודה `j`?",
+      "options": [
+       {
+        "id": "a",
+        "value": "Fetch, Decode",
+        "type": "text",
+        "html": "Fetch, Decode"
+       },
+       {
+        "id": "b",
+        "value": "Fetch, Decode, ALU",
+        "type": "text",
+        "html": "Fetch, Decode, ALU"
+       },
+       {
+        "id": "c",
+        "value": "Fetch, Decode, Write-Back",
+        "type": "text",
+        "html": "Fetch, Decode, Write-Back"
+       },
+       {
+        "id": "d",
+        "value": "Fetch, Decode, ALU, Write-Back",
+        "type": "text",
+        "html": "Fetch, Decode, ALU, Write-Back"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "כתובת הקפיצה נבנית מהפקודה עצמה ומ-PC+4, בלי ALU, ונכתבת ל-PC. כתיבה ל-PC אינה Write-Back.",
+      "recap": "j: רק Fetch ו-Decode",
+      "questionHtml": "אילו שלבים מתבצעים בפקודה <code class=\"tok\" dir=\"ltr\">j</code>?",
+      "explanationHtml": "כתובת הקפיצה נבנית מהפקודה עצמה ומ-PC+4, בלי ALU, ונכתבת ל-PC. כתיבה ל-PC אינה Write-Back.",
+      "recapHtml": "j: רק Fetch ו-Decode"
+     },
+     {
+      "bankId": "22B-A-Q8",
+      "recap": "xori: חישוב ב-ALU ו-Write-Back ל-rt, בלי זיכרון",
+      "recapHtml": "xori: חישוב ב-ALU ו-Write-Back ל-rt, בלי זיכרון"
+     },
+     {
+      "bankId": "22A-A-Q8",
+      "recap": "הסתעפות: ALU להשוואה, בלי Memory ובלי Write-Back",
+      "recapHtml": "הסתעפות: ALU להשוואה, בלי Memory ובלי Write-Back"
+     }
+    ]
+   },
+   {
+    "id": "C02",
+    "order": 2,
+    "icon": "🆕",
+    "title": "פקודה חדשה: אילו שלבים?",
+    "goal": "לקבוע אילו שלבים פקודה שלא הכרתם צריכה, בשלוש שאלות.",
+    "source": "ai-verified",
+    "boss": false,
+    "lesson": {
+     "html": "\n<p>Fetch ו-Decode מתבצעים בכל פקודה. לשאר שואלים שלוש שאלות:</p>\n<ul>\n<li><b>ALU:</b> האם צריך לחשב משהו? פעולה אריתמטית או לוגית, כתובת, או <b>השוואה</b> כדי להחליט על קפיצה. ערך שעובר כמו שהוא (כתובת מאוגר ל-PC, כתובת קפיצה מהפקודה) אינו צריך ALU, ו-PC+4 מחושב במחבר נפרד.</li>\n<li><b>Memory:</b> האם קוראים מזיכרון הנתונים או כותבים אליו?</li>\n<li><b>Write-Back:</b> האם נכתב ערך לאוגר כללי? גם שמירת PC+4 ב-<code>&#36;31</code> היא Write-Back. כתיבה ל-PC איננה.</li>\n</ul>\n<div class=\"lesson-ex\">דוגמה: פקודה חדשה <code>bltz rs, label</code> שקופצת אם rs שלילי. צריך השוואה של rs לאפס, ולכן ALU. אין זיכרון ואין כתיבה לאוגר: Fetch, Decode, ALU.</div>\n<div class=\"lesson-trap\">⚠️ <strong>\"קופצת וגם שומרת\" מוסיפה Write-Back.</strong> פקודות link (כמו jal) כותבות PC+4 לאוגר, ולכן יש להן Write-Back, גם בלי ALU.</div>\n"
+    },
+    "questions": [
+     {
+      "id": "C02-Q1",
+      "question": "אילו שלבים מתבצעים בפקודה `slti rt, rs, imm` (rt מקבל $1$ אם rs קטן מ-imm, אחרת $0$)?",
+      "options": [
+       {
+        "id": "a",
+        "value": "Fetch, Decode, ALU, Write-Back",
+        "type": "text",
+        "html": "Fetch, Decode, ALU, Write-Back"
+       },
+       {
+        "id": "b",
+        "value": "Fetch, Decode, ALU",
+        "type": "text",
+        "html": "Fetch, Decode, ALU"
+       },
+       {
+        "id": "c",
+        "value": "Fetch, Decode, ALU, Memory, Write-Back",
+        "type": "text",
+        "html": "Fetch, Decode, ALU, Memory, Write-Back"
+       },
+       {
+        "id": "d",
+        "value": "Fetch, Decode, Write-Back",
+        "type": "text",
+        "html": "Fetch, Decode, Write-Back"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "ההשוואה מתבצעת ב-ALU, והתוצאה ($0$ או $1$) נכתבת ל-rt ב-Write-Back. אין גישה לזיכרון. בלי Write-Back התוצאה הייתה הולכת לאיבוד, ובלי ALU אין השוואה.",
+      "recap": "חישוב שנכתב לאוגר: ALU ו-Write-Back",
+      "questionHtml": "אילו שלבים מתבצעים בפקודה <code class=\"tok\" dir=\"ltr\">slti rt, rs, imm</code> (rt מקבל <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span> אם rs קטן מ-imm, אחרת <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span>)?",
+      "explanationHtml": "ההשוואה מתבצעת ב-ALU, והתוצאה (<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span> או <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span>) נכתבת ל-rt ב-Write-Back. אין גישה לזיכרון. בלי Write-Back התוצאה הייתה הולכת לאיבוד, ובלי ALU אין השוואה.",
+      "recapHtml": "חישוב שנכתב לאוגר: ALU ו-Write-Back"
+     },
+     {
+      "bankId": "23A-A-Q8",
+      "recap": "jr: הכתובת עוברת מהאוגר ל-PC, בלי ALU ובלי Write-Back",
+      "recapHtml": "jr: הכתובת עוברת מהאוגר ל-PC, בלי ALU ובלי Write-Back"
+     },
+     {
+      "bankId": "22B-B-Q8",
+      "recap": "jal: בלי ALU, אבל PC+4 נכתב ל-\\$31 (Write-Back)",
+      "recapHtml": "jal: בלי ALU, אבל PC+4 נכתב ל-$31 (Write-Back)"
+     },
+     {
+      "bankId": "23B-B-Q8",
+      "recap": "קפיצה מותנית: ALU לבדיקה, וכתיבה ל-PC אינה Write-Back",
+      "recapHtml": "קפיצה מותנית: ALU לבדיקה, וכתיבה ל-PC אינה Write-Back"
+     },
+     {
+      "bankId": "25A-A-Q8",
+      "recap": "beq ועוד link: ALU להשוואה ו-Write-Back ל-\\$31",
+      "recapHtml": "beq ועוד link: ALU להשוואה ו-Write-Back ל-$31"
+     }
+    ]
+   },
+   {
+    "id": "C03",
+    "order": 3,
+    "icon": "🧭",
+    "title": "רכיבי נתיב הנתונים והמרבבים",
+    "goal": "לדעת מה כל מרבב בנתיב הנתונים בוחר, ולחשב כתובת יעד של הסתעפות.",
+    "source": "ai-verified",
+    "boss": false,
+    "lesson": {
+     "html": "\n<p>הרכיבים: PC, זיכרון פקודות, קובץ אוגרים (שתי יציאות קריאה וכניסת כתיבה אחת), הרחבת סימן, ALU, זיכרון נתונים, ושני מחברים נפרדים: אחד ל-PC+4 ואחד לכתובת ההסתעפות. ביניהם ארבעה מרבבים שאותות הבקרה בוחרים בהם:</p>\n<table>\n<thead><tr><th>אות</th><th>ערך 0</th><th>ערך 1</th></tr></thead>\n<tbody>\n<tr><td>RegDst</td><td>האוגר שנכתב הוא rt</td><td>האוגר שנכתב הוא rd</td></tr>\n<tr><td>ALUSrc</td><td>הכניסה השנייה של ה-ALU היא האוגר rt</td><td>היא ה-immediate אחרי הרחבת סימן</td></tr>\n<tr><td>MemtoReg</td><td>נכתבת תוצאת ה-ALU</td><td>נכתב הנתון מהזיכרון</td></tr>\n<tr><td>PCSrc (Branch AND Zero)</td><td>PC+4</td><td>כתובת ההסתעפות</td></tr>\n</tbody></table>\n<div class=\"lesson-formula\">כתובת הסתעפות <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>=</mo><mo stretchy=\"false\">(</mo><mi>P</mi><mi>C</mi><mo>+</mo><mn>4</mn><mo stretchy=\"false\">)</mo><mo>+</mo><mtext>sext</mtext><mo stretchy=\"false\">(</mo><mi>i</mi><mi>m</mi><mi>m</mi><mo stretchy=\"false\">)</mo><mo>⋅</mo><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">=(PC+4)+\\text{sext}(imm)\\cdot4</annotation></semantics></math></span></div>\n<div class=\"lesson-ex\">דוגמה: <code>beq</code> בכתובת <code>0x00400010</code> עם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>i</mi><mi>m</mi><mi>m</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding=\"application/x-tex\">imm=5</annotation></semantics></math></span>. היעד: <code>0x00400014</code> ועוד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>20</mn></mrow><annotation encoding=\"application/x-tex\">20</annotation></semantics></math></span>, כלומר <code>0x00400028</code>.</div>\n<div class=\"lesson-trap\">⚠️ <strong>מתחילים מ-PC+4, ומכפילים ב-4.</strong> ה-immediate סופר פקודות, לא בתים, והוא נמדד מהפקודה שאחרי ההסתעפות. immediate שלילי עובר הרחבת <b>סימן</b>.</div>\n"
+    },
+    "questions": [
+     {
+      "id": "C03-Q1",
+      "question": "בפקודה `lw`, לאיזה אוגר נכתבת התוצאה, ומה ערך RegDst?",
+      "options": [
+       {
+        "id": "a",
+        "value": "ל-rt, ו-RegDst=0",
+        "type": "text",
+        "html": "ל-rt, ו-RegDst=0"
+       },
+       {
+        "id": "b",
+        "value": "ל-rd, ו-RegDst=1",
+        "type": "text",
+        "html": "ל-rd, ו-RegDst=1"
+       },
+       {
+        "id": "c",
+        "value": "ל-rs, ו-RegDst=0",
+        "type": "text",
+        "html": "ל-rs, ו-RegDst=0"
+       },
+       {
+        "id": "d",
+        "value": "ל-rt, ו-RegDst=1",
+        "type": "text",
+        "html": "ל-rt, ו-RegDst=1"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "ב-lw (פקודת I) היעד הוא rt, ו-RegDst=0 בוחר את rt. rd קיים רק בפקודות R, ושם RegDst=1. rs הוא אוגר הבסיס של הכתובת.",
+      "recap": "RegDst: 0 בוחר rt, 1 בוחר rd",
+      "questionHtml": "בפקודה <code class=\"tok\" dir=\"ltr\">lw</code>, לאיזה אוגר נכתבת התוצאה, ומה ערך RegDst?",
+      "explanationHtml": "ב-lw (פקודת I) היעד הוא rt, ו-RegDst=0 בוחר את rt. rd קיים רק בפקודות R, ושם RegDst=1. rs הוא אוגר הבסיס של הכתובת.",
+      "recapHtml": "RegDst: 0 בוחר rt, 1 בוחר rd"
+     },
+     {
+      "id": "C03-Q2",
+      "question": "מה ערך ALUSrc בפקודה `addi`, ולמה?",
+      "options": [
+       {
+        "id": "a",
+        "value": "1, כי הכניסה השנייה של ה-ALU היא ה-immediate",
+        "type": "text",
+        "html": "1, כי הכניסה השנייה של ה-ALU היא ה-immediate"
+       },
+       {
+        "id": "b",
+        "value": "0, כי הכניסה השנייה של ה-ALU היא rt",
+        "type": "text",
+        "html": "0, כי הכניסה השנייה של ה-ALU היא rt"
+       },
+       {
+        "id": "c",
+        "value": "1, כי התוצאה נכתבת לזיכרון",
+        "type": "text",
+        "html": "1, כי התוצאה נכתבת לזיכרון"
+       },
+       {
+        "id": "d",
+        "value": "0, כי addi היא פקודת R",
+        "type": "text",
+        "html": "0, כי addi היא פקודת R"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "addi מחברת את rs עם ה-immediate אחרי הרחבת סימן, ו-ALUSrc=1 בוחר אותו. ALUSrc=0 שייך לפקודות R ול-beq, שמשתמשות ב-rt. addi היא פקודת I, ואינה כותבת לזיכרון.",
+      "recap": "ALUSrc=1: immediate. ALUSrc=0: rt",
+      "questionHtml": "מה ערך ALUSrc בפקודה <code class=\"tok\" dir=\"ltr\">addi</code>, ולמה?",
+      "explanationHtml": "addi מחברת את rs עם ה-immediate אחרי הרחבת סימן, ו-ALUSrc=1 בוחר אותו. ALUSrc=0 שייך לפקודות R ול-beq, שמשתמשות ב-rt. addi היא פקודת I, ואינה כותבת לזיכרון.",
+      "recapHtml": "ALUSrc=1: immediate. ALUSrc=0: rt"
+     },
+     {
+      "id": "C03-Q3",
+      "question": "באיזו פקודה חייבים MemtoReg=1?",
+      "options": [
+       {
+        "id": "a",
+        "value": "`lw`",
+        "type": "text",
+        "html": "<code class=\"tok\" dir=\"ltr\">lw</code>"
+       },
+       {
+        "id": "b",
+        "value": "`sw`",
+        "type": "text",
+        "html": "<code class=\"tok\" dir=\"ltr\">sw</code>"
+       },
+       {
+        "id": "c",
+        "value": "`add`",
+        "type": "text",
+        "html": "<code class=\"tok\" dir=\"ltr\">add</code>"
+       },
+       {
+        "id": "d",
+        "value": "`beq`",
+        "type": "text",
+        "html": "<code class=\"tok\" dir=\"ltr\">beq</code>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "רק lw כותבת לאוגר ערך שנקרא מהזיכרון. ב-add נכתבת תוצאת ה-ALU (MemtoReg=0). ב-sw וב-beq אין כתיבה לאוגר, ולכן MemtoReg לא משנה (X).",
+      "recap": "MemtoReg=1 רק ב-lw",
+      "questionHtml": "באיזו פקודה חייבים MemtoReg=1?",
+      "explanationHtml": "רק lw כותבת לאוגר ערך שנקרא מהזיכרון. ב-add נכתבת תוצאת ה-ALU (MemtoReg=0). ב-sw וב-beq אין כתיבה לאוגר, ולכן MemtoReg לא משנה (X).",
+      "recapHtml": "MemtoReg=1 רק ב-lw"
+     },
+     {
+      "id": "C03-Q4",
+      "question": "פקודת `beq` נמצאת בכתובת `0x00400020`, וה-immediate שלה הוא $3$. מה כתובת היעד אם קופצים?",
+      "options": [
+       {
+        "id": "a",
+        "value": "`0x00400030`",
+        "type": "text",
+        "html": "<code class=\"tok\" dir=\"ltr\">0x00400030</code>"
+       },
+       {
+        "id": "b",
+        "value": "`0x0040002C`",
+        "type": "text",
+        "html": "<code class=\"tok\" dir=\"ltr\">0x0040002C</code>"
+       },
+       {
+        "id": "c",
+        "value": "`0x00400027`",
+        "type": "text",
+        "html": "<code class=\"tok\" dir=\"ltr\">0x00400027</code>"
+       },
+       {
+        "id": "d",
+        "value": "`0x00400023`",
+        "type": "text",
+        "html": "<code class=\"tok\" dir=\"ltr\">0x00400023</code>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "$PC+4=$ `0x00400024`, ועוד $3\\cdot4=12$ נותן `0x00400030`. `0x0040002C` מוסיף $12$ ל-PC בלי ה-$4$. `0x00400027` שוכח להכפיל ב-$4$. `0x00400023` שוכח גם את ה-$4$ וגם את ההכפלה.",
+      "recap": "יעד = PC+4 ועוד imm כפול 4",
+      "questionHtml": "פקודת <code class=\"tok\" dir=\"ltr\">beq</code> נמצאת בכתובת <code class=\"tok\" dir=\"ltr\">0x00400020</code>, וה-immediate שלה הוא <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">3</annotation></semantics></math></span>. מה כתובת היעד אם קופצים?",
+      "explanationHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>P</mi><mi>C</mi><mo>+</mo><mn>4</mn><mo>=</mo></mrow><annotation encoding=\"application/x-tex\">PC+4=</annotation></semantics></math></span> <code class=\"tok\" dir=\"ltr\">0x00400024</code>, ועוד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn><mo>⋅</mo><mn>4</mn><mo>=</mo><mn>12</mn></mrow><annotation encoding=\"application/x-tex\">3\\cdot4=12</annotation></semantics></math></span> נותן <code class=\"tok\" dir=\"ltr\">0x00400030</code>. <code class=\"tok\" dir=\"ltr\">0x0040002C</code> מוסיף <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>12</mn></mrow><annotation encoding=\"application/x-tex\">12</annotation></semantics></math></span> ל-PC בלי ה-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">4</annotation></semantics></math></span>. <code class=\"tok\" dir=\"ltr\">0x00400027</code> שוכח להכפיל ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">4</annotation></semantics></math></span>. <code class=\"tok\" dir=\"ltr\">0x00400023</code> שוכח גם את ה-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">4</annotation></semantics></math></span> וגם את ההכפלה.",
+      "recapHtml": "יעד = PC+4 ועוד imm כפול 4"
+     },
+     {
+      "id": "C03-Q5",
+      "question": "פקודת `beq` נמצאת בכתובת `0x00400040`, וה-immediate שלה הוא `0xFFFE` (כלומר $-2$). מה כתובת היעד אם קופצים?",
+      "options": [
+       {
+        "id": "a",
+        "value": "`0x0040003C`",
+        "type": "text",
+        "html": "<code class=\"tok\" dir=\"ltr\">0x0040003C</code>"
+       },
+       {
+        "id": "b",
+        "value": "`0x00400038`",
+        "type": "text",
+        "html": "<code class=\"tok\" dir=\"ltr\">0x00400038</code>"
+       },
+       {
+        "id": "c",
+        "value": "`0x0044003C`",
+        "type": "text",
+        "html": "<code class=\"tok\" dir=\"ltr\">0x0044003C</code>"
+       },
+       {
+        "id": "d",
+        "value": "`0x00400042`",
+        "type": "text",
+        "html": "<code class=\"tok\" dir=\"ltr\">0x00400042</code>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "$PC+4=$ `0x00400044`, ועוד $-2\\cdot4=-8$ נותן `0x0040003C`. `0x00400038` מתחיל מ-PC ולא מ-PC+4. `0x0044003C` מרחיב באפסים ולא בסימן, כלומר מוסיף $65534\\cdot4$. `0x00400042` מתחיל מ-PC ושוכח להכפיל ב-$4$.",
+      "recap": "immediate שלילי: הרחבת סימן",
+      "questionHtml": "פקודת <code class=\"tok\" dir=\"ltr\">beq</code> נמצאת בכתובת <code class=\"tok\" dir=\"ltr\">0x00400040</code>, וה-immediate שלה הוא <code class=\"tok\" dir=\"ltr\">0xFFFE</code> (כלומר <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">-2</annotation></semantics></math></span>). מה כתובת היעד אם קופצים?",
+      "explanationHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>P</mi><mi>C</mi><mo>+</mo><mn>4</mn><mo>=</mo></mrow><annotation encoding=\"application/x-tex\">PC+4=</annotation></semantics></math></span> <code class=\"tok\" dir=\"ltr\">0x00400044</code>, ועוד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>2</mn><mo>⋅</mo><mn>4</mn><mo>=</mo><mo>−</mo><mn>8</mn></mrow><annotation encoding=\"application/x-tex\">-2\\cdot4=-8</annotation></semantics></math></span> נותן <code class=\"tok\" dir=\"ltr\">0x0040003C</code>. <code class=\"tok\" dir=\"ltr\">0x00400038</code> מתחיל מ-PC ולא מ-PC+4. <code class=\"tok\" dir=\"ltr\">0x0044003C</code> מרחיב באפסים ולא בסימן, כלומר מוסיף <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>65534</mn><mo>⋅</mo><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">65534\\cdot4</annotation></semantics></math></span>. <code class=\"tok\" dir=\"ltr\">0x00400042</code> מתחיל מ-PC ושוכח להכפיל ב-<span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">4</annotation></semantics></math></span>.</span>",
+      "recapHtml": "immediate שלילי: הרחבת סימן"
+     }
+    ]
+   },
+   {
+    "id": "C04",
+    "order": 4,
+    "icon": "🎛️",
+    "title": "אותות הבקרה: R, lw ו-sw",
+    "goal": "לזהות את צירוף אותות הבקרה הנכון לפקודות R, lw ו-sw, ולדעת אילו אותות הם X.",
+    "source": "ai-verified",
+    "boss": false,
+    "lesson": {
+     "html": "\n<table>\n<thead><tr><th>פקודה</th><th>RegDst</th><th>ALUSrc</th><th>MemtoReg</th><th>RegWrite</th><th>MemRead</th><th>MemWrite</th><th>Branch</th><th>Jump</th><th>ALUOp</th></tr></thead>\n<tbody>\n<tr><td>R-type</td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>10</td></tr>\n<tr><td>lw</td><td>0</td><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>00</td></tr>\n<tr><td>sw</td><td>X</td><td>1</td><td>X</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>00</td></tr>\n<tr><td>beq</td><td>X</td><td>0</td><td>X</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>01</td></tr>\n</tbody></table>\n<ul>\n<li><b>ALUOp:</b> <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>00</mn></mrow><annotation encoding=\"application/x-tex\">00</annotation></semantics></math></span> חיבור (חישוב כתובת ב-lw וב-sw), <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>01</mn></mrow><annotation encoding=\"application/x-tex\">01</annotation></semantics></math></span> חיסור (השוואה ב-beq), <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>10</mn></mrow><annotation encoding=\"application/x-tex\">10</annotation></semantics></math></span> הפעולה נקבעת לפי שדה ה-funct (כל פקודות R, גם sub).</li>\n<li><b>X</b> (don't care): האות לא משפיע, כי מה שהוא בוחר לא נכתב לשום מקום. ב-sw לא כותבים לאוגר, ולכן RegDst ו-MemtoReg הם X.</li>\n</ul>\n<div class=\"lesson-rule\">🔑 בשאלת \"איזה צירוף נכון\" בודקים כל אות שמופיע בתשובה מול הטבלה. אות שהוא X מתאים לכל ערך. מספיק אות אחד שגוי כדי לפסול תשובה.</div>\n<div class=\"lesson-trap\">⚠️ <strong>ALUOp=01 (sub) אינו של הפקודה sub.</strong> הוא שייך ל-beq. הפקודה sub היא R-type, ולכן ALUOp=10.</div>\n"
+    },
+    "questions": [
+     {
+      "bankId": "23B-B-Q18",
+      "recap": "add: R-type, כלומר ALUOp=10, RegDst=1, RegWrite=1, MemtoReg=0",
+      "recapHtml": "add: R-type, כלומר ALUOp=10, RegDst=1, RegWrite=1, MemtoReg=0"
+     },
+     {
+      "bankId": "22A-A-Q18",
+      "recap": "slt היא R-type: ALUOp=10 ו-Branch=0",
+      "recapHtml": "slt היא R-type: ALUOp=10 ו-Branch=0"
+     },
+     {
+      "bankId": "23B-A-Q18",
+      "recap": "lw: ALUOp=00, MemRead=1, RegWrite=1, RegDst=0",
+      "recapHtml": "lw: ALUOp=00, MemRead=1, RegWrite=1, RegDst=0"
+     },
+     {
+      "bankId": "23A-A-Q18",
+      "recap": "sw: ALUOp=00, MemWrite=1, RegWrite=0",
+      "recapHtml": "sw: ALUOp=00, MemWrite=1, RegWrite=0"
+     },
+     {
+      "id": "C04-Q5",
+      "question": "אילו מאותות הבקרה הם X (don't care) בפקודה `sw`?",
+      "options": [
+       {
+        "id": "a",
+        "value": "RegDst ו-MemtoReg",
+        "type": "text",
+        "html": "RegDst ו-MemtoReg"
+       },
+       {
+        "id": "b",
+        "value": "RegWrite ו-MemWrite",
+        "type": "text",
+        "html": "RegWrite ו-MemWrite"
+       },
+       {
+        "id": "c",
+        "value": "ALUSrc ו-ALUOp",
+        "type": "text",
+        "html": "ALUSrc ו-ALUOp"
+       },
+       {
+        "id": "d",
+        "value": "Branch ו-Jump",
+        "type": "text",
+        "html": "Branch ו-Jump"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "sw לא כותבת לאוגר (RegWrite=0), ולכן לא משנה איזה אוגר יעד נבחר (RegDst) ואיזה ערך נבחר לכתיבה (MemtoReg). RegWrite=0 ו-MemWrite=1 חייבים להיות בדיוק כך. ALUSrc=1 ו-ALUOp=00 נדרשים לחישוב הכתובת. Branch=0 ו-Jump=0 נדרשים כדי להמשיך ל-PC+4.",
+      "recap": "אין כתיבה לאוגר: RegDst ו-MemtoReg הם X",
+      "questionHtml": "אילו מאותות הבקרה הם X (don't care) בפקודה <code class=\"tok\" dir=\"ltr\">sw</code>?",
+      "explanationHtml": "sw לא כותבת לאוגר (RegWrite=0), ולכן לא משנה איזה אוגר יעד נבחר (RegDst) ואיזה ערך נבחר לכתיבה (MemtoReg). RegWrite=0 ו-MemWrite=1 חייבים להיות בדיוק כך. ALUSrc=1 ו-ALUOp=00 נדרשים לחישוב הכתובת. Branch=0 ו-Jump=0 נדרשים כדי להמשיך ל-PC+4.",
+      "recapHtml": "אין כתיבה לאוגר: RegDst ו-MemtoReg הם X"
+     }
+    ]
+   },
+   {
+    "id": "C05",
+    "order": 5,
+    "icon": "↪️",
+    "title": "הסתעפות וקפיצה בנתיב הנתונים",
+    "goal": "להבין איך beq ו-j מעדכנות את ה-PC, ואילו אותות בקרה יש להן.",
+    "source": "ai-verified",
+    "boss": false,
+    "lesson": {
+     "html": "\n<ul>\n<li><b>beq:</b> ה-ALU מחסר את rt מ-rs (ALUOp=01). אם התוצאה אפס, היציאה Zero של ה-ALU היא <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span>. שער AND מחשב PCSrc <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>=</mo></mrow><annotation encoding=\"application/x-tex\">=</annotation></semantics></math></span> Branch AND Zero: אם שניהם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span> ה-PC מקבל את כתובת ההסתעפות, אחרת PC+4.</li>\n<li><b>j:</b> Jump=1 בוחר במרבב האחרון את כתובת הקפיצה: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">4</annotation></semantics></math></span> הסיביות העליונות של PC+4, אחריהן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>26</mn></mrow><annotation encoding=\"application/x-tex\">26</annotation></semantics></math></span> הסיביות של השדה, ובסוף <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>00</mn></mrow><annotation encoding=\"application/x-tex\">00</annotation></semantics></math></span>. אין שימוש ב-ALU.</li>\n<li>בשתיהן RegWrite=0 ו-MemWrite=0: הן משנות רק את ה-PC.</li>\n<li><b>bne:</b> הנתיב הבסיסי לא תומך בה. מוסיפים אות בקרה שמשתמש ב-NOT Zero במקום Zero.</li>\n</ul>\n<div class=\"lesson-trap\">⚠️ <strong>גם הפקודה sub וגם beq מחסרות, אבל ALUOp שונה.</strong> sub היא R-type (ALUOp=10, והפעולה לפי funct), ואילו ב-beq יחידת הבקרה קובעת חיסור ישירות (ALUOp=01).</div>\n"
+    },
+    "questions": [
+     {
+      "id": "C05-Q1",
+      "question": "בפקודה `beq` הערכים ב-rs וב-rt שווים. מה ערכי Zero ו-PCSrc?",
+      "options": [
+       {
+        "id": "a",
+        "value": "Zero=1 וגם PCSrc=1",
+        "type": "text",
+        "html": "Zero=1 וגם PCSrc=1"
+       },
+       {
+        "id": "b",
+        "value": "Zero=0 וגם PCSrc=1",
+        "type": "text",
+        "html": "Zero=0 וגם PCSrc=1"
+       },
+       {
+        "id": "c",
+        "value": "Zero=1 וגם PCSrc=0",
+        "type": "text",
+        "html": "Zero=1 וגם PCSrc=0"
+       },
+       {
+        "id": "d",
+        "value": "Zero=0 וגם PCSrc=0",
+        "type": "text",
+        "html": "Zero=0 וגם PCSrc=0"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "החיסור נותן $0$, ולכן Zero=1. Branch=1 ב-beq, ולכן PCSrc $=1\\cdot1=1$ וה-PC מקבל את כתובת ההסתעפות. Zero=0 היה מתקבל רק אילו הערכים היו שונים.",
+      "recap": "PCSrc = Branch AND Zero",
+      "questionHtml": "בפקודה <code class=\"tok\" dir=\"ltr\">beq</code> הערכים ב-rs וב-rt שווים. מה ערכי Zero ו-PCSrc?",
+      "explanationHtml": "החיסור נותן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span>, ולכן Zero=1. Branch=1 ב-beq, ולכן PCSrc <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>=</mo><mn>1</mn><mo>⋅</mo><mn>1</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">=1\\cdot1=1</annotation></semantics></math></span> וה-PC מקבל את כתובת ההסתעפות. Zero=0 היה מתקבל רק אילו הערכים היו שונים.",
+      "recapHtml": "PCSrc = Branch AND Zero"
+     },
+     {
+      "id": "C05-Q2",
+      "question": "בפקודה `beq` הערכים ב-rs וב-rt שונים. לאן ממשיכים?",
+      "options": [
+       {
+        "id": "a",
+        "value": "לפקודה הבאה, PC+4",
+        "type": "text",
+        "html": "לפקודה הבאה, PC+4"
+       },
+       {
+        "id": "b",
+        "value": "לכתובת ההסתעפות",
+        "type": "text",
+        "html": "לכתובת ההסתעפות"
+       },
+       {
+        "id": "c",
+        "value": "לכתובת שבאוגר rs",
+        "type": "text",
+        "html": "לכתובת שבאוגר rs"
+       },
+       {
+        "id": "d",
+        "value": "לכתובת PC ועוד imm",
+        "type": "text",
+        "html": "לכתובת PC ועוד imm"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "החיסור אינו אפס, ולכן Zero=0 ו-PCSrc=0: נבחר PC+4. כתובת ההסתעפות נבחרת רק כש-Zero=1. beq לא קופצת לכתובת שבאוגר.",
+      "recap": "Zero=0: ממשיכים ל-PC+4",
+      "questionHtml": "בפקודה <code class=\"tok\" dir=\"ltr\">beq</code> הערכים ב-rs וב-rt שונים. לאן ממשיכים?",
+      "explanationHtml": "החיסור אינו אפס, ולכן Zero=0 ו-PCSrc=0: נבחר PC+4. כתובת ההסתעפות נבחרת רק כש-Zero=1. beq לא קופצת לכתובת שבאוגר.",
+      "recapHtml": "Zero=0: ממשיכים ל-PC+4"
+     },
+     {
+      "bankId": "22B-B-Q18",
+      "recap": "beq: ALUOp=01, Branch=1, RegWrite=0, MemWrite=0, Jump=0",
+      "recapHtml": "beq: ALUOp=01, Branch=1, RegWrite=0, MemWrite=0, Jump=0"
+     },
+     {
+      "bankId": "23A-B-Q18",
+      "recap": "הפקודה sub היא R-type: ALUOp=10, ולא 01",
+      "recapHtml": "הפקודה sub היא R-type: ALUOp=10, ולא 01"
+     },
+     {
+      "id": "C05-Q5",
+      "question": "מוסיפים לנתיב הנתונים את הפקודה `bne` עם אות בקרה חדש BranchNE. מתי ה-PC יקבל את כתובת ההסתעפות?",
+      "options": [
+       {
+        "id": "a",
+        "value": "כש-BranchNE=1 וגם Zero=0",
+        "type": "text",
+        "html": "כש-BranchNE=1 וגם Zero=0"
+       },
+       {
+        "id": "b",
+        "value": "כש-BranchNE=1 וגם Zero=1",
+        "type": "text",
+        "html": "כש-BranchNE=1 וגם Zero=1"
+       },
+       {
+        "id": "c",
+        "value": "כש-Zero=0, בלי קשר ל-BranchNE",
+        "type": "text",
+        "html": "כש-Zero=0, בלי קשר ל-BranchNE"
+       },
+       {
+        "id": "d",
+        "value": "כש-BranchNE=0 וגם Zero=0",
+        "type": "text",
+        "html": "כש-BranchNE=0 וגם Zero=0"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "bne קופצת כשהערכים שונים, כלומר כשהחיסור אינו אפס (Zero=0), ורק בפקודת bne (BranchNE=1). Zero=1 הוא התנאי של beq. בלי BranchNE כל פקודה עם תוצאה שאינה אפס הייתה קופצת.",
+      "recap": "bne: BranchNE AND NOT Zero",
+      "questionHtml": "מוסיפים לנתיב הנתונים את הפקודה <code class=\"tok\" dir=\"ltr\">bne</code> עם אות בקרה חדש BranchNE. מתי ה-PC יקבל את כתובת ההסתעפות?",
+      "explanationHtml": "bne קופצת כשהערכים שונים, כלומר כשהחיסור אינו אפס (Zero=0), ורק בפקודת bne (BranchNE=1). Zero=1 הוא התנאי של beq. בלי BranchNE כל פקודה עם תוצאה שאינה אפס הייתה קופצת.",
+      "recapHtml": "bne: BranchNE AND NOT Zero"
+     },
+     {
+      "id": "C05-Q6",
+      "question": "מה ערכי RegWrite ו-Jump בפקודה `j`?",
+      "options": [
+       {
+        "id": "a",
+        "value": "RegWrite=0 וגם Jump=1",
+        "type": "text",
+        "html": "RegWrite=0 וגם Jump=1"
+       },
+       {
+        "id": "b",
+        "value": "RegWrite=1 וגם Jump=1",
+        "type": "text",
+        "html": "RegWrite=1 וגם Jump=1"
+       },
+       {
+        "id": "c",
+        "value": "RegWrite=0 וגם Jump=0",
+        "type": "text",
+        "html": "RegWrite=0 וגם Jump=0"
+       },
+       {
+        "id": "d",
+        "value": "RegWrite=1 וגם Jump=0",
+        "type": "text",
+        "html": "RegWrite=1 וגם Jump=0"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "j משנה רק את ה-PC: Jump=1 בוחר את כתובת הקפיצה, ואין כתיבה לאוגר (RegWrite=0). RegWrite=1 נדרש רק בפקודה ששומרת ערך, כמו jal.",
+      "recap": "j: Jump=1 ו-RegWrite=0",
+      "questionHtml": "מה ערכי RegWrite ו-Jump בפקודה <code class=\"tok\" dir=\"ltr\">j</code>?",
+      "explanationHtml": "j משנה רק את ה-PC: Jump=1 בוחר את כתובת הקפיצה, ואין כתיבה לאוגר (RegWrite=0). RegWrite=1 נדרש רק בפקודה ששומרת ערך, כמו jal.",
+      "recapHtml": "j: Jump=1 ו-RegWrite=0"
+     }
+    ]
+   },
+   {
+    "id": "C06",
+    "order": 6,
+    "icon": "🏭",
+    "title": "מ-Single Cycle לצנרת (Pipeline)",
+    "goal": "לחשב זמן ריצה במעבד צנרת, להבין למה הוא מהיר יותר, ולזהות עיכוב אחרי lw.",
+    "source": "ai-verified",
+    "boss": false,
+    "lesson": {
+     "html": "\n<p><b>שימו לב:</b> במאגר המבחנים אין עדיין שאלות על צנרת. השלב הזה מציג את הרעיון לפי הסילבוס, והשאלות בו נכתבו כתרגול.</p>\n<p>במעבד Single Cycle מחזור השעון ארוך כמו הפקודה האיטית ביותר (סכום כל השלבים). בצנרת מחלקים את הנתיב לחמישה שלבים, IF, ID, EX, MEM ו-WB, עם אוגרי צנרת ביניהם, ובכל מחזור נכנסת פקודה חדשה. כך כמה פקודות מתבצעות במקביל, כל אחת בשלב אחר.</p>\n<ul>\n<li><b>מחזור השעון</b> הוא זמן השלב האיטי ביותר (מתעלמים כאן מהתקורה של אוגרי הצנרת).</li>\n<li><b><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>N</mi></mrow><annotation encoding=\"application/x-tex\">N</annotation></semantics></math></span> פקודות בלי עיכובים:</b> <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>5</mn><mo>+</mo><mo stretchy=\"false\">(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">5+(N-1)</annotation></semantics></math></span> מחזורים. חמישה מחזורים עד שהראשונה מסתיימת, ואחר כך אחת בכל מחזור.</li>\n<li><b>זמן של פקודה בודדת</b> לא קטן, ואף גדל: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>5</mn></mrow><annotation encoding=\"application/x-tex\">5</annotation></semantics></math></span> מחזורים קצרים. הצנרת משפרת את <b>קצב</b> הסיום, לא את הזמן של כל פקודה.</li>\n</ul>\n<h3>סכנות נתונים</h3>\n<p>פקודה שצריכה תוצאה של הפקודה שלפניה. עם <b>העברה (forwarding)</b> תוצאה של ה-ALU מגיעה ישר לפקודה הבאה בלי עיכוב. אבל ב-lw הנתון מגיע רק בסוף שלב MEM, ולכן פקודה שמשתמשת בו <b>מיד</b> אחריה מחכה מחזור אחד (stall), גם עם העברה.</p>\n<div class=\"lesson-ex\">אופטימיזציה של קוד: אם יש פקודה בלתי תלויה, מעבירים אותה אל בין ה-lw לבין הפקודה שמשתמשת בנתון, והעיכוב נעלם.</div>\n<div class=\"lesson-trap\">⚠️ <strong>חמישה שלבים אינם פי חמישה.</strong> כשהשלבים לא שווים באורכם, השיפור קטן מ-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>5</mn></mrow><annotation encoding=\"application/x-tex\">5</annotation></semantics></math></span>, כי המחזור נקבע לפי השלב האיטי.</div>\n"
+    },
+    "questions": [
+     {
+      "id": "C06-Q1",
+      "question": "כמה מחזורי שעון נדרשים לביצוע $10$ פקודות במעבד צנרת של $5$ שלבים, בלי עיכובים?",
+      "options": [
+       {
+        "id": "a",
+        "value": "14",
+        "type": "text",
+        "html": "14"
+       },
+       {
+        "id": "b",
+        "value": "50",
+        "type": "text",
+        "html": "50"
+       },
+       {
+        "id": "c",
+        "value": "10",
+        "type": "text",
+        "html": "10"
+       },
+       {
+        "id": "d",
+        "value": "15",
+        "type": "text",
+        "html": "15"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "$5+(10-1)=14$: הפקודה הראשונה מסתיימת אחרי $5$ מחזורים, וכל אחת מ-$9$ הבאות מסתיימת מחזור אחד אחריה. $50=10\\cdot5$ הוא ביצוע בלי חפיפה. $10$ מתעלם ממילוי הצנרת, ו-$15=5+10$ סופר מחזור אחד יותר מדי.",
+      "recap": "$N$ פקודות: $5+(N-1)$ מחזורים",
+      "questionHtml": "כמה מחזורי שעון נדרשים לביצוע <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>10</mn></mrow><annotation encoding=\"application/x-tex\">10</annotation></semantics></math></span> פקודות במעבד צנרת של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>5</mn></mrow><annotation encoding=\"application/x-tex\">5</annotation></semantics></math></span> שלבים, בלי עיכובים?",
+      "explanationHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>5</mn><mo>+</mo><mo stretchy=\"false\">(</mo><mn>10</mn><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>14</mn></mrow><annotation encoding=\"application/x-tex\">5+(10-1)=14</annotation></semantics></math></span>: הפקודה הראשונה מסתיימת אחרי <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>5</mn></mrow><annotation encoding=\"application/x-tex\">5</annotation></semantics></math></span> מחזורים, וכל אחת מ-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>9</mn></mrow><annotation encoding=\"application/x-tex\">9</annotation></semantics></math></span> הבאות מסתיימת מחזור אחד אחריה. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>50</mn><mo>=</mo><mn>10</mn><mo>⋅</mo><mn>5</mn></mrow><annotation encoding=\"application/x-tex\">50=10\\cdot5</annotation></semantics></math></span> הוא ביצוע בלי חפיפה. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>10</mn></mrow><annotation encoding=\"application/x-tex\">10</annotation></semantics></math></span> מתעלם ממילוי הצנרת, ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>15</mn><mo>=</mo><mn>5</mn><mo>+</mo><mn>10</mn></mrow><annotation encoding=\"application/x-tex\">15=5+10</annotation></semantics></math></span> סופר מחזור אחד יותר מדי.",
+      "recapHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>N</mi></mrow><annotation encoding=\"application/x-tex\">N</annotation></semantics></math></span> פקודות: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>5</mn><mo>+</mo><mo stretchy=\"false\">(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo></mrow><annotation encoding=\"application/x-tex\">5+(N-1)</annotation></semantics></math></span> מחזורים"
+     },
+     {
+      "id": "C06-Q2",
+      "question": "זמני השלבים הם IF $=200$, ID $=100$, EX $=200$, MEM $=200$ ו-WB $=100$ פיקו-שניות. מה מחזור השעון במעבד הצנרת?",
+      "options": [
+       {
+        "id": "a",
+        "value": "200",
+        "type": "text",
+        "html": "200"
+       },
+       {
+        "id": "b",
+        "value": "160",
+        "type": "text",
+        "html": "160"
+       },
+       {
+        "id": "c",
+        "value": "800",
+        "type": "text",
+        "html": "800"
+       },
+       {
+        "id": "d",
+        "value": "100",
+        "type": "text",
+        "html": "100"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "המחזור נקבע לפי השלב האיטי ביותר: $200$. $160=800/5$ מניח שאפשר לחלק את הזמן שווה בשווה. $800$ הוא המחזור של Single Cycle (סכום השלבים). $100$ הוא השלב המהיר.",
+      "recap": "מחזור צנרת = השלב האיטי ביותר",
+      "questionHtml": "זמני השלבים הם IF <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>=</mo><mn>200</mn></mrow><annotation encoding=\"application/x-tex\">=200</annotation></semantics></math></span>, ID <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>=</mo><mn>100</mn></mrow><annotation encoding=\"application/x-tex\">=100</annotation></semantics></math></span>, EX <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>=</mo><mn>200</mn></mrow><annotation encoding=\"application/x-tex\">=200</annotation></semantics></math></span>, MEM <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>=</mo><mn>200</mn></mrow><annotation encoding=\"application/x-tex\">=200</annotation></semantics></math></span> ו-WB <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>=</mo><mn>100</mn></mrow><annotation encoding=\"application/x-tex\">=100</annotation></semantics></math></span> פיקו-שניות. מה מחזור השעון במעבד הצנרת?",
+      "explanationHtml": "המחזור נקבע לפי השלב האיטי ביותר: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>200</mn></mrow><annotation encoding=\"application/x-tex\">200</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>160</mn><mo>=</mo><mn>800</mn><mi mathvariant=\"normal\">/</mi><mn>5</mn></mrow><annotation encoding=\"application/x-tex\">160=800/5</annotation></semantics></math></span> מניח שאפשר לחלק את הזמן שווה בשווה. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>800</mn></mrow><annotation encoding=\"application/x-tex\">800</annotation></semantics></math></span> הוא המחזור של Single Cycle (סכום השלבים). <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>100</mn></mrow><annotation encoding=\"application/x-tex\">100</annotation></semantics></math></span> הוא השלב המהיר.",
+      "recapHtml": "מחזור צנרת = השלב האיטי ביותר"
+     },
+     {
+      "id": "C06-Q3",
+      "question": "עם אותם זמני שלבים ($200, 100, 200, 200, 100$ פיקו-שניות), מה בערך השיפור בזמן הריצה של $1000$ פקודות בצנרת לעומת Single Cycle (בלי עיכובים)?",
+      "options": [
+       {
+        "id": "a",
+        "value": "פי 4 בערך",
+        "type": "text",
+        "html": "פי 4 בערך"
+       },
+       {
+        "id": "b",
+        "value": "פי 5",
+        "type": "text",
+        "html": "פי 5"
+       },
+       {
+        "id": "c",
+        "value": "אין שיפור",
+        "type": "text",
+        "html": "אין שיפור"
+       },
+       {
+        "id": "d",
+        "value": "פי 8",
+        "type": "text",
+        "html": "פי 8"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "Single Cycle: $1000\\cdot800=800{,}000$. צנרת: $(5+999)\\cdot200=200{,}800$. היחס הוא כ-$3.98$, כלומר פי $4$ בערך. פי $5$ היה מתקבל רק אם כל השלבים היו שווים באורכם.",
+      "recap": "שיפור = מחזור ישן חלקי מחזור חדש, בקירוב",
+      "questionHtml": "עם אותם זמני שלבים (<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>200</mn><mo separator=\"true\">,</mo><mn>100</mn><mo separator=\"true\">,</mo><mn>200</mn><mo separator=\"true\">,</mo><mn>200</mn><mo separator=\"true\">,</mo><mn>100</mn></mrow><annotation encoding=\"application/x-tex\">200, 100, 200, 200, 100</annotation></semantics></math></span> פיקו-שניות), מה בערך השיפור בזמן הריצה של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1000</mn></mrow><annotation encoding=\"application/x-tex\">1000</annotation></semantics></math></span> פקודות בצנרת לעומת Single Cycle (בלי עיכובים)?",
+      "explanationHtml": "Single Cycle: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1000</mn><mo>⋅</mo><mn>800</mn><mo>=</mo><mn>800,000</mn></mrow><annotation encoding=\"application/x-tex\">1000\\cdot800=800{,}000</annotation></semantics></math></span>. צנרת: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">(</mo><mn>5</mn><mo>+</mo><mn>999</mn><mo stretchy=\"false\">)</mo><mo>⋅</mo><mn>200</mn><mo>=</mo><mn>200,800</mn></mrow><annotation encoding=\"application/x-tex\">(5+999)\\cdot200=200{,}800</annotation></semantics></math></span>. היחס הוא כ-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3.98</mn></mrow><annotation encoding=\"application/x-tex\">3.98</annotation></semantics></math></span>, כלומר פי <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">4</annotation></semantics></math></span> בערך. פי <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>5</mn></mrow><annotation encoding=\"application/x-tex\">5</annotation></semantics></math></span> היה מתקבל רק אם כל השלבים היו שווים באורכם.",
+      "recapHtml": "שיפור = מחזור ישן חלקי מחזור חדש, בקירוב"
+     },
+     {
+      "id": "C06-Q4",
+      "question": "עם אותם זמני שלבים, כמה זמן לוקחת פקודה **אחת** מתחילתה ועד סופה בצנרת?",
+      "options": [
+       {
+        "id": "a",
+        "value": "1000",
+        "type": "text",
+        "html": "1000"
+       },
+       {
+        "id": "b",
+        "value": "800",
+        "type": "text",
+        "html": "800"
+       },
+       {
+        "id": "c",
+        "value": "200",
+        "type": "text",
+        "html": "200"
+       },
+       {
+        "id": "d",
+        "value": "160",
+        "type": "text",
+        "html": "160"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "פקודה עוברת $5$ שלבים, כל אחד מחזור של $200$: $1000$ פיקו-שניות, יותר מ-$800$ של Single Cycle. $200$ הוא הזמן בין סיום של פקודה לסיום של הבאה, לא הזמן של פקודה אחת.",
+      "recap": "צנרת משפרת קצב, לא זמן של פקודה בודדת",
+      "questionHtml": "עם אותם זמני שלבים, כמה זמן לוקחת פקודה <strong>אחת</strong> מתחילתה ועד סופה בצנרת?",
+      "explanationHtml": "פקודה עוברת <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>5</mn></mrow><annotation encoding=\"application/x-tex\">5</annotation></semantics></math></span> שלבים, כל אחד מחזור של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>200</mn></mrow><annotation encoding=\"application/x-tex\">200</annotation></semantics></math></span>: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1000</mn></mrow><annotation encoding=\"application/x-tex\">1000</annotation></semantics></math></span> פיקו-שניות, יותר מ-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>800</mn></mrow><annotation encoding=\"application/x-tex\">800</annotation></semantics></math></span> של Single Cycle. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>200</mn></mrow><annotation encoding=\"application/x-tex\">200</annotation></semantics></math></span> הוא הזמן בין סיום של פקודה לסיום של הבאה, לא הזמן של פקודה אחת.",
+      "recapHtml": "צנרת משפרת קצב, לא זמן של פקודה בודדת"
+     },
+     {
+      "id": "C06-Q5",
+      "question": "במעבד צנרת עם העברה (forwarding), כמה מחזורי עיכוב יש בין שתי הפקודות?\n`lw \\$t0, 0(\\$s0)`\n`add \\$t1, \\$t0, \\$t2`",
+      "options": [
+       {
+        "id": "a",
+        "value": "1",
+        "type": "text",
+        "html": "1"
+       },
+       {
+        "id": "b",
+        "value": "0",
+        "type": "text",
+        "html": "0"
+       },
+       {
+        "id": "c",
+        "value": "2",
+        "type": "text",
+        "html": "2"
+       },
+       {
+        "id": "d",
+        "value": "3",
+        "type": "text",
+        "html": "3"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "הנתון של lw מוכן רק בסוף MEM, ו-add צריכה אותו בתחילת EX שלה, מחזור אחד מוקדם מדי. לכן מחזור עיכוב אחד, גם עם העברה. $0$ נכון רק כשהפקודה הראשונה היא פקודת ALU. $2$ או $3$ מחזורים נדרשים רק בלי העברה.",
+      "recap": "lw ומיד שימוש בנתון: עיכוב של מחזור אחד",
+      "questionHtml": "במעבד צנרת עם העברה (forwarding), כמה מחזורי עיכוב יש בין שתי הפקודות?<br><code class=\"tok\" dir=\"ltr\">lw $t0, 0($s0)</code><br><code class=\"tok\" dir=\"ltr\">add $t1, $t0, $t2</code>",
+      "explanationHtml": "הנתון של lw מוכן רק בסוף MEM, ו-add צריכה אותו בתחילת EX שלה, מחזור אחד מוקדם מדי. לכן מחזור עיכוב אחד, גם עם העברה. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span> נכון רק כשהפקודה הראשונה היא פקודת ALU. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">2</annotation></semantics></math></span> או <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">3</annotation></semantics></math></span> מחזורים נדרשים רק בלי העברה.",
+      "recapHtml": "lw ומיד שימוש בנתון: עיכוב של מחזור אחד"
+     },
+     {
+      "id": "C06-Q6",
+      "question": "יש העברה (forwarding). איזה שינוי מבטל את העיכוב בקטע, בלי לשנות את התוצאה?\n`lw \\$t0, 0(\\$s0)`\n`add \\$t1, \\$t0, \\$t2`\n`addi \\$s1, \\$s1, 4`",
+      "options": [
+       {
+        "id": "a",
+        "value": "להעביר את addi אל בין lw לבין add",
+        "type": "text",
+        "html": "להעביר את addi אל בין lw לבין add"
+       },
+       {
+        "id": "b",
+        "value": "להעביר את add לפני lw",
+        "type": "text",
+        "html": "להעביר את add לפני lw"
+       },
+       {
+        "id": "c",
+        "value": "להעביר את addi לפני lw",
+        "type": "text",
+        "html": "להעביר את addi לפני lw"
+       },
+       {
+        "id": "d",
+        "value": "אי אפשר לבטל את העיכוב",
+        "type": "text",
+        "html": "אי אפשר לבטל את העיכוב"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "addi לא משתמשת ב-`\\$t0` ולא נוגעת באוגרים של שתי האחרות, ולכן אפשר להזיז אותה. בין lw לבין add היא ממלאת את המחזור שבו add חיכתה. הזזת add לפני lw משנה את התוצאה, כי add תקרא ערך ישן. הזזת addi לפני lw משאירה את lw ואת add צמודות, והעיכוב נשאר.",
+      "recap": "ממלאים את המחזור שאחרי lw בפקודה בלתי תלויה",
+      "questionHtml": "יש העברה (forwarding). איזה שינוי מבטל את העיכוב בקטע, בלי לשנות את התוצאה?<br><code class=\"tok\" dir=\"ltr\">lw $t0, 0($s0)</code><br><code class=\"tok\" dir=\"ltr\">add $t1, $t0, $t2</code><br><code class=\"tok\" dir=\"ltr\">addi $s1, $s1, 4</code>",
+      "explanationHtml": "addi לא משתמשת ב-<code class=\"tok\" dir=\"ltr\">$t0</code> ולא נוגעת באוגרים של שתי האחרות, ולכן אפשר להזיז אותה. בין lw לבין add היא ממלאת את המחזור שבו add חיכתה. הזזת add לפני lw משנה את התוצאה, כי add תקרא ערך ישן. הזזת addi לפני lw משאירה את lw ואת add צמודות, והעיכוב נשאר.",
+      "recapHtml": "ממלאים את המחזור שאחרי lw בפקודה בלתי תלויה"
+     }
+    ]
+   },
+   {
+    "id": "C07",
+    "order": 7,
+    "icon": "🏆",
+    "title": "בוס: שאלות מבחן אמיתיות",
+    "goal": "לפתור בלי רמזים שאלות מבחן על השלבים של פקודה ועל אותות הבקרה.",
+    "source": "ai-verified",
+    "boss": true,
+    "lesson": {
+     "html": "\n<p>אלה חמש שאלות אמיתיות מהמבחנים. רשימת בדיקה:</p>\n<ul>\n<li><b>שלבים של פקודה חדשה:</b> ALU רק אם מחשבים או משווים. Memory רק אם ניגשים לזיכרון הנתונים. Write-Back רק אם כותבים לאוגר (כולל <code>&#36;31</code>), וכתיבה ל-PC אינה Write-Back.</li>\n<li><b>אותות בקרה:</b> משווים כל אות לטבלה. X מתאים לכל ערך, ואות אחד שגוי פוסל.</li>\n<li><b>ALUOp:</b> <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>00</mn></mrow><annotation encoding=\"application/x-tex\">00</annotation></semantics></math></span> ב-lw וב-sw, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>01</mn></mrow><annotation encoding=\"application/x-tex\">01</annotation></semantics></math></span> ב-beq, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>10</mn></mrow><annotation encoding=\"application/x-tex\">10</annotation></semantics></math></span> בכל פקודות R.</li>\n</ul>\n"
+    },
+    "questions": [
+     {
+      "bankId": "25A-A-Q18",
+      "recap": "sw: ALUOp=00, MemWrite=1, RegWrite=0, ו-RegDst ו-MemToReg הם X",
+      "recapHtml": "sw: ALUOp=00, MemWrite=1, RegWrite=0, ו-RegDst ו-MemToReg הם X"
+     },
+     {
+      "bankId": "25B-A-Q18",
+      "recap": "beq: ALUOp=01, ALUSrc=0, RegWrite=0, Jump=0",
+      "recapHtml": "beq: ALUOp=01, ALUSrc=0, RegWrite=0, Jump=0"
+     },
+     {
+      "bankId": "22B-A-Q18",
+      "recap": "xor היא R-type: ALUOp=10, MemtoReg=0, Branch=0",
+      "recapHtml": "xor היא R-type: ALUOp=10, MemtoReg=0, Branch=0"
+     },
+     {
+      "bankId": "25B-A-Q8",
+      "recap": "blt כמו beq: Fetch, Decode, ALU",
+      "recapHtml": "blt כמו beq: Fetch, Decode, ALU"
+     },
+     {
+      "bankId": "23B-A-Q8",
+      "recap": "jalr: בלי ALU, ו-Write-Back של PC+4",
+      "recapHtml": "jalr: בלי ALU, ו-Write-Back של PC+4"
+     }
+    ]
+   }
+  ]
+ },
  "ieee754": {
   "levels": [
    {
@@ -3150,6 +5285,1261 @@ window.COURSES = {
       "bankId": "24S-A-Q3",
       "recap": "שני הסופיים הגדולים באקספוננט $e=127$: מרווח $2^{127-23}=2^{104}$.",
       "recapHtml": "שני הסופיים הגדולים באקספוננט <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>e</mi><mo>=</mo><mn>127</mn></mrow><annotation encoding=\"application/x-tex\">e=127</annotation></semantics></math></span>: מרווח <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mrow><mn>127</mn><mo>−</mo><mn>23</mn></mrow></msup><mo>=</mo><msup><mn>2</mn><mn>104</mn></msup></mrow><annotation encoding=\"application/x-tex\">2^{127-23}=2^{104}</annotation></semantics></math></span>.</span>"
+     }
+    ]
+   }
+  ]
+ },
+ "ints": {
+  "levels": [
+   {
+    "id": "C01",
+    "order": 1,
+    "icon": "🔢",
+    "title": "ערך מיקומי והמרה בין בסיסים",
+    "goal": "להמיר מספר שלם מכל בסיס לעשרוני ובחזרה, ולעבור בין שני בסיסים דרך העשרוני.",
+    "source": "ai-verified",
+    "boss": false,
+    "lesson": {
+     "html": "\n<p>בבסיס <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>b</mi></mrow><annotation encoding=\"application/x-tex\">b</annotation></semantics></math></span> משתמשים בספרות <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span> עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>b</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">b-1</annotation></semantics></math></span>, וכל מקום שווה פי <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>b</mi></mrow><annotation encoding=\"application/x-tex\">b</annotation></semantics></math></span> מהמקום שמימינו:</p>\n<div class=\"lesson-formula\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><msub><mi>d</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>…</mo><msub><mi>d</mi><mn>1</mn></msub><msub><mi>d</mi><mn>0</mn></msub><msub><mo stretchy=\"false\">]</mo><mi>b</mi></msub><mo>=</mo><msub><mi>d</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>⋅</mo><msup><mi>b</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><mo>…</mo><mo>+</mo><msub><mi>d</mi><mn>1</mn></msub><mo>⋅</mo><mi>b</mi><mo>+</mo><msub><mi>d</mi><mn>0</mn></msub></mrow><annotation encoding=\"application/x-tex\">[d_{k-1}\\ldots d_1 d_0]_b=d_{k-1}\\cdot b^{k-1}+\\ldots+d_1\\cdot b+d_0</annotation></semantics></math></span></div>\n<ul>\n<li><b>מבסיס <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>b</mi></mrow><annotation encoding=\"application/x-tex\">b</annotation></semantics></math></span> לעשרוני:</b> כופלים כל ספרה בחזקה של המקום שלה ומחברים.</li>\n<li><b>מעשרוני לבסיס <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>b</mi></mrow><annotation encoding=\"application/x-tex\">b</annotation></semantics></math></span>:</span></b> מחלקים שוב ושוב ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>b</mi></mrow><annotation encoding=\"application/x-tex\">b</annotation></semantics></math></span> ורושמים את השארית. השארית <b>הראשונה</b> היא הספרה <b>הימנית</b>, ולכן קוראים את השאריות מהאחרונה לראשונה.</li>\n<li><b>בין שני בסיסים שאינם עשרוניים:</b> עוברים דרך העשרוני.</li>\n<li>המספר הגדול ביותר עם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>k</mi></mrow><annotation encoding=\"application/x-tex\">k</annotation></semantics></math></span> ספרות בבסיס <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>b</mi></mrow><annotation encoding=\"application/x-tex\">b</annotation></semantics></math></span> הוא <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>b</mi><mi>k</mi></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">b^k-1</annotation></semantics></math></span> (כל הספרות <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>b</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">b-1</annotation></semantics></math></span>).</li>\n</ul>\n<div class=\"lesson-ex\">דוגמה: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>254</mn><msub><mo stretchy=\"false\">]</mo><mn>6</mn></msub></mrow><annotation encoding=\"application/x-tex\">[254]_6</annotation></semantics></math></span> לבסיס <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">4</annotation></semantics></math></span>.</span><br>\nלעשרוני: <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn><mo>⋅</mo><mn>36</mn><mo>+</mo><mn>5</mn><mo>⋅</mo><mn>6</mn><mo>+</mo><mn>4</mn><mo>=</mo><mn>106</mn></mrow><annotation encoding=\"application/x-tex\">2\\cdot36+5\\cdot6+4=106</annotation></semantics></math></span>.</span><br>\nחילוקים ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">4</annotation></semantics></math></span>: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>106</mn><mo>=</mo><mn>4</mn><mo>⋅</mo><mn>26</mn><mo>+</mo><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">106=4\\cdot26+2</annotation></semantics></math></span>, אחר כך <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>26</mn><mo>=</mo><mn>4</mn><mo>⋅</mo><mn>6</mn><mo>+</mo><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">26=4\\cdot6+2</annotation></semantics></math></span>, אחר כך <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>6</mn><mo>=</mo><mn>4</mn><mo>⋅</mo><mn>1</mn><mo>+</mo><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">6=4\\cdot1+2</annotation></semantics></math></span>, ובסוף <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mo>=</mo><mn>4</mn><mo>⋅</mo><mn>0</mn><mo>+</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1=4\\cdot0+1</annotation></semantics></math></span>.</span><br>\nקוראים מלמטה למעלה: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>1222</mn><msub><mo stretchy=\"false\">]</mo><mn>4</mn></msub></mrow><annotation encoding=\"application/x-tex\">[1222]_4</annotation></semantics></math></span>. בדיקה: <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>64</mn><mo>+</mo><mn>32</mn><mo>+</mo><mn>8</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>106</mn></mrow><annotation encoding=\"application/x-tex\">64+32+8+2=106</annotation></semantics></math></span>.</span></div>\n<div class=\"lesson-trap\">⚠️ <strong>סדר השאריות.</strong> קריאה מלמעלה למטה נותנת <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>2221</mn><msub><mo stretchy=\"false\">]</mo><mn>4</mn></msub></mrow><annotation encoding=\"application/x-tex\">[2221]_4</annotation></semantics></math></span>, שהוא <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>169</mn></mrow><annotation encoding=\"application/x-tex\">169</annotation></semantics></math></span>. תמיד בודקים את התוצאה בחזרה לעשרוני.</div>\n<div class=\"lesson-trap\">⚠️ <strong>ספרה חוקית.</strong> בבסיס <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>5</mn></mrow><annotation encoding=\"application/x-tex\">5</annotation></semantics></math></span> אין ספרה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>5</mn></mrow><annotation encoding=\"application/x-tex\">5</annotation></semantics></math></span>: הספרות הן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span> עד <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">4</annotation></semantics></math></span>.</span></div>\n"
+    },
+    "questions": [
+     {
+      "id": "C01-Q1",
+      "question": "מהו הערך העשרוני של $[213]_4$?",
+      "options": [
+       {
+        "id": "a",
+        "value": "39",
+        "type": "text",
+        "html": "39"
+       },
+       {
+        "id": "b",
+        "value": "24",
+        "type": "text",
+        "html": "24"
+       },
+       {
+        "id": "c",
+        "value": "58",
+        "type": "text",
+        "html": "58"
+       },
+       {
+        "id": "d",
+        "value": "213",
+        "type": "text",
+        "html": "213"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "$2\\cdot4^2+1\\cdot4+3=32+4+3=39$. התשובה $24$ מתקבלת אם קוראים את המספר בבסיס $3$, והתשובה $58$ אם קוראים אותו בבסיס $5$. $213$ הוא קריאה של הספרות כאילו היו עשרוניות.",
+      "recap": "ספרה כפול חזקה של הבסיס לפי המקום",
+      "questionHtml": "מהו הערך העשרוני של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>213</mn><msub><mo stretchy=\"false\">]</mo><mn>4</mn></msub></mrow><annotation encoding=\"application/x-tex\">[213]_4</annotation></semantics></math></span>?",
+      "explanationHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn><mo>⋅</mo><msup><mn>4</mn><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>⋅</mo><mn>4</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>32</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>39</mn></mrow><annotation encoding=\"application/x-tex\">2\\cdot4^2+1\\cdot4+3=32+4+3=39</annotation></semantics></math></span>. התשובה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>24</mn></mrow><annotation encoding=\"application/x-tex\">24</annotation></semantics></math></span> מתקבלת אם קוראים את המספר בבסיס <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">3</annotation></semantics></math></span>, והתשובה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>58</mn></mrow><annotation encoding=\"application/x-tex\">58</annotation></semantics></math></span> אם קוראים אותו בבסיס <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>5</mn></mrow><annotation encoding=\"application/x-tex\">5</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>213</mn></mrow><annotation encoding=\"application/x-tex\">213</annotation></semantics></math></span> הוא קריאה של הספרות כאילו היו עשרוניות.",
+      "recapHtml": "ספרה כפול חזקה של הבסיס לפי המקום"
+     },
+     {
+      "id": "C01-Q2",
+      "question": "מהו המספר העשרוני $45$ בבסיס $3$?",
+      "options": [
+       {
+        "id": "a",
+        "value": "$[1200]_3$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>1200</mn><msub><mo stretchy=\"false\">]</mo><mn>3</mn></msub></mrow><annotation encoding=\"application/x-tex\">[1200]_3</annotation></semantics></math></span>"
+       },
+       {
+        "id": "b",
+        "value": "$[0021]_3$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0021</mn><msub><mo stretchy=\"false\">]</mo><mn>3</mn></msub></mrow><annotation encoding=\"application/x-tex\">[0021]_3</annotation></semantics></math></span>"
+       },
+       {
+        "id": "c",
+        "value": "$[1020]_3$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>1020</mn><msub><mo stretchy=\"false\">]</mo><mn>3</mn></msub></mrow><annotation encoding=\"application/x-tex\">[1020]_3</annotation></semantics></math></span>"
+       },
+       {
+        "id": "d",
+        "value": "$[2100]_3$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>2100</mn><msub><mo stretchy=\"false\">]</mo><mn>3</mn></msub></mrow><annotation encoding=\"application/x-tex\">[2100]_3</annotation></semantics></math></span>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "חילוקים ב-$3$: $45=3\\cdot15+0$, אחר כך $15=3\\cdot5+0$, אחר כך $5=3\\cdot1+2$, ובסוף $1=3\\cdot0+1$. מלמטה למעלה: $[1200]_3$, ובבדיקה $27+18=45$. $[0021]_3$ הוא קריאת השאריות בסדר הפוך (ושווה $7$). $[1020]_3=33$ וגם $[2100]_3=63$.",
+      "recap": "השארית הראשונה היא הספרה הימנית",
+      "questionHtml": "מהו המספר העשרוני <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>45</mn></mrow><annotation encoding=\"application/x-tex\">45</annotation></semantics></math></span> בבסיס <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">3</annotation></semantics></math></span>?",
+      "explanationHtml": "חילוקים ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">3</annotation></semantics></math></span>: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>45</mn><mo>=</mo><mn>3</mn><mo>⋅</mo><mn>15</mn><mo>+</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">45=3\\cdot15+0</annotation></semantics></math></span>, אחר כך <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>15</mn><mo>=</mo><mn>3</mn><mo>⋅</mo><mn>5</mn><mo>+</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">15=3\\cdot5+0</annotation></semantics></math></span>, אחר כך <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>5</mn><mo>=</mo><mn>3</mn><mo>⋅</mo><mn>1</mn><mo>+</mo><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">5=3\\cdot1+2</annotation></semantics></math></span>, ובסוף <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mo>=</mo><mn>3</mn><mo>⋅</mo><mn>0</mn><mo>+</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1=3\\cdot0+1</annotation></semantics></math></span>. מלמטה למעלה: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>1200</mn><msub><mo stretchy=\"false\">]</mo><mn>3</mn></msub></mrow><annotation encoding=\"application/x-tex\">[1200]_3</annotation></semantics></math></span>, ובבדיקה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>27</mn><mo>+</mo><mn>18</mn><mo>=</mo><mn>45</mn></mrow><annotation encoding=\"application/x-tex\">27+18=45</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0021</mn><msub><mo stretchy=\"false\">]</mo><mn>3</mn></msub></mrow><annotation encoding=\"application/x-tex\">[0021]_3</annotation></semantics></math></span> הוא קריאת השאריות בסדר הפוך (ושווה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>7</mn></mrow><annotation encoding=\"application/x-tex\">7</annotation></semantics></math></span>). <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>1020</mn><msub><mo stretchy=\"false\">]</mo><mn>3</mn></msub><mo>=</mo><mn>33</mn></mrow><annotation encoding=\"application/x-tex\">[1020]_3=33</annotation></semantics></math></span> וגם <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>2100</mn><msub><mo stretchy=\"false\">]</mo><mn>3</mn></msub><mo>=</mo><mn>63</mn></mrow><annotation encoding=\"application/x-tex\">[2100]_3=63</annotation></semantics></math></span>.</span>",
+      "recapHtml": "השארית הראשונה היא הספרה הימנית"
+     },
+     {
+      "id": "C01-Q3",
+      "question": "איזה מהבאים **אינו** מספר חוקי בבסיס $5$?",
+      "options": [
+       {
+        "id": "a",
+        "value": "$[2405]_5$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>2405</mn><msub><mo stretchy=\"false\">]</mo><mn>5</mn></msub></mrow><annotation encoding=\"application/x-tex\">[2405]_5</annotation></semantics></math></span>"
+       },
+       {
+        "id": "b",
+        "value": "$[4431]_5$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>4431</mn><msub><mo stretchy=\"false\">]</mo><mn>5</mn></msub></mrow><annotation encoding=\"application/x-tex\">[4431]_5</annotation></semantics></math></span>"
+       },
+       {
+        "id": "c",
+        "value": "$[1000]_5$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>1000</mn><msub><mo stretchy=\"false\">]</mo><mn>5</mn></msub></mrow><annotation encoding=\"application/x-tex\">[1000]_5</annotation></semantics></math></span>"
+       },
+       {
+        "id": "d",
+        "value": "$[3214]_5$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>3214</mn><msub><mo stretchy=\"false\">]</mo><mn>5</mn></msub></mrow><annotation encoding=\"application/x-tex\">[3214]_5</annotation></semantics></math></span>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "בבסיס $5$ הספרות הן $0$ עד $4$, ולכן הספרה $5$ ב-$[2405]_5$ אסורה. בשאר המספרים כל הספרות בין $0$ ל-$4$.",
+      "recap": "בבסיס $b$ הספרה הגדולה ביותר היא $b-1$",
+      "questionHtml": "איזה מהבאים <strong>אינו</strong> מספר חוקי בבסיס <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>5</mn></mrow><annotation encoding=\"application/x-tex\">5</annotation></semantics></math></span>?",
+      "explanationHtml": "בבסיס <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>5</mn></mrow><annotation encoding=\"application/x-tex\">5</annotation></semantics></math></span> הספרות הן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span> עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">4</annotation></semantics></math></span>, ולכן הספרה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>5</mn></mrow><annotation encoding=\"application/x-tex\">5</annotation></semantics></math></span> ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>2405</mn><msub><mo stretchy=\"false\">]</mo><mn>5</mn></msub></mrow><annotation encoding=\"application/x-tex\">[2405]_5</annotation></semantics></math></span> אסורה. בשאר המספרים כל הספרות בין <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span> ל-<span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">4</annotation></semantics></math></span>.</span>",
+      "recapHtml": "בבסיס <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>b</mi></mrow><annotation encoding=\"application/x-tex\">b</annotation></semantics></math></span> הספרה הגדולה ביותר היא <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>b</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">b-1</annotation></semantics></math></span>"
+     },
+     {
+      "id": "C01-Q4",
+      "question": "מהו הערך העשרוני של המספר הגדול ביותר שאפשר לכתוב בארבע ספרות בבסיס $7$?",
+      "options": [
+       {
+        "id": "a",
+        "value": "2400",
+        "type": "text",
+        "html": "2400"
+       },
+       {
+        "id": "b",
+        "value": "2401",
+        "type": "text",
+        "html": "2401"
+       },
+       {
+        "id": "c",
+        "value": "6666",
+        "type": "text",
+        "html": "6666"
+       },
+       {
+        "id": "d",
+        "value": "342",
+        "type": "text",
+        "html": "342"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "המספר הוא $[6666]_7=7^4-1=2401-1=2400$. המספר $2401=7^4$ כבר דורש חמש ספרות: $[10000]_7$. $6666$ הוא קריאה עשרונית של הספרות, ו-$342=7^3-1$ הוא הגדול ביותר בשלוש ספרות.",
+      "recap": "$k$ ספרות בבסיס $b$: עד $b^k-1$",
+      "questionHtml": "מהו הערך העשרוני של המספר הגדול ביותר שאפשר לכתוב בארבע ספרות בבסיס <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>7</mn></mrow><annotation encoding=\"application/x-tex\">7</annotation></semantics></math></span>?",
+      "explanationHtml": "המספר הוא <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>6666</mn><msub><mo stretchy=\"false\">]</mo><mn>7</mn></msub><mo>=</mo><msup><mn>7</mn><mn>4</mn></msup><mo>−</mo><mn>1</mn><mo>=</mo><mn>2401</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>2400</mn></mrow><annotation encoding=\"application/x-tex\">[6666]_7=7^4-1=2401-1=2400</annotation></semantics></math></span>. המספר <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2401</mn><mo>=</mo><msup><mn>7</mn><mn>4</mn></msup></mrow><annotation encoding=\"application/x-tex\">2401=7^4</annotation></semantics></math></span> כבר דורש חמש ספרות: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>10000</mn><msub><mo stretchy=\"false\">]</mo><mn>7</mn></msub></mrow><annotation encoding=\"application/x-tex\">[10000]_7</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>6666</mn></mrow><annotation encoding=\"application/x-tex\">6666</annotation></semantics></math></span> הוא קריאה עשרונית של הספרות, ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>342</mn><mo>=</mo><msup><mn>7</mn><mn>3</mn></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">342=7^3-1</annotation></semantics></math></span> הוא הגדול ביותר בשלוש ספרות.",
+      "recapHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>k</mi></mrow><annotation encoding=\"application/x-tex\">k</annotation></semantics></math></span> ספרות בבסיס <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>b</mi></mrow><annotation encoding=\"application/x-tex\">b</annotation></semantics></math></span>: עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>b</mi><mi>k</mi></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">b^k-1</annotation></semantics></math></span>"
+     },
+     {
+      "bankId": "22B-A-Q11",
+      "recap": "לעשרוני, ואחר כך חילוקים חוזרים ב-$3$ (שאריות מלמטה למעלה)",
+      "recapHtml": "לעשרוני, ואחר כך חילוקים חוזרים ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">3</annotation></semantics></math></span> (שאריות מלמטה למעלה)"
+     },
+     {
+      "bankId": "24S-A-Q11",
+      "recap": "$[20211]_3=184$, ואחר כך חילוקים ב-$7$",
+      "recapHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>20211</mn><msub><mo stretchy=\"false\">]</mo><mn>3</mn></msub><mo>=</mo><mn>184</mn></mrow><annotation encoding=\"application/x-tex\">[20211]_3=184</annotation></semantics></math></span>, ואחר כך חילוקים ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>7</mn></mrow><annotation encoding=\"application/x-tex\">7</annotation></semantics></math></span>"
+     }
+    ]
+   },
+   {
+    "id": "C02",
+    "order": 2,
+    "icon": "🧱",
+    "title": "קיצור דרך: בסיסים שהם חזקות",
+    "goal": "לעבור בין בינארי, בסיס 4, אוקטלי והקסדצימלי (ובין בסיס 3 לבסיס 9) בקיבוץ ספרות, גם עם שבר.",
+    "source": "ai-verified",
+    "boss": false,
+    "lesson": {
+     "html": "\n<p>כש-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>c</mi><mo>=</mo><msup><mi>b</mi><mi>k</mi></msup></mrow><annotation encoding=\"application/x-tex\">c=b^k</annotation></semantics></math></span>, כל ספרה בבסיס <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>c</mi></mrow><annotation encoding=\"application/x-tex\">c</annotation></semantics></math></span> היא בדיוק <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>k</mi></mrow><annotation encoding=\"application/x-tex\">k</annotation></semantics></math></span> ספרות בבסיס <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>b</mi></mrow><annotation encoding=\"application/x-tex\">b</annotation></semantics></math></span>. לכן לא צריך לעבור דרך העשרוני:</p>\n<table>\n<thead><tr><th>בסיס</th><th>ספרות בינאריות לספרה</th></tr></thead>\n<tbody>\n<tr><td><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn><mo>=</mo><msup><mn>2</mn><mn>2</mn></msup></mrow><annotation encoding=\"application/x-tex\">4=2^2</annotation></semantics></math></span></td><td><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">2</annotation></semantics></math></span></td></tr>\n<tr><td><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>8</mn><mo>=</mo><msup><mn>2</mn><mn>3</mn></msup></mrow><annotation encoding=\"application/x-tex\">8=2^3</annotation></semantics></math></span></td><td><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">3</annotation></semantics></math></span></td></tr>\n<tr><td><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>16</mn><mo>=</mo><msup><mn>2</mn><mn>4</mn></msup></mrow><annotation encoding=\"application/x-tex\">16=2^4</annotation></semantics></math></span></td><td><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">4</annotation></semantics></math></span> (הספרות <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi></mrow><annotation encoding=\"application/x-tex\">A</annotation></semantics></math></span> עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>F</mi></mrow><annotation encoding=\"application/x-tex\">F</annotation></semantics></math></span> הן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>10</mn></mrow><annotation encoding=\"application/x-tex\">10</annotation></semantics></math></span> עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>15</mn></mrow><annotation encoding=\"application/x-tex\">15</annotation></semantics></math></span>)</td></tr>\n</tbody></table>\n<p>באותו אופן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>9</mn><mo>=</mo><msup><mn>3</mn><mn>2</mn></msup></mrow><annotation encoding=\"application/x-tex\">9=3^2</annotation></semantics></math></span>: כל ספרה בבסיס <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>9</mn></mrow><annotation encoding=\"application/x-tex\">9</annotation></semantics></math></span> היא שתי ספרות בבסיס <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">3</annotation></semantics></math></span> (למשל <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>7</mn><msub><mo stretchy=\"false\">]</mo><mn>9</mn></msub><mo>=</mo><mo stretchy=\"false\">[</mo><mn>21</mn><msub><mo stretchy=\"false\">]</mo><mn>3</mn></msub></mrow><annotation encoding=\"application/x-tex\">[7]_9=[21]_3</annotation></semantics></math></span>).</p>\n<div class=\"lesson-rule\">🔑 <strong>מקבצים מהנקודה החוצה:</strong> בחלק השלם מהנקודה שמאלה, ובשבר מהנקודה ימינה. משלימים אפסים רק בקצוות (משמאל לשלם, מימין לשבר).</div>\n<div class=\"lesson-ex\">דוגמה: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>3</mn><mi>A</mi><mn>7</mn><msub><mo stretchy=\"false\">]</mo><mn>16</mn></msub></mrow><annotation encoding=\"application/x-tex\">[3A7]_{16}</annotation></semantics></math></span> לבסיס <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>8</mn></mrow><annotation encoding=\"application/x-tex\">8</annotation></semantics></math></span>.</span><br>\nבינארי, ארבע ספרות לכל ספרה: <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0011</mn><mtext> </mtext><mn>1010</mn><mtext> </mtext><mn>0111</mn></mrow><annotation encoding=\"application/x-tex\">0011\\ 1010\\ 0111</annotation></semantics></math></span>.</span><br>\nקבוצות של שלוש מהנקודה שמאלה: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>001</mn><mtext> </mtext><mn>110</mn><mtext> </mtext><mn>100</mn><mtext> </mtext><mn>111</mn></mrow><annotation encoding=\"application/x-tex\">001\\ 110\\ 100\\ 111</annotation></semantics></math></span>, כלומר <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>1647</mn><msub><mo stretchy=\"false\">]</mo><mn>8</mn></msub></mrow><annotation encoding=\"application/x-tex\">[1647]_8</annotation></semantics></math></span>.</span><br>\nבדיקה: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn><mo>⋅</mo><mn>256</mn><mo>+</mo><mn>10</mn><mo>⋅</mo><mn>16</mn><mo>+</mo><mn>7</mn><mo>=</mo><mn>935</mn></mrow><annotation encoding=\"application/x-tex\">3\\cdot256+10\\cdot16+7=935</annotation></semantics></math></span>, וגם <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>512</mn><mo>+</mo><mn>6</mn><mo>⋅</mo><mn>64</mn><mo>+</mo><mn>4</mn><mo>⋅</mo><mn>8</mn><mo>+</mo><mn>7</mn><mo>=</mo><mn>935</mn></mrow><annotation encoding=\"application/x-tex\">512+6\\cdot64+4\\cdot8+7=935</annotation></semantics></math></span>.</span></div>\n<div class=\"lesson-ex\">דוגמה עם שבר: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0.</mn><mi>B</mi><msub><mo stretchy=\"false\">]</mo><mn>16</mn></msub><mo>=</mo><mo stretchy=\"false\">[</mo><mn>0.1011</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">[0.B]_{16}=[0.1011]_2</annotation></semantics></math></span>. בקבוצות של שלוש מהנקודה ימינה: <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0.101</mn><mtext> </mtext><mn>100</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub><mo>=</mo><mo stretchy=\"false\">[</mo><mn>0.54</mn><msub><mo stretchy=\"false\">]</mo><mn>8</mn></msub></mrow><annotation encoding=\"application/x-tex\">[0.101\\ 100]_2=[0.54]_8</annotation></semantics></math></span>.</span></div>\n<div class=\"lesson-trap\">⚠️ <strong>קיבוץ מהקצה הלא נכון.</strong> <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0.11</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">[0.11]_2</annotation></semantics></math></span> בהקסה הוא <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0.1100</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub><mo>=</mo><mo stretchy=\"false\">[</mo><mn>0.</mn><mi>C</mi><msub><mo stretchy=\"false\">]</mo><mn>16</mn></msub></mrow><annotation encoding=\"application/x-tex\">[0.1100]_2=[0.C]_{16}</annotation></semantics></math></span>. מי שמשלים אפסים משמאל לשבר מקבל בטעות <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0.3</mn><msub><mo stretchy=\"false\">]</mo><mn>16</mn></msub></mrow><annotation encoding=\"application/x-tex\">[0.3]_{16}</annotation></semantics></math></span>.</span></div>\n"
+    },
+    "questions": [
+     {
+      "id": "C02-Q1",
+      "question": "מהו $[2F]_{16}$ בבינארי?",
+      "options": [
+       {
+        "id": "a",
+        "value": "$[101111]_2$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>101111</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">[101111]_2</annotation></semantics></math></span>"
+       },
+       {
+        "id": "b",
+        "value": "$[11110010]_2$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>11110010</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">[11110010]_2</annotation></semantics></math></span>"
+       },
+       {
+        "id": "c",
+        "value": "$[10001111]_2$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>10001111</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">[10001111]_2</annotation></semantics></math></span>"
+       },
+       {
+        "id": "d",
+        "value": "$[101101]_2$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>101101</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">[101101]_2</annotation></semantics></math></span>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "$2=0010$ ו-$F=1111$, ולכן $[0010\\,1111]_2=[101111]_2$ (שווה $47$). $[11110010]_2$ כותב את הקבוצות בסדר הפוך. $[10001111]_2$ הופך את סדר הביטים של $2$. $[101101]_2$ קורא את $F$ כאילו היה $D=1101$.",
+      "recap": "ספרת הקסה אחת = ארבעה ביטים, באותו סדר",
+      "questionHtml": "מהו <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>2</mn><mi>F</mi><msub><mo stretchy=\"false\">]</mo><mn>16</mn></msub></mrow><annotation encoding=\"application/x-tex\">[2F]_{16}</annotation></semantics></math></span> בבינארי?",
+      "explanationHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn><mo>=</mo><mn>0010</mn></mrow><annotation encoding=\"application/x-tex\">2=0010</annotation></semantics></math></span> ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>F</mi><mo>=</mo><mn>1111</mn></mrow><annotation encoding=\"application/x-tex\">F=1111</annotation></semantics></math></span>, ולכן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0010</mn><mtext> </mtext><mn>1111</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub><mo>=</mo><mo stretchy=\"false\">[</mo><mn>101111</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">[0010\\,1111]_2=[101111]_2</annotation></semantics></math></span> (שווה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>47</mn></mrow><annotation encoding=\"application/x-tex\">47</annotation></semantics></math></span>). <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>11110010</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">[11110010]_2</annotation></semantics></math></span> כותב את הקבוצות בסדר הפוך. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>10001111</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">[10001111]_2</annotation></semantics></math></span> הופך את סדר הביטים של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">2</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>101101</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">[101101]_2</annotation></semantics></math></span> קורא את <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>F</mi></mrow><annotation encoding=\"application/x-tex\">F</annotation></semantics></math></span> כאילו היה <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>D</mi><mo>=</mo><mn>1101</mn></mrow><annotation encoding=\"application/x-tex\">D=1101</annotation></semantics></math></span>.</span>",
+      "recapHtml": "ספרת הקסה אחת = ארבעה ביטים, באותו סדר"
+     },
+     {
+      "id": "C02-Q2",
+      "question": "מהו $[756]_8$ בבסיס $16$?",
+      "options": [
+       {
+        "id": "a",
+        "value": "$[1EE]_{16}$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>1</mn><mi>E</mi><mi>E</mi><msub><mo stretchy=\"false\">]</mo><mn>16</mn></msub></mrow><annotation encoding=\"application/x-tex\">[1EE]_{16}</annotation></semantics></math></span>"
+       },
+       {
+        "id": "b",
+        "value": "$[F70]_{16}$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mi>F</mi><mn>70</mn><msub><mo stretchy=\"false\">]</mo><mn>16</mn></msub></mrow><annotation encoding=\"application/x-tex\">[F70]_{16}</annotation></semantics></math></span>"
+       },
+       {
+        "id": "c",
+        "value": "$[756]_{16}$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>756</mn><msub><mo stretchy=\"false\">]</mo><mn>16</mn></msub></mrow><annotation encoding=\"application/x-tex\">[756]_{16}</annotation></semantics></math></span>"
+       },
+       {
+        "id": "d",
+        "value": "$[1DE]_{16}$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>1</mn><mi>D</mi><mi>E</mi><msub><mo stretchy=\"false\">]</mo><mn>16</mn></msub></mrow><annotation encoding=\"application/x-tex\">[1DE]_{16}</annotation></semantics></math></span>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "בינארי: $111\\ 101\\ 110$. קבוצות של ארבע מהנקודה שמאלה: $1\\ 1110\\ 1110$, כלומר $[1EE]_{16}$. בדיקה: $7\\cdot64+5\\cdot8+6=494$, וגם $256+14\\cdot16+14=494$. $[F70]_{16}$ מתקבל מקיבוץ משמאל לימין והשלמת אפסים מימין. $[756]_{16}$ מעתיק את הספרות בלי המרה, ו-$[1DE]_{16}$ שווה $478$.",
+      "recap": "בחלק השלם מקבצים מהנקודה שמאלה",
+      "questionHtml": "מהו <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>756</mn><msub><mo stretchy=\"false\">]</mo><mn>8</mn></msub></mrow><annotation encoding=\"application/x-tex\">[756]_8</annotation></semantics></math></span> בבסיס <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>16</mn></mrow><annotation encoding=\"application/x-tex\">16</annotation></semantics></math></span>?",
+      "explanationHtml": "בינארי: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>111</mn><mtext> </mtext><mn>101</mn><mtext> </mtext><mn>110</mn></mrow><annotation encoding=\"application/x-tex\">111\\ 101\\ 110</annotation></semantics></math></span>. קבוצות של ארבע מהנקודה שמאלה: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn><mtext> </mtext><mn>1110</mn><mtext> </mtext><mn>1110</mn></mrow><annotation encoding=\"application/x-tex\">1\\ 1110\\ 1110</annotation></semantics></math></span>, כלומר <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>1</mn><mi>E</mi><mi>E</mi><msub><mo stretchy=\"false\">]</mo><mn>16</mn></msub></mrow><annotation encoding=\"application/x-tex\">[1EE]_{16}</annotation></semantics></math></span>. בדיקה: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>7</mn><mo>⋅</mo><mn>64</mn><mo>+</mo><mn>5</mn><mo>⋅</mo><mn>8</mn><mo>+</mo><mn>6</mn><mo>=</mo><mn>494</mn></mrow><annotation encoding=\"application/x-tex\">7\\cdot64+5\\cdot8+6=494</annotation></semantics></math></span>, וגם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>256</mn><mo>+</mo><mn>14</mn><mo>⋅</mo><mn>16</mn><mo>+</mo><mn>14</mn><mo>=</mo><mn>494</mn></mrow><annotation encoding=\"application/x-tex\">256+14\\cdot16+14=494</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mi>F</mi><mn>70</mn><msub><mo stretchy=\"false\">]</mo><mn>16</mn></msub></mrow><annotation encoding=\"application/x-tex\">[F70]_{16}</annotation></semantics></math></span> מתקבל מקיבוץ משמאל לימין והשלמת אפסים מימין. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>756</mn><msub><mo stretchy=\"false\">]</mo><mn>16</mn></msub></mrow><annotation encoding=\"application/x-tex\">[756]_{16}</annotation></semantics></math></span> מעתיק את הספרות בלי המרה, ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>1</mn><mi>D</mi><mi>E</mi><msub><mo stretchy=\"false\">]</mo><mn>16</mn></msub></mrow><annotation encoding=\"application/x-tex\">[1DE]_{16}</annotation></semantics></math></span> שווה <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>478</mn></mrow><annotation encoding=\"application/x-tex\">478</annotation></semantics></math></span>.</span>",
+      "recapHtml": "בחלק השלם מקבצים מהנקודה שמאלה"
+     },
+     {
+      "id": "C02-Q3",
+      "question": "מהו $[0.11]_2$ בבסיס $16$?",
+      "options": [
+       {
+        "id": "a",
+        "value": "$[0.C]_{16}$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0.</mn><mi>C</mi><msub><mo stretchy=\"false\">]</mo><mn>16</mn></msub></mrow><annotation encoding=\"application/x-tex\">[0.C]_{16}</annotation></semantics></math></span>"
+       },
+       {
+        "id": "b",
+        "value": "$[0.3]_{16}$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0.3</mn><msub><mo stretchy=\"false\">]</mo><mn>16</mn></msub></mrow><annotation encoding=\"application/x-tex\">[0.3]_{16}</annotation></semantics></math></span>"
+       },
+       {
+        "id": "c",
+        "value": "$[0.11]_{16}$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0.11</mn><msub><mo stretchy=\"false\">]</mo><mn>16</mn></msub></mrow><annotation encoding=\"application/x-tex\">[0.11]_{16}</annotation></semantics></math></span>"
+       },
+       {
+        "id": "d",
+        "value": "$[0.6]_{16}$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0.6</mn><msub><mo stretchy=\"false\">]</mo><mn>16</mn></msub></mrow><annotation encoding=\"application/x-tex\">[0.6]_{16}</annotation></semantics></math></span>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "בשבר מקבצים מהנקודה ימינה ומשלימים אפסים מימין: $[0.1100]_2=[0.C]_{16}$, כלומר $\\frac{12}{16}=\\frac34$, בדיוק כמו $\\frac12+\\frac14$. $[0.3]_{16}$ מתקבל מהשלמת אפסים משמאל ($0011$). $[0.11]_{16}$ מעתיק ספרות, ו-$[0.6]_{16}$ מקבץ שלוש ספרות ($0.110$) כאילו היה זה בסיס $8$.",
+      "recap": "בשבר מקבצים מהנקודה ימינה, ואפסים מוסיפים מימין",
+      "questionHtml": "מהו <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0.11</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">[0.11]_2</annotation></semantics></math></span> בבסיס <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>16</mn></mrow><annotation encoding=\"application/x-tex\">16</annotation></semantics></math></span>?",
+      "explanationHtml": "בשבר מקבצים מהנקודה ימינה ומשלימים אפסים מימין: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0.1100</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub><mo>=</mo><mo stretchy=\"false\">[</mo><mn>0.</mn><mi>C</mi><msub><mo stretchy=\"false\">]</mo><mn>16</mn></msub></mrow><annotation encoding=\"application/x-tex\">[0.1100]_2=[0.C]_{16}</annotation></semantics></math></span>, כלומר <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mn>12</mn><mn>16</mn></mfrac><mo>=</mo><mfrac><mn>3</mn><mn>4</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">\\frac{12}{16}=\\frac34</annotation></semantics></math></span>, בדיוק כמו <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>4</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">\\frac12+\\frac14</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0.3</mn><msub><mo stretchy=\"false\">]</mo><mn>16</mn></msub></mrow><annotation encoding=\"application/x-tex\">[0.3]_{16}</annotation></semantics></math></span> מתקבל מהשלמת אפסים משמאל (<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0011</mn></mrow><annotation encoding=\"application/x-tex\">0011</annotation></semantics></math></span>). <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0.11</mn><msub><mo stretchy=\"false\">]</mo><mn>16</mn></msub></mrow><annotation encoding=\"application/x-tex\">[0.11]_{16}</annotation></semantics></math></span> מעתיק ספרות, ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0.6</mn><msub><mo stretchy=\"false\">]</mo><mn>16</mn></msub></mrow><annotation encoding=\"application/x-tex\">[0.6]_{16}</annotation></semantics></math></span> מקבץ שלוש ספרות (<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0.110</mn></mrow><annotation encoding=\"application/x-tex\">0.110</annotation></semantics></math></span>) כאילו היה זה בסיס <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>8</mn></mrow><annotation encoding=\"application/x-tex\">8</annotation></semantics></math></span>.</span>",
+      "recapHtml": "בשבר מקבצים מהנקודה ימינה, ואפסים מוסיפים מימין"
+     },
+     {
+      "id": "C02-Q4",
+      "question": "מהו $[12012]_3$ בבסיס $9$?",
+      "options": [
+       {
+        "id": "a",
+        "value": "$[165]_9$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>165</mn><msub><mo stretchy=\"false\">]</mo><mn>9</mn></msub></mrow><annotation encoding=\"application/x-tex\">[165]_9</annotation></semantics></math></span>"
+       },
+       {
+        "id": "b",
+        "value": "$[516]_9$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>516</mn><msub><mo stretchy=\"false\">]</mo><mn>9</mn></msub></mrow><annotation encoding=\"application/x-tex\">[516]_9</annotation></semantics></math></span>"
+       },
+       {
+        "id": "c",
+        "value": "$[1212]_9$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>1212</mn><msub><mo stretchy=\"false\">]</mo><mn>9</mn></msub></mrow><annotation encoding=\"application/x-tex\">[1212]_9</annotation></semantics></math></span>"
+       },
+       {
+        "id": "d",
+        "value": "$[156]_9$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>156</mn><msub><mo stretchy=\"false\">]</mo><mn>9</mn></msub></mrow><annotation encoding=\"application/x-tex\">[156]_9</annotation></semantics></math></span>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "זוגות של ספרות מהנקודה שמאלה: $01\\ 20\\ 12$. $[01]_3=1$, $[20]_3=6$ ו-$[12]_3=5$, ולכן $[165]_9$. בדיקה: $81+54+3+2=140$, וגם $81+6\\cdot9+5=140$. $[516]_9$ מתקבל מקיבוץ משמאל ($12\\ 01\\ 20$). $[156]_9$ מחליף את סדר שתי הספרות האחרונות, ו-$[1212]_9$ מעתיק ספרות.",
+      "recap": "$9=3^2$: שתי ספרות בבסיס $3$ לכל ספרה בבסיס $9$",
+      "questionHtml": "מהו <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>12012</mn><msub><mo stretchy=\"false\">]</mo><mn>3</mn></msub></mrow><annotation encoding=\"application/x-tex\">[12012]_3</annotation></semantics></math></span> בבסיס <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>9</mn></mrow><annotation encoding=\"application/x-tex\">9</annotation></semantics></math></span>?",
+      "explanationHtml": "זוגות של ספרות מהנקודה שמאלה: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>01</mn><mtext> </mtext><mn>20</mn><mtext> </mtext><mn>12</mn></mrow><annotation encoding=\"application/x-tex\">01\\ 20\\ 12</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>01</mn><msub><mo stretchy=\"false\">]</mo><mn>3</mn></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">[01]_3=1</annotation></semantics></math></span>, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>20</mn><msub><mo stretchy=\"false\">]</mo><mn>3</mn></msub><mo>=</mo><mn>6</mn></mrow><annotation encoding=\"application/x-tex\">[20]_3=6</annotation></semantics></math></span> ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>12</mn><msub><mo stretchy=\"false\">]</mo><mn>3</mn></msub><mo>=</mo><mn>5</mn></mrow><annotation encoding=\"application/x-tex\">[12]_3=5</annotation></semantics></math></span>, ולכן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>165</mn><msub><mo stretchy=\"false\">]</mo><mn>9</mn></msub></mrow><annotation encoding=\"application/x-tex\">[165]_9</annotation></semantics></math></span>. בדיקה: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>81</mn><mo>+</mo><mn>54</mn><mo>+</mo><mn>3</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>140</mn></mrow><annotation encoding=\"application/x-tex\">81+54+3+2=140</annotation></semantics></math></span>, וגם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>81</mn><mo>+</mo><mn>6</mn><mo>⋅</mo><mn>9</mn><mo>+</mo><mn>5</mn><mo>=</mo><mn>140</mn></mrow><annotation encoding=\"application/x-tex\">81+6\\cdot9+5=140</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>516</mn><msub><mo stretchy=\"false\">]</mo><mn>9</mn></msub></mrow><annotation encoding=\"application/x-tex\">[516]_9</annotation></semantics></math></span> מתקבל מקיבוץ משמאל (<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>12</mn><mtext> </mtext><mn>01</mn><mtext> </mtext><mn>20</mn></mrow><annotation encoding=\"application/x-tex\">12\\ 01\\ 20</annotation></semantics></math></span>). <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>156</mn><msub><mo stretchy=\"false\">]</mo><mn>9</mn></msub></mrow><annotation encoding=\"application/x-tex\">[156]_9</annotation></semantics></math></span> מחליף את סדר שתי הספרות האחרונות, ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>1212</mn><msub><mo stretchy=\"false\">]</mo><mn>9</mn></msub></mrow><annotation encoding=\"application/x-tex\">[1212]_9</annotation></semantics></math></span> מעתיק ספרות.",
+      "recapHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>9</mn><mo>=</mo><msup><mn>3</mn><mn>2</mn></msup></mrow><annotation encoding=\"application/x-tex\">9=3^2</annotation></semantics></math></span>: שתי ספרות בבסיס <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">3</annotation></semantics></math></span> לכל ספרה בבסיס <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>9</mn></mrow><annotation encoding=\"application/x-tex\">9</annotation></semantics></math></span>"
+     },
+     {
+      "bankId": "23B-A-Q11",
+      "recap": "הקסה לבינארי, ואז קבוצות של שלוש מהנקודה ימינה",
+      "recapHtml": "הקסה לבינארי, ואז קבוצות של שלוש מהנקודה ימינה"
+     },
+     {
+      "bankId": "24A-A-Q11",
+      "recap": "כל ספרה בבסיס $9$ הופכת לשתי ספרות בבסיס $3$",
+      "recapHtml": "כל ספרה בבסיס <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>9</mn></mrow><annotation encoding=\"application/x-tex\">9</annotation></semantics></math></span> הופכת לשתי ספרות בבסיס <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">3</annotation></semantics></math></span>"
+     }
+    ]
+   },
+   {
+    "id": "C03",
+    "order": 3,
+    "icon": "🔁",
+    "title": "שברים ושברים מחזוריים",
+    "goal": "לחשב ערך של שבר בבסיס כלשהו, להמיר שבר עשרוני לבינארי, ולמצוא את ערכו של שבר מחזורי.",
+    "source": "ai-verified",
+    "boss": false,
+    "lesson": {
+     "html": "\n<p>מימין לנקודה המשקלים הם <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>b</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mo separator=\"true\">,</mo><msup><mi>b</mi><mrow><mo>−</mo><mn>2</mn></mrow></msup><mo separator=\"true\">,</mo><mo>…</mo></mrow><annotation encoding=\"application/x-tex\">b^{-1}, b^{-2}, \\ldots</annotation></semantics></math></span>:</span></p>\n<div class=\"lesson-formula\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0.</mn><msub><mi>d</mi><mn>1</mn></msub><msub><mi>d</mi><mn>2</mn></msub><msub><mi>d</mi><mn>3</mn></msub><msub><mo stretchy=\"false\">]</mo><mi>b</mi></msub><mo>=</mo><mfrac><msub><mi>d</mi><mn>1</mn></msub><mi>b</mi></mfrac><mo>+</mo><mfrac><msub><mi>d</mi><mn>2</mn></msub><msup><mi>b</mi><mn>2</mn></msup></mfrac><mo>+</mo><mfrac><msub><mi>d</mi><mn>3</mn></msub><msup><mi>b</mi><mn>3</mn></msup></mfrac></mrow><annotation encoding=\"application/x-tex\">[0.d_1 d_2 d_3]_b=\\frac{d_1}{b}+\\frac{d_2}{b^2}+\\frac{d_3}{b^3}</annotation></semantics></math></span></div>\n<p><b>משבר עשרוני לבסיס <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>b</mi></mrow><annotation encoding=\"application/x-tex\">b</annotation></semantics></math></span>:</span></b> כופלים ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>b</mi></mrow><annotation encoding=\"application/x-tex\">b</annotation></semantics></math></span> שוב ושוב. החלק השלם של כל מכפלה הוא הספרה הבאה, וממשיכים עם החלק השברי.</p>\n<h3>שבר מחזורי</h3>\n<p>אם המחזור <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>p</mi></mrow><annotation encoding=\"application/x-tex\">p</annotation></semantics></math></span> באורך <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>k</mi></mrow><annotation encoding=\"application/x-tex\">k</annotation></semantics></math></span> ספרות מתחיל מיד אחרי הנקודה, אז <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>b</mi><mi>k</mi></msup><mi>X</mi><mo>−</mo><mi>X</mi><mo>=</mo><mo stretchy=\"false\">[</mo><mi>p</mi><msub><mo stretchy=\"false\">]</mo><mi>b</mi></msub></mrow><annotation encoding=\"application/x-tex\">b^k X-X=[p]_b</annotation></semantics></math></span>, כלומר:</p>\n<div class=\"lesson-formula\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>X</mi><mo>=</mo><mfrac><mrow><mo stretchy=\"false\">[</mo><mi>p</mi><msub><mo stretchy=\"false\">]</mo><mi>b</mi></msub></mrow><mrow><msup><mi>b</mi><mi>k</mi></msup><mo>−</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding=\"application/x-tex\">X=\\frac{[p]_b}{b^k-1}</annotation></semantics></math></span></div>\n<div class=\"lesson-ex\">דוגמה: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0.121212</mn><mo>…</mo><msub><mo stretchy=\"false\">]</mo><mn>3</mn></msub></mrow><annotation encoding=\"application/x-tex\">[0.121212\\ldots]_3</annotation></semantics></math></span>. המחזור הוא <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>12</mn><msub><mo stretchy=\"false\">]</mo><mn>3</mn></msub><mo>=</mo><mn>5</mn></mrow><annotation encoding=\"application/x-tex\">[12]_3=5</annotation></semantics></math></span> באורך <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">2</annotation></semantics></math></span>, ולכן <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>X</mi><mo>=</mo><mfrac><mn>5</mn><mrow><msup><mn>3</mn><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mfrac><mn>5</mn><mn>8</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">X=\\frac{5}{3^2-1}=\\frac58</annotation></semantics></math></span>.</span></div>\n<p>כשיש ספרות לפני שהמחזור מתחיל, מפרקים לשני חלקים: החלק שלפני המחזור, ועוד המחזור מוזז ימינה (מחולק ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>b</mi></mrow><annotation encoding=\"application/x-tex\">b</annotation></semantics></math></span> לכל מקום של הזזה).</p>\n<div class=\"lesson-ex\">דוגמה: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0.2111</mn><mo>…</mo><msub><mo stretchy=\"false\">]</mo><mn>4</mn></msub><mo>=</mo><mo stretchy=\"false\">[</mo><mn>0.2</mn><msub><mo stretchy=\"false\">]</mo><mn>4</mn></msub><mo>+</mo><mo stretchy=\"false\">[</mo><mn>0.0111</mn><mo>…</mo><msub><mo stretchy=\"false\">]</mo><mn>4</mn></msub></mrow><annotation encoding=\"application/x-tex\">[0.2111\\ldots]_4=[0.2]_4+[0.0111\\ldots]_4</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0.111</mn><mo>…</mo><msub><mo stretchy=\"false\">]</mo><mn>4</mn></msub><mo>=</mo><mfrac><mn>1</mn><mn>3</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">[0.111\\ldots]_4=\\frac{1}{3}</annotation></semantics></math></span>, ולאחר הזזה במקום אחד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mn>1</mn><mn>12</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">\\frac{1}{12}</annotation></semantics></math></span>. סך הכול <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>12</mn></mfrac><mo>=</mo><mfrac><mn>7</mn><mn>12</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">\\frac12+\\frac1{12}=\\frac{7}{12}</annotation></semantics></math></span>.</span></div>\n<div class=\"lesson-trap\">⚠️ <strong>מחלקים ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>b</mi><mi>k</mi></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">b^k-1</annotation></semantics></math></span>, לא ב-<span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>b</mi><mi>k</mi></msup></mrow><annotation encoding=\"application/x-tex\">b^k</annotation></semantics></math></span>.</span></strong> <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mrow><mo stretchy=\"false\">[</mo><mi>p</mi><msub><mo stretchy=\"false\">]</mo><mi>b</mi></msub></mrow><msup><mi>b</mi><mi>k</mi></msup></mfrac></mrow><annotation encoding=\"application/x-tex\">\\frac{[p]_b}{b^k}</annotation></semantics></math></span> הוא רק המחזור הראשון, בלי ההמשך האינסופי.</div>\n<div class=\"lesson-trap\">⚠️ <strong>ספרה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>b</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">b-1</annotation></semantics></math></span> במחזור.</strong> <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0.555</mn><mo>…</mo><msub><mo stretchy=\"false\">]</mo><mn>6</mn></msub><mo>=</mo><mfrac><mn>5</mn><mn>5</mn></mfrac><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">[0.555\\ldots]_6=\\frac{5}{5}=1</annotation></semantics></math></span>, בדיוק כמו <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0.999</mn><mo>…</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">0.999\\ldots=1</annotation></semantics></math></span> בעשרוני.</div>\n"
+    },
+    "questions": [
+     {
+      "id": "C03-Q1",
+      "question": "מהו הערך של $[0.31]_4$?",
+      "options": [
+       {
+        "id": "a",
+        "value": "$\\frac{13}{16}$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mn>13</mn><mn>16</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">\\frac{13}{16}</annotation></semantics></math></span>"
+       },
+       {
+        "id": "b",
+        "value": "$\\frac{31}{100}$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mn>31</mn><mn>100</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">\\frac{31}{100}</annotation></semantics></math></span>"
+       },
+       {
+        "id": "c",
+        "value": "$\\frac{7}{16}$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mn>7</mn><mn>16</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">\\frac{7}{16}</annotation></semantics></math></span>"
+       },
+       {
+        "id": "d",
+        "value": "$\\frac{13}{64}$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mn>13</mn><mn>64</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">\\frac{13}{64}</annotation></semantics></math></span>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "$\\frac34+\\frac{1}{16}=\\frac{12+1}{16}=\\frac{13}{16}$. $\\frac{31}{100}$ קורא את הספרות כשבר עשרוני. $\\frac{7}{16}$ מחליף בין המשקלים של שתי הספרות. $\\frac{13}{64}$ מזיז את השבר מקום אחד יותר מדי ימינה, כלומר מתאים ל-$[0.031]_4$.",
+      "recap": "הספרה הראשונה אחרי הנקודה שווה $\\frac{d_1}{b}$",
+      "questionHtml": "מהו הערך של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0.31</mn><msub><mo stretchy=\"false\">]</mo><mn>4</mn></msub></mrow><annotation encoding=\"application/x-tex\">[0.31]_4</annotation></semantics></math></span>?",
+      "explanationHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mn>3</mn><mn>4</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>16</mn></mfrac><mo>=</mo><mfrac><mrow><mn>12</mn><mo>+</mo><mn>1</mn></mrow><mn>16</mn></mfrac><mo>=</mo><mfrac><mn>13</mn><mn>16</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">\\frac34+\\frac{1}{16}=\\frac{12+1}{16}=\\frac{13}{16}</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mn>31</mn><mn>100</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">\\frac{31}{100}</annotation></semantics></math></span> קורא את הספרות כשבר עשרוני. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mn>7</mn><mn>16</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">\\frac{7}{16}</annotation></semantics></math></span> מחליף בין המשקלים של שתי הספרות. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mn>13</mn><mn>64</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">\\frac{13}{64}</annotation></semantics></math></span> מזיז את השבר מקום אחד יותר מדי ימינה, כלומר מתאים ל-<span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0.031</mn><msub><mo stretchy=\"false\">]</mo><mn>4</mn></msub></mrow><annotation encoding=\"application/x-tex\">[0.031]_4</annotation></semantics></math></span>.</span>",
+      "recapHtml": "הספרה הראשונה אחרי הנקודה שווה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><msub><mi>d</mi><mn>1</mn></msub><mi>b</mi></mfrac></mrow><annotation encoding=\"application/x-tex\">\\frac{d_1}{b}</annotation></semantics></math></span>"
+     },
+     {
+      "id": "C03-Q2",
+      "question": "מהו $0.375$ בבינארי?",
+      "options": [
+       {
+        "id": "a",
+        "value": "$[0.011]_2$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0.011</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">[0.011]_2</annotation></semantics></math></span>"
+       },
+       {
+        "id": "b",
+        "value": "$[0.110]_2$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0.110</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">[0.110]_2</annotation></semantics></math></span>"
+       },
+       {
+        "id": "c",
+        "value": "$[0.0111]_2$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0.0111</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">[0.0111]_2</annotation></semantics></math></span>"
+       },
+       {
+        "id": "d",
+        "value": "$[0.101]_2$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0.101</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">[0.101]_2</annotation></semantics></math></span>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "$0.375\\cdot2=0.75$ (ספרה $0$), אחר כך $0.75\\cdot2=1.5$ (ספרה $1$), אחר כך $0.5\\cdot2=1.0$ (ספרה $1$) והשבר נגמר. לכן $[0.011]_2=\\frac14+\\frac18$. $[0.110]_2=0.75$ כותב את הספרות בסדר הפוך. $[0.0111]_2=0.4375$ ו-$[0.101]_2=0.625$.",
+      "recap": "כפל ב-$2$: החלק השלם הוא הספרה הבאה, מהראשונה לאחרונה",
+      "questionHtml": "מהו <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0.375</mn></mrow><annotation encoding=\"application/x-tex\">0.375</annotation></semantics></math></span> בבינארי?",
+      "explanationHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0.375</mn><mo>⋅</mo><mn>2</mn><mo>=</mo><mn>0.75</mn></mrow><annotation encoding=\"application/x-tex\">0.375\\cdot2=0.75</annotation></semantics></math></span> (ספרה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span>), אחר כך <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0.75</mn><mo>⋅</mo><mn>2</mn><mo>=</mo><mn>1.5</mn></mrow><annotation encoding=\"application/x-tex\">0.75\\cdot2=1.5</annotation></semantics></math></span> (ספרה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span>), אחר כך <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0.5</mn><mo>⋅</mo><mn>2</mn><mo>=</mo><mn>1.0</mn></mrow><annotation encoding=\"application/x-tex\">0.5\\cdot2=1.0</annotation></semantics></math></span> (ספרה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span>) והשבר נגמר. לכן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0.011</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub><mo>=</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>8</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">[0.011]_2=\\frac14+\\frac18</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0.110</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub><mo>=</mo><mn>0.75</mn></mrow><annotation encoding=\"application/x-tex\">[0.110]_2=0.75</annotation></semantics></math></span> כותב את הספרות בסדר הפוך. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0.0111</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub><mo>=</mo><mn>0.4375</mn></mrow><annotation encoding=\"application/x-tex\">[0.0111]_2=0.4375</annotation></semantics></math></span> ו-<span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0.101</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub><mo>=</mo><mn>0.625</mn></mrow><annotation encoding=\"application/x-tex\">[0.101]_2=0.625</annotation></semantics></math></span>.</span>",
+      "recapHtml": "כפל ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">2</annotation></semantics></math></span>: החלק השלם הוא הספרה הבאה, מהראשונה לאחרונה"
+     },
+     {
+      "id": "C03-Q3",
+      "question": "מהו הערך של השבר המחזורי $[0.212121\\ldots]_3$?",
+      "options": [
+       {
+        "id": "a",
+        "value": "$\\frac{7}{8}$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mn>7</mn><mn>8</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">\\frac{7}{8}</annotation></semantics></math></span>"
+       },
+       {
+        "id": "b",
+        "value": "$\\frac{7}{9}$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mn>7</mn><mn>9</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">\\frac{7}{9}</annotation></semantics></math></span>"
+       },
+       {
+        "id": "c",
+        "value": "$\\frac{21}{99}$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mn>21</mn><mn>99</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">\\frac{21}{99}</annotation></semantics></math></span>"
+       },
+       {
+        "id": "d",
+        "value": "$\\frac{5}{8}$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mn>5</mn><mn>8</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">\\frac{5}{8}</annotation></semantics></math></span>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "המחזור הוא $[21]_3=7$ באורך $2$, ולכן $X=\\frac{7}{3^2-1}=\\frac78$. $\\frac79$ מחלק ב-$3^2$ במקום ב-$3^2-1$. $\\frac{21}{99}$ מתייחס למחזור כאילו היה עשרוני. $\\frac58$ הוא הערך של $[0.1212\\ldots]_3$, כלומר מחזור $[12]_3$ ולא $[21]_3$.",
+      "recap": "$X=\\frac{[p]_b}{b^k-1}$",
+      "questionHtml": "מהו הערך של השבר המחזורי <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0.212121</mn><mo>…</mo><msub><mo stretchy=\"false\">]</mo><mn>3</mn></msub></mrow><annotation encoding=\"application/x-tex\">[0.212121\\ldots]_3</annotation></semantics></math></span>?",
+      "explanationHtml": "המחזור הוא <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>21</mn><msub><mo stretchy=\"false\">]</mo><mn>3</mn></msub><mo>=</mo><mn>7</mn></mrow><annotation encoding=\"application/x-tex\">[21]_3=7</annotation></semantics></math></span> באורך <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">2</annotation></semantics></math></span>, ולכן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>X</mi><mo>=</mo><mfrac><mn>7</mn><mrow><msup><mn>3</mn><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mfrac><mn>7</mn><mn>8</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">X=\\frac{7}{3^2-1}=\\frac78</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mn>7</mn><mn>9</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">\\frac79</annotation></semantics></math></span> מחלק ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>3</mn><mn>2</mn></msup></mrow><annotation encoding=\"application/x-tex\">3^2</annotation></semantics></math></span> במקום ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>3</mn><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">3^2-1</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mn>21</mn><mn>99</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">\\frac{21}{99}</annotation></semantics></math></span> מתייחס למחזור כאילו היה עשרוני. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mn>5</mn><mn>8</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">\\frac58</annotation></semantics></math></span> הוא הערך של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0.1212</mn><mo>…</mo><msub><mo stretchy=\"false\">]</mo><mn>3</mn></msub></mrow><annotation encoding=\"application/x-tex\">[0.1212\\ldots]_3</annotation></semantics></math></span>, כלומר מחזור <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>12</mn><msub><mo stretchy=\"false\">]</mo><mn>3</mn></msub></mrow><annotation encoding=\"application/x-tex\">[12]_3</annotation></semantics></math></span> ולא <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>21</mn><msub><mo stretchy=\"false\">]</mo><mn>3</mn></msub></mrow><annotation encoding=\"application/x-tex\">[21]_3</annotation></semantics></math></span>.</span>",
+      "recapHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>X</mi><mo>=</mo><mfrac><mrow><mo stretchy=\"false\">[</mo><mi>p</mi><msub><mo stretchy=\"false\">]</mo><mi>b</mi></msub></mrow><mrow><msup><mi>b</mi><mi>k</mi></msup><mo>−</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding=\"application/x-tex\">X=\\frac{[p]_b}{b^k-1}</annotation></semantics></math></span>"
+     },
+     {
+      "id": "C03-Q4",
+      "question": "מהו הערך של $[0.1333\\ldots]_5$ (הספרה $3$ חוזרת לנצח)?",
+      "options": [
+       {
+        "id": "a",
+        "value": "$\\frac{7}{20}$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mn>7</mn><mn>20</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">\\frac{7}{20}</annotation></semantics></math></span>"
+       },
+       {
+        "id": "b",
+        "value": "$\\frac{1}{3}$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mn>1</mn><mn>3</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">\\frac{1}{3}</annotation></semantics></math></span>"
+       },
+       {
+        "id": "c",
+        "value": "$\\frac{19}{20}$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mn>19</mn><mn>20</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">\\frac{19}{20}</annotation></semantics></math></span>"
+       },
+       {
+        "id": "d",
+        "value": "$\\frac{8}{25}$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mn>8</mn><mn>25</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">\\frac{8}{25}</annotation></semantics></math></span>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "מפרקים: $[0.1]_5+[0.0333\\ldots]_5$. $[0.333\\ldots]_5=\\frac{3}{5-1}=\\frac34$, ולאחר הזזה במקום אחד $\\frac{3}{20}$. סך הכול $\\frac15+\\frac{3}{20}=\\frac{7}{20}$. $\\frac13$ מתקבל מהנחה שהמחזור הוא $[13]_5$. $\\frac{19}{20}=\\frac15+\\frac34$ שוכח את ההזזה. $\\frac{8}{25}=[0.13]_5$ מתעלם מההמשך המחזורי.",
+      "recap": "ספרות לפני המחזור: מפרקים, ואת המחזור מזיזים (מחלקים ב-$b$)",
+      "questionHtml": "מהו הערך של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0.1333</mn><mo>…</mo><msub><mo stretchy=\"false\">]</mo><mn>5</mn></msub></mrow><annotation encoding=\"application/x-tex\">[0.1333\\ldots]_5</annotation></semantics></math></span> (הספרה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">3</annotation></semantics></math></span> חוזרת לנצח)?",
+      "explanationHtml": "מפרקים: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0.1</mn><msub><mo stretchy=\"false\">]</mo><mn>5</mn></msub><mo>+</mo><mo stretchy=\"false\">[</mo><mn>0.0333</mn><mo>…</mo><msub><mo stretchy=\"false\">]</mo><mn>5</mn></msub></mrow><annotation encoding=\"application/x-tex\">[0.1]_5+[0.0333\\ldots]_5</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0.333</mn><mo>…</mo><msub><mo stretchy=\"false\">]</mo><mn>5</mn></msub><mo>=</mo><mfrac><mn>3</mn><mrow><mn>5</mn><mo>−</mo><mn>1</mn></mrow></mfrac><mo>=</mo><mfrac><mn>3</mn><mn>4</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">[0.333\\ldots]_5=\\frac{3}{5-1}=\\frac34</annotation></semantics></math></span>, ולאחר הזזה במקום אחד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mn>3</mn><mn>20</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">\\frac{3}{20}</annotation></semantics></math></span>. סך הכול <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mn>1</mn><mn>5</mn></mfrac><mo>+</mo><mfrac><mn>3</mn><mn>20</mn></mfrac><mo>=</mo><mfrac><mn>7</mn><mn>20</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">\\frac15+\\frac{3}{20}=\\frac{7}{20}</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mn>1</mn><mn>3</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">\\frac13</annotation></semantics></math></span> מתקבל מהנחה שהמחזור הוא <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>13</mn><msub><mo stretchy=\"false\">]</mo><mn>5</mn></msub></mrow><annotation encoding=\"application/x-tex\">[13]_5</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mn>19</mn><mn>20</mn></mfrac><mo>=</mo><mfrac><mn>1</mn><mn>5</mn></mfrac><mo>+</mo><mfrac><mn>3</mn><mn>4</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">\\frac{19}{20}=\\frac15+\\frac34</annotation></semantics></math></span> שוכח את ההזזה. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mn>8</mn><mn>25</mn></mfrac><mo>=</mo><mo stretchy=\"false\">[</mo><mn>0.13</mn><msub><mo stretchy=\"false\">]</mo><mn>5</mn></msub></mrow><annotation encoding=\"application/x-tex\">\\frac{8}{25}=[0.13]_5</annotation></semantics></math></span> מתעלם מההמשך המחזורי.",
+      "recapHtml": "ספרות לפני המחזור: מפרקים, ואת המחזור מזיזים (מחלקים ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>b</mi></mrow><annotation encoding=\"application/x-tex\">b</annotation></semantics></math></span>)"
+     },
+     {
+      "bankId": "24S-A-Q4",
+      "recap": "מחזור $[123]_5=38$ באורך $3$: $\\frac{38}{124}$",
+      "recapHtml": "מחזור <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>123</mn><msub><mo stretchy=\"false\">]</mo><mn>5</mn></msub><mo>=</mo><mn>38</mn></mrow><annotation encoding=\"application/x-tex\">[123]_5=38</annotation></semantics></math></span> באורך <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">3</annotation></semantics></math></span>: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mn>38</mn><mn>124</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">\\frac{38}{124}</annotation></semantics></math></span>"
+     },
+     {
+      "bankId": "24B-A-Q8",
+      "recap": "$[0.444\\ldots]_7=\\frac46$ וגם $[0.444\\ldots]_9=\\frac48$",
+      "recapHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0.444</mn><mo>…</mo><msub><mo stretchy=\"false\">]</mo><mn>7</mn></msub><mo>=</mo><mfrac><mn>4</mn><mn>6</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">[0.444\\ldots]_7=\\frac46</annotation></semantics></math></span> וגם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0.444</mn><mo>…</mo><msub><mo stretchy=\"false\">]</mo><mn>9</mn></msub><mo>=</mo><mfrac><mn>4</mn><mn>8</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">[0.444\\ldots]_9=\\frac48</annotation></semantics></math></span>"
+     }
+    ]
+   },
+   {
+    "id": "C04",
+    "order": 4,
+    "icon": "📏",
+    "title": "Unsigned: טווח, נקודה קבועה ועיגול",
+    "goal": "לחשב טווח של מספר unsigned עם סיביות שבר, ולדעת מה השגיאה בקיצוץ ובעיגול.",
+    "source": "ai-verified",
+    "boss": false,
+    "lesson": {
+     "html": "\n<p>ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi></mrow><annotation encoding=\"application/x-tex\">n</annotation></semantics></math></span> סיביות unsigned אפשר להציג את <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span> עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">2^n-1</annotation></semantics></math></span>. כדי להציג מספר <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>N</mi></mrow><annotation encoding=\"application/x-tex\">N</annotation></semantics></math></span> צריך את ה-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi></mrow><annotation encoding=\"application/x-tex\">n</annotation></semantics></math></span> הקטן ביותר שבו <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup><mo>−</mo><mn>1</mn><mo>≥</mo><mi>N</mi></mrow><annotation encoding=\"application/x-tex\">2^n-1\\ge N</annotation></semantics></math></span>.</span></p>\n<h3>נקודה קבועה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mi>n</mi><mi mathvariant=\"normal\">.</mi><mi>m</mi><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">[n.m]</annotation></semantics></math></span></h3>\n<p><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi></mrow><annotation encoding=\"application/x-tex\">n</annotation></semantics></math></span> סיביות לחלק השלם ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>m</mi></mrow><annotation encoding=\"application/x-tex\">m</annotation></semantics></math></span> סיביות לשבר. הסיבית הימנית (LSB) שווה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mrow><mo>−</mo><mi>m</mi></mrow></msup></mrow><annotation encoding=\"application/x-tex\">2^{-m}</annotation></semantics></math></span>, וזה גם המרווח בין שני ערכים סמוכים.</p>\n<div class=\"lesson-formula\">טווח unsigned: מ-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span> עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup><mo>−</mo><msup><mn>2</mn><mrow><mo>−</mo><mi>m</mi></mrow></msup></mrow><annotation encoding=\"application/x-tex\">2^n-2^{-m}</annotation></semantics></math></span></div>\n<div class=\"lesson-ex\">דוגמה: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>4.3</mn><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">[4.3]</annotation></semantics></math></span>. ה-LSB הוא <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mn>1</mn><mn>8</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">\\frac18</annotation></semantics></math></span>, והערך הגדול ביותר הוא <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>1111.111</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub><mo>=</mo><mn>16</mn><mo>−</mo><mfrac><mn>1</mn><mn>8</mn></mfrac><mo>=</mo><mn>15.875</mn></mrow><annotation encoding=\"application/x-tex\">[1111.111]_2=16-\\frac18=15.875</annotation></semantics></math></span>.</span></div>\n<h3>קיצוץ ועיגול</h3>\n<ul>\n<li><b>קיצוץ:</b> זורקים את כל מה שמימין ל-LSB. השגיאה בין <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span> ל-LSB (לא כולל LSB).</li>\n<li><b>עיגול:</b> מוסיפים חצי LSB, כלומר <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mrow><mo>−</mo><mo stretchy=\"false\">(</mo><mi>m</mi><mo>+</mo><mn>1</mn><mo stretchy=\"false\">)</mo></mrow></msup></mrow><annotation encoding=\"application/x-tex\">2^{-(m+1)}</annotation></semantics></math></span>, ואחר כך מקצצים. השגיאה בערכה המוחלט היא לכל היותר חצי LSB.</li>\n</ul>\n<div class=\"lesson-trap\">⚠️ <strong>הטווח לא מגיע ל-<span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding=\"application/x-tex\">2^n</annotation></semantics></math></span>.</span></strong> הערך הגדול ביותר קטן מ-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding=\"application/x-tex\">2^n</annotation></semantics></math></span> בדיוק ב-LSB אחד: <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup><mo>−</mo><msup><mn>2</mn><mrow><mo>−</mo><mi>m</mi></mrow></msup></mrow><annotation encoding=\"application/x-tex\">2^n-2^{-m}</annotation></semantics></math></span>.</span></div>\n"
+    },
+    "questions": [
+     {
+      "id": "C04-Q1",
+      "question": "מה הטווח של מספר unsigned בן $8$ סיביות?",
+      "options": [
+       {
+        "id": "a",
+        "value": "$0$ עד $255$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span> עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>255</mn></mrow><annotation encoding=\"application/x-tex\">255</annotation></semantics></math></span>"
+       },
+       {
+        "id": "b",
+        "value": "$0$ עד $256$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span> עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>256</mn></mrow><annotation encoding=\"application/x-tex\">256</annotation></semantics></math></span>"
+       },
+       {
+        "id": "c",
+        "value": "$-128$ עד $127$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>128</mn></mrow><annotation encoding=\"application/x-tex\">-128</annotation></semantics></math></span> עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>127</mn></mrow><annotation encoding=\"application/x-tex\">127</annotation></semantics></math></span>"
+       },
+       {
+        "id": "d",
+        "value": "$1$ עד $256$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span> עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>256</mn></mrow><annotation encoding=\"application/x-tex\">256</annotation></semantics></math></span>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "$2^8-1=255$, כשכל הסיביות $1$. $256=2^8$ דורש סיבית תשיעית. $-128$ עד $127$ הוא הטווח של signed (משלים ל-2) באותן $8$ סיביות.",
+      "recap": "$n$ סיביות unsigned: $0$ עד $2^n-1$",
+      "questionHtml": "מה הטווח של מספר unsigned בן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>8</mn></mrow><annotation encoding=\"application/x-tex\">8</annotation></semantics></math></span> סיביות?",
+      "explanationHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mn>8</mn></msup><mo>−</mo><mn>1</mn><mo>=</mo><mn>255</mn></mrow><annotation encoding=\"application/x-tex\">2^8-1=255</annotation></semantics></math></span>, כשכל הסיביות <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>256</mn><mo>=</mo><msup><mn>2</mn><mn>8</mn></msup></mrow><annotation encoding=\"application/x-tex\">256=2^8</annotation></semantics></math></span> דורש סיבית תשיעית. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>128</mn></mrow><annotation encoding=\"application/x-tex\">-128</annotation></semantics></math></span> עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>127</mn></mrow><annotation encoding=\"application/x-tex\">127</annotation></semantics></math></span> הוא הטווח של signed (משלים ל-2) באותן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>8</mn></mrow><annotation encoding=\"application/x-tex\">8</annotation></semantics></math></span> סיביות.",
+      "recapHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi></mrow><annotation encoding=\"application/x-tex\">n</annotation></semantics></math></span> סיביות unsigned: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span> עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">2^n-1</annotation></semantics></math></span>"
+     },
+     {
+      "id": "C04-Q2",
+      "question": "מהו מספר הסיביות הקטן ביותר שמספיק כדי להציג את $1000$ כ-unsigned?",
+      "options": [
+       {
+        "id": "a",
+        "value": "10",
+        "type": "text",
+        "html": "10"
+       },
+       {
+        "id": "b",
+        "value": "9",
+        "type": "text",
+        "html": "9"
+       },
+       {
+        "id": "c",
+        "value": "11",
+        "type": "text",
+        "html": "11"
+       },
+       {
+        "id": "d",
+        "value": "32",
+        "type": "text",
+        "html": "32"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "ב-$9$ סיביות מגיעים רק עד $2^9-1=511$. ב-$10$ סיביות מגיעים עד $1023\\ge1000$. $11$ ו-$32$ מספיקים, אבל אינם הקטנים ביותר.",
+      "recap": "ה-$n$ הקטן שבו $2^n-1\\ge N$",
+      "questionHtml": "מהו מספר הסיביות הקטן ביותר שמספיק כדי להציג את <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1000</mn></mrow><annotation encoding=\"application/x-tex\">1000</annotation></semantics></math></span> כ-unsigned?",
+      "explanationHtml": "ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>9</mn></mrow><annotation encoding=\"application/x-tex\">9</annotation></semantics></math></span> סיביות מגיעים רק עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mn>9</mn></msup><mo>−</mo><mn>1</mn><mo>=</mo><mn>511</mn></mrow><annotation encoding=\"application/x-tex\">2^9-1=511</annotation></semantics></math></span>. ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>10</mn></mrow><annotation encoding=\"application/x-tex\">10</annotation></semantics></math></span> סיביות מגיעים עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1023</mn><mo>≥</mo><mn>1000</mn></mrow><annotation encoding=\"application/x-tex\">1023\\ge1000</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>11</mn></mrow><annotation encoding=\"application/x-tex\">11</annotation></semantics></math></span> ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>32</mn></mrow><annotation encoding=\"application/x-tex\">32</annotation></semantics></math></span> מספיקים, אבל אינם הקטנים ביותר.",
+      "recapHtml": "ה-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi></mrow><annotation encoding=\"application/x-tex\">n</annotation></semantics></math></span> הקטן שבו <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup><mo>−</mo><mn>1</mn><mo>≥</mo><mi>N</mi></mrow><annotation encoding=\"application/x-tex\">2^n-1\\ge N</annotation></semantics></math></span>"
+     },
+     {
+      "id": "C04-Q3",
+      "question": "מהו הערך הגדול ביותר במספר unsigned עם $5$ סיביות לחלק השלם ו-$3$ סיביות לשבר?",
+      "options": [
+       {
+        "id": "a",
+        "type": "math",
+        "value": "2^5-2^{-3}",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mn>5</mn></msup><mo>−</mo><msup><mn>2</mn><mrow><mo>−</mo><mn>3</mn></mrow></msup></mrow><annotation encoding=\"application/x-tex\">2^5-2^{-3}</annotation></semantics></math></span>"
+       },
+       {
+        "id": "b",
+        "type": "math",
+        "value": "2^5",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mn>5</mn></msup></mrow><annotation encoding=\"application/x-tex\">2^5</annotation></semantics></math></span>"
+       },
+       {
+        "id": "c",
+        "type": "math",
+        "value": "2^5-1",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mn>5</mn></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">2^5-1</annotation></semantics></math></span>"
+       },
+       {
+        "id": "d",
+        "type": "math",
+        "value": "2^8-1",
+        "html": "<span class=\"math-inline opt-math\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mn>8</mn></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">2^8-1</annotation></semantics></math></span>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "כל $8$ הסיביות $1$: $[11111.111]_2=32-\\frac18$. $2^5$ אינו ניתן להצגה. $2^5-1=31$ מתעלם מסיביות השבר. $2^8-1=255$ מתעלם מהנקודה (קורא את $8$ הסיביות כמספר שלם).",
+      "recap": "$[n.m]$ unsigned: עד $2^n-2^{-m}$",
+      "questionHtml": "מהו הערך הגדול ביותר במספר unsigned עם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>5</mn></mrow><annotation encoding=\"application/x-tex\">5</annotation></semantics></math></span> סיביות לחלק השלם ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">3</annotation></semantics></math></span> סיביות לשבר?",
+      "explanationHtml": "כל <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>8</mn></mrow><annotation encoding=\"application/x-tex\">8</annotation></semantics></math></span> הסיביות <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span>: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>11111.111</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub><mo>=</mo><mn>32</mn><mo>−</mo><mfrac><mn>1</mn><mn>8</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">[11111.111]_2=32-\\frac18</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mn>5</mn></msup></mrow><annotation encoding=\"application/x-tex\">2^5</annotation></semantics></math></span> אינו ניתן להצגה. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mn>5</mn></msup><mo>−</mo><mn>1</mn><mo>=</mo><mn>31</mn></mrow><annotation encoding=\"application/x-tex\">2^5-1=31</annotation></semantics></math></span> מתעלם מסיביות השבר. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mn>8</mn></msup><mo>−</mo><mn>1</mn><mo>=</mo><mn>255</mn></mrow><annotation encoding=\"application/x-tex\">2^8-1=255</annotation></semantics></math></span> מתעלם מהנקודה (קורא את <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>8</mn></mrow><annotation encoding=\"application/x-tex\">8</annotation></semantics></math></span> הסיביות כמספר שלם).",
+      "recapHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mi>n</mi><mi mathvariant=\"normal\">.</mi><mi>m</mi><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">[n.m]</annotation></semantics></math></span> unsigned: עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup><mo>−</mo><msup><mn>2</mn><mrow><mo>−</mo><mi>m</mi></mrow></msup></mrow><annotation encoding=\"application/x-tex\">2^n-2^{-m}</annotation></semantics></math></span>"
+     },
+     {
+      "id": "C04-Q4",
+      "question": "מהו הערך של $[101.11]_2$ (unsigned)?",
+      "options": [
+       {
+        "id": "a",
+        "value": "5.75",
+        "type": "text",
+        "html": "5.75"
+       },
+       {
+        "id": "b",
+        "value": "5.3",
+        "type": "text",
+        "html": "5.3"
+       },
+       {
+        "id": "c",
+        "value": "5.11",
+        "type": "text",
+        "html": "5.11"
+       },
+       {
+        "id": "d",
+        "value": "23",
+        "type": "text",
+        "html": "23"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "$4+1+\\frac12+\\frac14=5.75$. $5.3$ קורא את $[11]_2=3$ כאילו היה ספרה עשרונית אחרי הנקודה. $5.11$ מעתיק את הספרות. $23=[10111]_2$ מתעלם מהנקודה.",
+      "recap": "אחרי הנקודה: $\\frac12, \\frac14, \\frac18, \\ldots$",
+      "questionHtml": "מהו הערך של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>101.11</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">[101.11]_2</annotation></semantics></math></span> (unsigned)?",
+      "explanationHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn><mo>+</mo><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>=</mo><mn>5.75</mn></mrow><annotation encoding=\"application/x-tex\">4+1+\\frac12+\\frac14=5.75</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>5.3</mn></mrow><annotation encoding=\"application/x-tex\">5.3</annotation></semantics></math></span> קורא את <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>11</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub><mo>=</mo><mn>3</mn></mrow><annotation encoding=\"application/x-tex\">[11]_2=3</annotation></semantics></math></span> כאילו היה ספרה עשרונית אחרי הנקודה. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>5.11</mn></mrow><annotation encoding=\"application/x-tex\">5.11</annotation></semantics></math></span> מעתיק את הספרות. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>23</mn><mo>=</mo><mo stretchy=\"false\">[</mo><mn>10111</mn><msub><mo stretchy=\"false\">]</mo><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">23=[10111]_2</annotation></semantics></math></span> מתעלם מהנקודה.",
+      "recapHtml": "אחרי הנקודה: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mn>1</mn><mn>2</mn></mfrac><mo separator=\"true\">,</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo separator=\"true\">,</mo><mfrac><mn>1</mn><mn>8</mn></mfrac><mo separator=\"true\">,</mo><mo>…</mo></mrow><annotation encoding=\"application/x-tex\">\\frac12, \\frac14, \\frac18, \\ldots</annotation></semantics></math></span>"
+     },
+     {
+      "bankId": "24A-A-Q6",
+      "recap": "עיגול: מוסיפים חצי LSB ($\\frac{1}{256}$) ומקצצים",
+      "recapHtml": "עיגול: מוסיפים חצי LSB (<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mn>1</mn><mn>256</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">\\frac{1}{256}</annotation></semantics></math></span>) ומקצצים"
+     },
+     {
+      "bankId": "23B-B-Q6",
+      "recap": "עיגול: שגיאה עד חצי LSB. קיצוץ: שגיאה קטנה מ-LSB",
+      "recapHtml": "עיגול: שגיאה עד חצי LSB. קיצוץ: שגיאה קטנה מ-LSB"
+     }
+    ]
+   },
+   {
+    "id": "C05",
+    "order": 5,
+    "icon": "➖",
+    "title": "משלים ל-2: מספרים עם סימן",
+    "goal": "לקרוא ולכתוב מספר שלילי במשלים ל-2, לדעת את הטווח, להפוך סימן ולהרחיב סימן.",
+    "source": "ai-verified",
+    "boss": false,
+    "lesson": {
+     "html": "\n<p>במשלים ל-2 עם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi></mrow><annotation encoding=\"application/x-tex\">n</annotation></semantics></math></span> סיביות, לסיבית השמאלית (MSB) יש משקל <b>שלילי</b>:</p>\n<div class=\"lesson-formula\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">⟨</mo><msub><mi>b</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>…</mo><msub><mi>b</mi><mn>1</mn></msub><msub><mi>b</mi><mn>0</mn></msub><mo stretchy=\"false\">⟩</mo><mo>=</mo><mo>−</mo><msub><mi>b</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>⋅</mo><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>+</mo><msub><mi>b</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msub><mo>⋅</mo><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msup><mo>+</mo><mo>…</mo><mo>+</mo><msub><mi>b</mi><mn>0</mn></msub></mrow><annotation encoding=\"application/x-tex\">\\langle b_{n-1}\\ldots b_1 b_0\\rangle=-b_{n-1}\\cdot2^{n-1}+b_{n-2}\\cdot2^{n-2}+\\ldots+b_0</annotation></semantics></math></span></div>\n<ul>\n<li>הטווח: מ-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding=\"application/x-tex\">-2^{n-1}</annotation></semantics></math></span> עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">2^{n-1}-1</annotation></semantics></math></span>. ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>8</mn></mrow><annotation encoding=\"application/x-tex\">8</annotation></semantics></math></span> סיביות: מ-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>128</mn></mrow><annotation encoding=\"application/x-tex\">-128</annotation></semantics></math></span> עד <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>127</mn></mrow><annotation encoding=\"application/x-tex\">127</annotation></semantics></math></span>.</span></li>\n<li><b>היפוך סימן:</b> הופכים את כל הסיביות ומוסיפים <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span>.</span></li>\n<li><b>הרחבת סימן:</b> כדי לעבור ליותר סיביות מעתיקים את ה-MSB שמאלה. הערך לא משתנה.</li>\n<li>אותה מחרוזת סיביות שה-MSB שלה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span> שווה כ-unsigned בדיוק <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding=\"application/x-tex\">2^n</annotation></semantics></math></span> יותר מאשר כ-signed.</li>\n</ul>\n<div class=\"lesson-ex\">דוגמה: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>20</mn></mrow><annotation encoding=\"application/x-tex\">-20</annotation></semantics></math></span> ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>8</mn></mrow><annotation encoding=\"application/x-tex\">8</annotation></semantics></math></span> סיביות. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>20</mn><mo>=</mo><mn>00010100</mn></mrow><annotation encoding=\"application/x-tex\">20=00010100</annotation></semantics></math></span>, היפוך: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>11101011</mn></mrow><annotation encoding=\"application/x-tex\">11101011</annotation></semantics></math></span>, ועוד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span>: <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>11101100</mn></mrow><annotation encoding=\"application/x-tex\">11101100</annotation></semantics></math></span>.</span><br>\nבדיקה לפי המשקלים: <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>128</mn><mo>+</mo><mn>64</mn><mo>+</mo><mn>32</mn><mo>+</mo><mn>8</mn><mo>+</mo><mn>4</mn><mo>=</mo><mo>−</mo><mn>20</mn></mrow><annotation encoding=\"application/x-tex\">-128+64+32+8+4=-20</annotation></semantics></math></span>.</span></div>\n<div class=\"lesson-trap\">⚠️ <strong>למספר השלילי ביותר אין נגדי.</strong> ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>8</mn></mrow><annotation encoding=\"application/x-tex\">8</annotation></semantics></math></span> סיביות, היפוך הסימן של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>10000000</mn></mrow><annotation encoding=\"application/x-tex\">10000000</annotation></semantics></math></span> (<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>128</mn></mrow><annotation encoding=\"application/x-tex\">-128</annotation></semantics></math></span>) נותן שוב <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>10000000</mn></mrow><annotation encoding=\"application/x-tex\">10000000</annotation></semantics></math></span>, כי <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>+</mo><mn>128</mn></mrow><annotation encoding=\"application/x-tex\">+128</annotation></semantics></math></span> מחוץ לטווח.</div>\n<div class=\"lesson-trap\">⚠️ <strong>זה לא \"סימן וגודל\".</strong> <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>10000101</mn></mrow><annotation encoding=\"application/x-tex\">10000101</annotation></semantics></math></span> אינו <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>5</mn></mrow><annotation encoding=\"application/x-tex\">-5</annotation></semantics></math></span> אלא <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>128</mn><mo>+</mo><mn>5</mn><mo>=</mo><mo>−</mo><mn>123</mn></mrow><annotation encoding=\"application/x-tex\">-128+5=-123</annotation></semantics></math></span>.</span></div>\n"
+    },
+    "questions": [
+     {
+      "id": "C05-Q1",
+      "question": "מה ערכו של המספר `11111011` (משלים ל-2, $8$ סיביות)?",
+      "options": [
+       {
+        "id": "a",
+        "value": "-5",
+        "type": "text",
+        "html": "-5"
+       },
+       {
+        "id": "b",
+        "value": "251",
+        "type": "text",
+        "html": "251"
+       },
+       {
+        "id": "c",
+        "value": "-123",
+        "type": "text",
+        "html": "-123"
+       },
+       {
+        "id": "d",
+        "value": "-4",
+        "type": "text",
+        "html": "-4"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "$-128+64+32+16+8+2+1=-5$. דרך אחרת: היפוך $00000100$ ועוד $1$ נותן $00000101=5$, ולכן $-5$. $251$ הוא הקריאה כ-unsigned, $-123$ היא קריאה כ\"סימן וגודל\", ו-$-4$ שוכח את ה-$+1$ אחרי ההיפוך.",
+      "recap": "ה-MSB שווה $-2^{n-1}$",
+      "questionHtml": "מה ערכו של המספר <code class=\"tok\" dir=\"ltr\">11111011</code> (משלים ל-2, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>8</mn></mrow><annotation encoding=\"application/x-tex\">8</annotation></semantics></math></span> סיביות)?",
+      "explanationHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>128</mn><mo>+</mo><mn>64</mn><mo>+</mo><mn>32</mn><mo>+</mo><mn>16</mn><mo>+</mo><mn>8</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo>=</mo><mo>−</mo><mn>5</mn></mrow><annotation encoding=\"application/x-tex\">-128+64+32+16+8+2+1=-5</annotation></semantics></math></span>. דרך אחרת: היפוך <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>00000100</mn></mrow><annotation encoding=\"application/x-tex\">00000100</annotation></semantics></math></span> ועוד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span> נותן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>00000101</mn><mo>=</mo><mn>5</mn></mrow><annotation encoding=\"application/x-tex\">00000101=5</annotation></semantics></math></span>, ולכן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>5</mn></mrow><annotation encoding=\"application/x-tex\">-5</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>251</mn></mrow><annotation encoding=\"application/x-tex\">251</annotation></semantics></math></span> הוא הקריאה כ-unsigned, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>123</mn></mrow><annotation encoding=\"application/x-tex\">-123</annotation></semantics></math></span> היא קריאה כ\"סימן וגודל\", ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">-4</annotation></semantics></math></span> שוכח את ה-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>+</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">+1</annotation></semantics></math></span> אחרי ההיפוך.",
+      "recapHtml": "ה-MSB שווה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding=\"application/x-tex\">-2^{n-1}</annotation></semantics></math></span>"
+     },
+     {
+      "id": "C05-Q2",
+      "question": "איך נכתב $-37$ במשלים ל-2 ב-$8$ סיביות?",
+      "options": [
+       {
+        "id": "a",
+        "value": "`11011011`",
+        "type": "text",
+        "html": "<code class=\"tok\" dir=\"ltr\">11011011</code>"
+       },
+       {
+        "id": "b",
+        "value": "`11011010`",
+        "type": "text",
+        "html": "<code class=\"tok\" dir=\"ltr\">11011010</code>"
+       },
+       {
+        "id": "c",
+        "value": "`10100101`",
+        "type": "text",
+        "html": "<code class=\"tok\" dir=\"ltr\">10100101</code>"
+       },
+       {
+        "id": "d",
+        "value": "`00100101`",
+        "type": "text",
+        "html": "<code class=\"tok\" dir=\"ltr\">00100101</code>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "$37=00100101$. היפוך: $11011010$, ועוד $1$: $11011011$. בדיקה: $-128+64+16+8+2+1=-37$. `11011010` שוכח את ה-$+1$ (ושווה $-38$). `10100101` הוא ייצוג \"סימן וגודל\". `00100101` הוא $+37$.",
+      "recap": "הופכים את כל הסיביות ומוסיפים $1$",
+      "questionHtml": "איך נכתב <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>37</mn></mrow><annotation encoding=\"application/x-tex\">-37</annotation></semantics></math></span> במשלים ל-2 ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>8</mn></mrow><annotation encoding=\"application/x-tex\">8</annotation></semantics></math></span> סיביות?",
+      "explanationHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>37</mn><mo>=</mo><mn>00100101</mn></mrow><annotation encoding=\"application/x-tex\">37=00100101</annotation></semantics></math></span>. היפוך: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>11011010</mn></mrow><annotation encoding=\"application/x-tex\">11011010</annotation></semantics></math></span>, ועוד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span>: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>11011011</mn></mrow><annotation encoding=\"application/x-tex\">11011011</annotation></semantics></math></span>. בדיקה: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>128</mn><mo>+</mo><mn>64</mn><mo>+</mo><mn>16</mn><mo>+</mo><mn>8</mn><mo>+</mo><mn>2</mn><mo>+</mo><mn>1</mn><mo>=</mo><mo>−</mo><mn>37</mn></mrow><annotation encoding=\"application/x-tex\">-128+64+16+8+2+1=-37</annotation></semantics></math></span>. <code class=\"tok\" dir=\"ltr\">11011010</code> שוכח את ה-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>+</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">+1</annotation></semantics></math></span> (ושווה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>38</mn></mrow><annotation encoding=\"application/x-tex\">-38</annotation></semantics></math></span>). <code class=\"tok\" dir=\"ltr\">10100101</code> הוא ייצוג \"סימן וגודל\". <code class=\"tok\" dir=\"ltr\">00100101</code> הוא <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>+</mo><mn>37</mn></mrow><annotation encoding=\"application/x-tex\">+37</annotation></semantics></math></span>.</span>",
+      "recapHtml": "הופכים את כל הסיביות ומוסיפים <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span>"
+     },
+     {
+      "id": "C05-Q3",
+      "question": "מה הטווח של מספר במשלים ל-2 בן $6$ סיביות?",
+      "options": [
+       {
+        "id": "a",
+        "value": "$-32$ עד $31$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>32</mn></mrow><annotation encoding=\"application/x-tex\">-32</annotation></semantics></math></span> עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>31</mn></mrow><annotation encoding=\"application/x-tex\">31</annotation></semantics></math></span>"
+       },
+       {
+        "id": "b",
+        "value": "$-31$ עד $31$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>31</mn></mrow><annotation encoding=\"application/x-tex\">-31</annotation></semantics></math></span> עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>31</mn></mrow><annotation encoding=\"application/x-tex\">31</annotation></semantics></math></span>"
+       },
+       {
+        "id": "c",
+        "value": "$-32$ עד $32$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>32</mn></mrow><annotation encoding=\"application/x-tex\">-32</annotation></semantics></math></span> עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>32</mn></mrow><annotation encoding=\"application/x-tex\">32</annotation></semantics></math></span>"
+       },
+       {
+        "id": "d",
+        "value": "$0$ עד $63$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span> עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>63</mn></mrow><annotation encoding=\"application/x-tex\">63</annotation></semantics></math></span>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "מ-$-2^5=-32$ ועד $2^5-1=31$. הטווח $-31$ עד $31$ שייך ל\"סימן וגודל\", שבו יש שני אפסים. $32$ אינו ניתן להצגה. $0$ עד $63$ הוא הטווח של unsigned.",
+      "recap": "$n$ סיביות: $-2^{n-1}$ עד $2^{n-1}-1$",
+      "questionHtml": "מה הטווח של מספר במשלים ל-2 בן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>6</mn></mrow><annotation encoding=\"application/x-tex\">6</annotation></semantics></math></span> סיביות?",
+      "explanationHtml": "מ-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><msup><mn>2</mn><mn>5</mn></msup><mo>=</mo><mo>−</mo><mn>32</mn></mrow><annotation encoding=\"application/x-tex\">-2^5=-32</annotation></semantics></math></span> ועד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mn>5</mn></msup><mo>−</mo><mn>1</mn><mo>=</mo><mn>31</mn></mrow><annotation encoding=\"application/x-tex\">2^5-1=31</annotation></semantics></math></span>. הטווח <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>31</mn></mrow><annotation encoding=\"application/x-tex\">-31</annotation></semantics></math></span> עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>31</mn></mrow><annotation encoding=\"application/x-tex\">31</annotation></semantics></math></span> שייך ל\"סימן וגודל\", שבו יש שני אפסים. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>32</mn></mrow><annotation encoding=\"application/x-tex\">32</annotation></semantics></math></span> אינו ניתן להצגה. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span> עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>63</mn></mrow><annotation encoding=\"application/x-tex\">63</annotation></semantics></math></span> הוא הטווח של unsigned.",
+      "recapHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi></mrow><annotation encoding=\"application/x-tex\">n</annotation></semantics></math></span> סיביות: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding=\"application/x-tex\">-2^{n-1}</annotation></semantics></math></span> עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">2^{n-1}-1</annotation></semantics></math></span>"
+     },
+     {
+      "id": "C05-Q4",
+      "question": "המספר `1010` הוא מספר במשלים ל-2 בן $4$ סיביות. איך הוא נכתב ב-$8$ סיביות?",
+      "options": [
+       {
+        "id": "a",
+        "value": "`11111010`",
+        "type": "text",
+        "html": "<code class=\"tok\" dir=\"ltr\">11111010</code>"
+       },
+       {
+        "id": "b",
+        "value": "`00001010`",
+        "type": "text",
+        "html": "<code class=\"tok\" dir=\"ltr\">00001010</code>"
+       },
+       {
+        "id": "c",
+        "value": "`10001010`",
+        "type": "text",
+        "html": "<code class=\"tok\" dir=\"ltr\">10001010</code>"
+       },
+       {
+        "id": "d",
+        "value": "`10100000`",
+        "type": "text",
+        "html": "<code class=\"tok\" dir=\"ltr\">10100000</code>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "`1010` שווה $-8+2=-6$. הרחבת סימן מעתיקה את ה-MSB ($1$) שמאלה: `11111010`, ובבדיקה $-128+64+32+16+8+2=-6$. `00001010` הוא $+10$. `10001010` שווה $-118$. `10100000` מזיז את הסיביות במקום להרחיב (ושווה $-96$).",
+      "recap": "הרחבת סימן: מעתיקים את ה-MSB",
+      "questionHtml": "המספר <code class=\"tok\" dir=\"ltr\">1010</code> הוא מספר במשלים ל-2 בן <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">4</annotation></semantics></math></span> סיביות. איך הוא נכתב ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>8</mn></mrow><annotation encoding=\"application/x-tex\">8</annotation></semantics></math></span> סיביות?",
+      "explanationHtml": "<code class=\"tok\" dir=\"ltr\">1010</code> שווה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>8</mn><mo>+</mo><mn>2</mn><mo>=</mo><mo>−</mo><mn>6</mn></mrow><annotation encoding=\"application/x-tex\">-8+2=-6</annotation></semantics></math></span>. הרחבת סימן מעתיקה את ה-MSB (<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span>) שמאלה: <code class=\"tok\" dir=\"ltr\">11111010</code>, ובבדיקה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>128</mn><mo>+</mo><mn>64</mn><mo>+</mo><mn>32</mn><mo>+</mo><mn>16</mn><mo>+</mo><mn>8</mn><mo>+</mo><mn>2</mn><mo>=</mo><mo>−</mo><mn>6</mn></mrow><annotation encoding=\"application/x-tex\">-128+64+32+16+8+2=-6</annotation></semantics></math></span>. <code class=\"tok\" dir=\"ltr\">00001010</code> הוא <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>+</mo><mn>10</mn></mrow><annotation encoding=\"application/x-tex\">+10</annotation></semantics></math></span>. <code class=\"tok\" dir=\"ltr\">10001010</code> שווה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>118</mn></mrow><annotation encoding=\"application/x-tex\">-118</annotation></semantics></math></span>. <code class=\"tok\" dir=\"ltr\">10100000</code> מזיז את הסיביות במקום להרחיב (ושווה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>96</mn></mrow><annotation encoding=\"application/x-tex\">-96</annotation></semantics></math></span>).",
+      "recapHtml": "הרחבת סימן: מעתיקים את ה-MSB"
+     },
+     {
+      "id": "C05-Q5",
+      "question": "מה מתקבל מהיפוך הסימן (היפוך הסיביות ועוד $1$) של `10000000` ב-$8$ סיביות?",
+      "options": [
+       {
+        "id": "a",
+        "value": "`10000000`",
+        "type": "text",
+        "html": "<code class=\"tok\" dir=\"ltr\">10000000</code>"
+       },
+       {
+        "id": "b",
+        "value": "`01111111`",
+        "type": "text",
+        "html": "<code class=\"tok\" dir=\"ltr\">01111111</code>"
+       },
+       {
+        "id": "c",
+        "value": "`10000001`",
+        "type": "text",
+        "html": "<code class=\"tok\" dir=\"ltr\">10000001</code>"
+       },
+       {
+        "id": "d",
+        "value": "`00000000`",
+        "type": "text",
+        "html": "<code class=\"tok\" dir=\"ltr\">00000000</code>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "היפוך: `01111111`, ועוד $1$: `10000000`. זה שוב $-128$, כי $+128$ גדול מ-$127$ ואין לו ייצוג. `01111111` הוא ההיפוך בלי ה-$+1$.",
+      "recap": "ל-$-2^{n-1}$ אין נגדי באותו מספר סיביות",
+      "questionHtml": "מה מתקבל מהיפוך הסימן (היפוך הסיביות ועוד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span>) של <code class=\"tok\" dir=\"ltr\">10000000</code> ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>8</mn></mrow><annotation encoding=\"application/x-tex\">8</annotation></semantics></math></span> סיביות?",
+      "explanationHtml": "היפוך: <code class=\"tok\" dir=\"ltr\">01111111</code>, ועוד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span>: <code class=\"tok\" dir=\"ltr\">10000000</code>. זה שוב <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>128</mn></mrow><annotation encoding=\"application/x-tex\">-128</annotation></semantics></math></span>, כי <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>+</mo><mn>128</mn></mrow><annotation encoding=\"application/x-tex\">+128</annotation></semantics></math></span> גדול מ-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>127</mn></mrow><annotation encoding=\"application/x-tex\">127</annotation></semantics></math></span> ואין לו ייצוג. <code class=\"tok\" dir=\"ltr\">01111111</code> הוא ההיפוך בלי ה-<span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>+</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">+1</annotation></semantics></math></span>.</span>",
+      "recapHtml": "ל-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding=\"application/x-tex\">-2^{n-1}</annotation></semantics></math></span> אין נגדי באותו מספר סיביות"
+     },
+     {
+      "id": "C05-Q6",
+      "question": "מחרוזת של $8$ סיביות שווה $200$ כשקוראים אותה כ-unsigned. מה ערכה כשקוראים אותה במשלים ל-2?",
+      "options": [
+       {
+        "id": "a",
+        "value": "-56",
+        "type": "text",
+        "html": "-56"
+       },
+       {
+        "id": "b",
+        "value": "-72",
+        "type": "text",
+        "html": "-72"
+       },
+       {
+        "id": "c",
+        "value": "56",
+        "type": "text",
+        "html": "56"
+       },
+       {
+        "id": "d",
+        "value": "-55",
+        "type": "text",
+        "html": "-55"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "ה-MSB הוא $1$ (כי $200\\ge128$), ולכן הערך כ-signed קטן ב-$2^8$: $200-256=-56$. $-72$ מתקבל מ\"סימן וגודל\" ($200-128=72$). $-55$ שוכח את ה-$+1$.",
+      "recap": "MSB שווה $1$: signed $=$ unsigned $-\\,2^n$",
+      "questionHtml": "מחרוזת של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>8</mn></mrow><annotation encoding=\"application/x-tex\">8</annotation></semantics></math></span> סיביות שווה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>200</mn></mrow><annotation encoding=\"application/x-tex\">200</annotation></semantics></math></span> כשקוראים אותה כ-unsigned. מה ערכה כשקוראים אותה במשלים ל-2?",
+      "explanationHtml": "ה-MSB הוא <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span> (כי <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>200</mn><mo>≥</mo><mn>128</mn></mrow><annotation encoding=\"application/x-tex\">200\\ge128</annotation></semantics></math></span>), ולכן הערך כ-signed קטן ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mn>8</mn></msup></mrow><annotation encoding=\"application/x-tex\">2^8</annotation></semantics></math></span>: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>200</mn><mo>−</mo><mn>256</mn><mo>=</mo><mo>−</mo><mn>56</mn></mrow><annotation encoding=\"application/x-tex\">200-256=-56</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>72</mn></mrow><annotation encoding=\"application/x-tex\">-72</annotation></semantics></math></span> מתקבל מ\"סימן וגודל\" (<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>200</mn><mo>−</mo><mn>128</mn><mo>=</mo><mn>72</mn></mrow><annotation encoding=\"application/x-tex\">200-128=72</annotation></semantics></math></span>). <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>55</mn></mrow><annotation encoding=\"application/x-tex\">-55</annotation></semantics></math></span> שוכח את ה-<span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>+</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">+1</annotation></semantics></math></span>.</span>",
+      "recapHtml": "MSB שווה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span>: signed <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>=</mo></mrow><annotation encoding=\"application/x-tex\">=</annotation></semantics></math></span> unsigned <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mtext> </mtext><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding=\"application/x-tex\">-\\,2^n</annotation></semantics></math></span>"
+     }
+    ]
+   },
+   {
+    "id": "C06",
+    "order": 6,
+    "icon": "🎯",
+    "title": "משלים ל-2 עם שבר",
+    "goal": "לחשב טווח של מספר signed עם סיביות שבר, לקרוא ולכתוב מספר שלילי עם שבר, ולמצוא כמה סיביות צריך.",
+    "source": "ai-verified",
+    "boss": false,
+    "lesson": {
+     "html": "\n<p>במספר <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mi>n</mi><mi mathvariant=\"normal\">.</mi><mi>m</mi><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">[n.m]</annotation></semantics></math></span> במשלים ל-2 המשקלים הם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding=\"application/x-tex\">-2^{n-1}</annotation></semantics></math></span> לסיבית השמאלית, אחריה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msup></mrow><annotation encoding=\"application/x-tex\">2^{n-2}</annotation></semantics></math></span> ועד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mn>0</mn></msup></mrow><annotation encoding=\"application/x-tex\">2^0</annotation></semantics></math></span>, ואחרי הנקודה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding=\"application/x-tex\">2^{-1}</annotation></semantics></math></span> ועד <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mrow><mo>−</mo><mi>m</mi></mrow></msup></mrow><annotation encoding=\"application/x-tex\">2^{-m}</annotation></semantics></math></span>.</span></p>\n<div class=\"lesson-formula\">טווח signed: מ-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding=\"application/x-tex\">-2^{n-1}</annotation></semantics></math></span> עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>−</mo><msup><mn>2</mn><mrow><mo>−</mo><mi>m</mi></mrow></msup></mrow><annotation encoding=\"application/x-tex\">2^{n-1}-2^{-m}</annotation></semantics></math></span></div>\n<ul>\n<li><b>היפוך סימן:</b> הופכים את כל הסיביות ומוסיפים LSB אחד, כלומר <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mrow><mo>−</mo><mi>m</mi></mrow></msup></mrow><annotation encoding=\"application/x-tex\">2^{-m}</annotation></semantics></math></span> (ולא <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">1</annotation></semantics></math></span>).</li>\n<li><b>כמה סיביות צריך?</b> לטווח מ-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><msup><mn>2</mn><mi>k</mi></msup></mrow><annotation encoding=\"application/x-tex\">-2^{k}</annotation></semantics></math></span> עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mi>k</mi></msup><mo>−</mo><msup><mn>2</mn><mrow><mo>−</mo><mi>m</mi></mrow></msup></mrow><annotation encoding=\"application/x-tex\">2^{k}-2^{-m}</annotation></semantics></math></span> צריך <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">k+1</annotation></semantics></math></span> סיביות לחלק השלם (כולל סיבית הסימן) ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>m</mi></mrow><annotation encoding=\"application/x-tex\">m</annotation></semantics></math></span> סיביות לשבר.</li>\n<li><b>אילו סיביות דלוקות?</b> כותבים את המספר בבינארי. אם הוא שלילי, כותבים קודם את הערך החיובי והופכים סימן. רק אחר כך בודקים את הסיביות.</li>\n</ul>\n<div class=\"lesson-ex\">דוגמה: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>2.75</mn></mrow><annotation encoding=\"application/x-tex\">-2.75</annotation></semantics></math></span> ב-<span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>4.2</mn><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">[4.2]</annotation></semantics></math></span>.</span><br>\n<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2.75</mn><mo>=</mo><mn>0010.11</mn></mrow><annotation encoding=\"application/x-tex\">2.75=0010.11</annotation></semantics></math></span>. היפוך: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1101.00</mn></mrow><annotation encoding=\"application/x-tex\">1101.00</annotation></semantics></math></span>, ועוד LSB (<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0.01</mn></mrow><annotation encoding=\"application/x-tex\">0.01</annotation></semantics></math></span>): <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1101.01</mn></mrow><annotation encoding=\"application/x-tex\">1101.01</annotation></semantics></math></span>.</span><br>\nבדיקה לפי המשקלים: <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>8</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>=</mo><mo>−</mo><mn>2.75</mn></mrow><annotation encoding=\"application/x-tex\">-8+4+1+\\frac14=-2.75</annotation></semantics></math></span>.</span></div>\n<div class=\"lesson-trap\">⚠️ <strong>סיבית הסימן נספרת בחלק השלם.</strong> כדי להגיע ל-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><msup><mn>2</mn><mn>16</mn></msup></mrow><annotation encoding=\"application/x-tex\">-2^{16}</annotation></semantics></math></span> צריך <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>17</mn></mrow><annotation encoding=\"application/x-tex\">17</annotation></semantics></math></span> סיביות לחלק השלם, לא <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>16</mn></mrow><annotation encoding=\"application/x-tex\">16</annotation></semantics></math></span>.</span></div>\n"
+    },
+    "questions": [
+     {
+      "id": "C06-Q1",
+      "question": "מה הטווח של מספר במשלים ל-2 עם $4$ סיביות לחלק השלם ו-$2$ סיביות לשבר?",
+      "options": [
+       {
+        "id": "a",
+        "value": "$-2^{3}$ עד $2^{3}-2^{-2}$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><msup><mn>2</mn><mn>3</mn></msup></mrow><annotation encoding=\"application/x-tex\">-2^{3}</annotation></semantics></math></span> עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mn>3</mn></msup><mo>−</mo><msup><mn>2</mn><mrow><mo>−</mo><mn>2</mn></mrow></msup></mrow><annotation encoding=\"application/x-tex\">2^{3}-2^{-2}</annotation></semantics></math></span>"
+       },
+       {
+        "id": "b",
+        "value": "$-2^{4}$ עד $2^{4}-2^{-2}$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><msup><mn>2</mn><mn>4</mn></msup></mrow><annotation encoding=\"application/x-tex\">-2^{4}</annotation></semantics></math></span> עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mn>4</mn></msup><mo>−</mo><msup><mn>2</mn><mrow><mo>−</mo><mn>2</mn></mrow></msup></mrow><annotation encoding=\"application/x-tex\">2^{4}-2^{-2}</annotation></semantics></math></span>"
+       },
+       {
+        "id": "c",
+        "value": "$-2^{3}$ עד $2^{3}-1$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><msup><mn>2</mn><mn>3</mn></msup></mrow><annotation encoding=\"application/x-tex\">-2^{3}</annotation></semantics></math></span> עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mn>3</mn></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">2^{3}-1</annotation></semantics></math></span>"
+       },
+       {
+        "id": "d",
+        "value": "$0$ עד $2^{4}-2^{-2}$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span> עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mn>4</mn></msup><mo>−</mo><msup><mn>2</mn><mrow><mo>−</mo><mn>2</mn></mrow></msup></mrow><annotation encoding=\"application/x-tex\">2^{4}-2^{-2}</annotation></semantics></math></span>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "המשקל של סיבית הסימן הוא $-2^{n-1}=-8$, והגדול ביותר הוא $0111.11=8-\\frac14$. $-2^4$ עד $2^4-2^{-2}$ משתמש ב-$n$ במקום $n-1$. $2^3-1$ מתעלם מסיביות השבר. $0$ עד $2^4-2^{-2}$ הוא טווח unsigned.",
+      "recap": "$[n.m]$ signed: $-2^{n-1}$ עד $2^{n-1}-2^{-m}$",
+      "questionHtml": "מה הטווח של מספר במשלים ל-2 עם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">4</annotation></semantics></math></span> סיביות לחלק השלם ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">2</annotation></semantics></math></span> סיביות לשבר?",
+      "explanationHtml": "המשקל של סיבית הסימן הוא <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>=</mo><mo>−</mo><mn>8</mn></mrow><annotation encoding=\"application/x-tex\">-2^{n-1}=-8</annotation></semantics></math></span>, והגדול ביותר הוא <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0111.11</mn><mo>=</mo><mn>8</mn><mo>−</mo><mfrac><mn>1</mn><mn>4</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">0111.11=8-\\frac14</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><msup><mn>2</mn><mn>4</mn></msup></mrow><annotation encoding=\"application/x-tex\">-2^4</annotation></semantics></math></span> עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mn>4</mn></msup><mo>−</mo><msup><mn>2</mn><mrow><mo>−</mo><mn>2</mn></mrow></msup></mrow><annotation encoding=\"application/x-tex\">2^4-2^{-2}</annotation></semantics></math></span> משתמש ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi></mrow><annotation encoding=\"application/x-tex\">n</annotation></semantics></math></span> במקום <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">n-1</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mn>3</mn></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">2^3-1</annotation></semantics></math></span> מתעלם מסיביות השבר. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">0</annotation></semantics></math></span> עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mn>4</mn></msup><mo>−</mo><msup><mn>2</mn><mrow><mo>−</mo><mn>2</mn></mrow></msup></mrow><annotation encoding=\"application/x-tex\">2^4-2^{-2}</annotation></semantics></math></span> הוא טווח unsigned.",
+      "recapHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mi>n</mi><mi mathvariant=\"normal\">.</mi><mi>m</mi><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">[n.m]</annotation></semantics></math></span> signed: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding=\"application/x-tex\">-2^{n-1}</annotation></semantics></math></span> עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>−</mo><msup><mn>2</mn><mrow><mo>−</mo><mi>m</mi></mrow></msup></mrow><annotation encoding=\"application/x-tex\">2^{n-1}-2^{-m}</annotation></semantics></math></span>"
+     },
+     {
+      "id": "C06-Q2",
+      "question": "מה ערכו של $\\langle 1101.10\\rangle$ (משלים ל-2, $4$ סיביות שלם ו-$2$ סיביות שבר)?",
+      "options": [
+       {
+        "id": "a",
+        "value": "-2.5",
+        "type": "text",
+        "html": "-2.5"
+       },
+       {
+        "id": "b",
+        "value": "13.5",
+        "type": "text",
+        "html": "13.5"
+       },
+       {
+        "id": "c",
+        "value": "-5.5",
+        "type": "text",
+        "html": "-5.5"
+       },
+       {
+        "id": "d",
+        "value": "-2.25",
+        "type": "text",
+        "html": "-2.25"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "$-8+4+1+\\frac12=-2.5$. $13.5$ הוא הקריאה כ-unsigned. $-5.5$ היא קריאה כ\"סימן וגודל\" ($-101.10$). $-2.25$ מתקבל אם הופכים סיביות ושוכחים להוסיף את ה-LSB ($0010.01=2.25$).",
+      "recap": "סיבית הסימן שווה $-2^{n-1}$, והשאר חיוביות",
+      "questionHtml": "מה ערכו של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">⟨</mo><mn>1101.10</mn><mo stretchy=\"false\">⟩</mo></mrow><annotation encoding=\"application/x-tex\">\\langle 1101.10\\rangle</annotation></semantics></math></span> (משלים ל-2, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">4</annotation></semantics></math></span> סיביות שלם ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">2</annotation></semantics></math></span> סיביות שבר)?",
+      "explanationHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>8</mn><mo>+</mo><mn>4</mn><mo>+</mo><mn>1</mn><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>=</mo><mo>−</mo><mn>2.5</mn></mrow><annotation encoding=\"application/x-tex\">-8+4+1+\\frac12=-2.5</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>13.5</mn></mrow><annotation encoding=\"application/x-tex\">13.5</annotation></semantics></math></span> הוא הקריאה כ-unsigned. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>5.5</mn></mrow><annotation encoding=\"application/x-tex\">-5.5</annotation></semantics></math></span> היא קריאה כ\"סימן וגודל\" (<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>101.10</mn></mrow><annotation encoding=\"application/x-tex\">-101.10</annotation></semantics></math></span>). <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>2.25</mn></mrow><annotation encoding=\"application/x-tex\">-2.25</annotation></semantics></math></span> מתקבל אם הופכים סיביות ושוכחים להוסיף את ה-LSB (<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0010.01</mn><mo>=</mo><mn>2.25</mn></mrow><annotation encoding=\"application/x-tex\">0010.01=2.25</annotation></semantics></math></span>).",
+      "recapHtml": "סיבית הסימן שווה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding=\"application/x-tex\">-2^{n-1}</annotation></semantics></math></span>, והשאר חיוביות"
+     },
+     {
+      "id": "C06-Q3",
+      "question": "איך נכתב $-3.25$ במשלים ל-2 עם $4$ סיביות לחלק השלם ו-$2$ סיביות לשבר?",
+      "options": [
+       {
+        "id": "a",
+        "value": "$1100.11$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1100.11</mn></mrow><annotation encoding=\"application/x-tex\">1100.11</annotation></semantics></math></span>"
+       },
+       {
+        "id": "b",
+        "value": "$1100.10$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1100.10</mn></mrow><annotation encoding=\"application/x-tex\">1100.10</annotation></semantics></math></span>"
+       },
+       {
+        "id": "c",
+        "value": "$1011.01$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1011.01</mn></mrow><annotation encoding=\"application/x-tex\">1011.01</annotation></semantics></math></span>"
+       },
+       {
+        "id": "d",
+        "value": "$0011.01$",
+        "type": "text",
+        "html": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0011.01</mn></mrow><annotation encoding=\"application/x-tex\">0011.01</annotation></semantics></math></span>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "$3.25=0011.01$. היפוך: $1100.10$, ועוד LSB ($0.01$): $1100.11$. בדיקה: $-8+4+\\frac12+\\frac14=-3.25$. $1100.10$ שוכח את ה-LSB (ושווה $-3.5$). $1011.01$ הוא \"סימן וגודל\". $0011.01$ הוא $+3.25$.",
+      "recap": "היפוך ועוד LSB אחד ($2^{-m}$)",
+      "questionHtml": "איך נכתב <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>3.25</mn></mrow><annotation encoding=\"application/x-tex\">-3.25</annotation></semantics></math></span> במשלים ל-2 עם <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4</mn></mrow><annotation encoding=\"application/x-tex\">4</annotation></semantics></math></span> סיביות לחלק השלם ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">2</annotation></semantics></math></span> סיביות לשבר?",
+      "explanationHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3.25</mn><mo>=</mo><mn>0011.01</mn></mrow><annotation encoding=\"application/x-tex\">3.25=0011.01</annotation></semantics></math></span>. היפוך: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1100.10</mn></mrow><annotation encoding=\"application/x-tex\">1100.10</annotation></semantics></math></span>, ועוד LSB (<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0.01</mn></mrow><annotation encoding=\"application/x-tex\">0.01</annotation></semantics></math></span>): <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1100.11</mn></mrow><annotation encoding=\"application/x-tex\">1100.11</annotation></semantics></math></span>. בדיקה: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>8</mn><mo>+</mo><mn>4</mn><mo>+</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mo>+</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo>=</mo><mo>−</mo><mn>3.25</mn></mrow><annotation encoding=\"application/x-tex\">-8+4+\\frac12+\\frac14=-3.25</annotation></semantics></math></span>. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1100.10</mn></mrow><annotation encoding=\"application/x-tex\">1100.10</annotation></semantics></math></span> שוכח את ה-LSB (ושווה <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>3.5</mn></mrow><annotation encoding=\"application/x-tex\">-3.5</annotation></semantics></math></span>). <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>1011.01</mn></mrow><annotation encoding=\"application/x-tex\">1011.01</annotation></semantics></math></span> הוא \"סימן וגודל\". <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0011.01</mn></mrow><annotation encoding=\"application/x-tex\">0011.01</annotation></semantics></math></span> הוא <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>+</mo><mn>3.25</mn></mrow><annotation encoding=\"application/x-tex\">+3.25</annotation></semantics></math></span>.</span>",
+      "recapHtml": "היפוך ועוד LSB אחד (<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mrow><mo>−</mo><mi>m</mi></mrow></msup></mrow><annotation encoding=\"application/x-tex\">2^{-m}</annotation></semantics></math></span>)"
+     },
+     {
+      "bankId": "22B-B-Q6",
+      "recap": "$[7.6]$: unsigned עד $2^7-2^{-6}$, ו-signed מ-$-2^6$",
+      "recapHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>7.6</mn><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">[7.6]</annotation></semantics></math></span>: unsigned עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mn>7</mn></msup><mo>−</mo><msup><mn>2</mn><mrow><mo>−</mo><mn>6</mn></mrow></msup></mrow><annotation encoding=\"application/x-tex\">2^7-2^{-6}</annotation></semantics></math></span>, ו-signed מ-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><msup><mn>2</mn><mn>6</mn></msup></mrow><annotation encoding=\"application/x-tex\">-2^6</annotation></semantics></math></span>"
+     },
+     {
+      "bankId": "23A-A-Q6",
+      "recap": "$-2^{16}$ דורש $17$ סיביות שלם, ו-$\\frac1{64}$ דורש $6$ סיביות שבר",
+      "recapHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><msup><mn>2</mn><mn>16</mn></msup></mrow><annotation encoding=\"application/x-tex\">-2^{16}</annotation></semantics></math></span> דורש <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>17</mn></mrow><annotation encoding=\"application/x-tex\">17</annotation></semantics></math></span> סיביות שלם, ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mn>1</mn><mn>64</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">\\frac1{64}</annotation></semantics></math></span> דורש <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>6</mn></mrow><annotation encoding=\"application/x-tex\">6</annotation></semantics></math></span> סיביות שבר"
+     },
+     {
+      "bankId": "23A-A-Q5",
+      "recap": "כותבים כל ערך בבינארי (שלילי: היפוך ועוד LSB) ובודקים את הסיביות הנתונות",
+      "recapHtml": "כותבים כל ערך בבינארי (שלילי: היפוך ועוד LSB) ובודקים את הסיביות הנתונות"
+     }
+    ]
+   },
+   {
+    "id": "C07",
+    "order": 7,
+    "icon": "💥",
+    "title": "חיבור, חיסור וגלישה (Overflow)",
+    "goal": "לזהות מתי חיבור או חיסור במשלים ל-2 גולש, ולהבדיל בין גלישה לבין נשא יוצא.",
+    "source": "ai-verified",
+    "boss": false,
+    "lesson": {
+     "html": "\n<p>במחבר של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>n</mi></mrow><annotation encoding=\"application/x-tex\">n</annotation></semantics></math></span> סיביות מחברים את המחרוזות כמו unsigned וזורקים את הנשא היוצא מהסיבית השמאלית. התוצאה נכונה כל עוד היא בטווח <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding=\"application/x-tex\">-2^{n-1}</annotation></semantics></math></span> עד <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">2^{n-1}-1</annotation></semantics></math></span>.</span></p>\n<div class=\"lesson-rule\">🔑 <strong>גלישה בחיבור:</strong> שני המחוברים עם אותו סימן, והתוצאה עם הסימן ההפוך. חיבור של חיובי ושלילי <b>לעולם</b> אינו גולש.</div>\n<ul>\n<li><b>חיסור:</b> <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi><mo>−</mo><mi>B</mi><mo>=</mo><mi>A</mi><mo>+</mo><mover accent=\"true\"><mi>B</mi><mo>ˉ</mo></mover><mo>+</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">A-B=A+\\bar B+1</annotation></semantics></math></span>. גלישה אפשרית רק כש-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A</mi></mrow><annotation encoding=\"application/x-tex\">A</annotation></semantics></math></span> ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>B</mi></mrow><annotation encoding=\"application/x-tex\">B</annotation></semantics></math></span> בעלי סימנים שונים.</li>\n<li><b>הדרך הבטוחה במבחן:</b> ממירים כל מחרוזת לעשרוני, מחשבים, ובודקים אם התוצאה בטווח. ב-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>8</mn></mrow><annotation encoding=\"application/x-tex\">8</annotation></semantics></math></span> סיביות: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>128</mn></mrow><annotation encoding=\"application/x-tex\">-128</annotation></semantics></math></span> עד <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>127</mn></mrow><annotation encoding=\"application/x-tex\">127</annotation></semantics></math></span>.</span></li>\n<li><b>unsigned:</b> שם הגלישה היא בדיוק הנשא היוצא (התוצאה גדולה מ-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">2^n-1</annotation></semantics></math></span>).</li>\n</ul>\n<div class=\"lesson-ex\">דוגמה: <code>01100100 + 00110010</code>, כלומר <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>100</mn><mo>+</mo><mn>50</mn><mo>=</mo><mn>150</mn></mrow><annotation encoding=\"application/x-tex\">100+50=150</annotation></semantics></math></span>. זה מעל <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>127</mn></mrow><annotation encoding=\"application/x-tex\">127</annotation></semantics></math></span>, ולכן יש גלישה: התוצאה <code>10010110</code> נקראת <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>106</mn></mrow><annotation encoding=\"application/x-tex\">-106</annotation></semantics></math></span>.</span></div>\n<div class=\"lesson-trap\">⚠️ <strong>נשא יוצא אינו גלישה ב-signed.</strong> <code>11110000 + 11110000</code> הוא <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">(</mo><mo>−</mo><mn>16</mn><mo stretchy=\"false\">)</mo><mo>+</mo><mo stretchy=\"false\">(</mo><mo>−</mo><mn>16</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mo>−</mo><mn>32</mn></mrow><annotation encoding=\"application/x-tex\">(-16)+(-16)=-32</annotation></semantics></math></span>. יש נשא יוצא, אבל התוצאה <code>11100000</code> נכונה ואין גלישה.</div>\n"
+    },
+    "questions": [
+     {
+      "id": "C07-Q1",
+      "question": "במחבר משלים ל-2 של $8$ סיביות מחשבים `11110000 + 11110000`. מה נכון?",
+      "options": [
+       {
+        "id": "a",
+        "value": "אין גלישה: התוצאה היא $-32$",
+        "type": "text",
+        "html": "אין גלישה: התוצאה היא <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>32</mn></mrow><annotation encoding=\"application/x-tex\">-32</annotation></semantics></math></span>"
+       },
+       {
+        "id": "b",
+        "value": "יש גלישה, כי יש נשא יוצא",
+        "type": "text",
+        "html": "יש גלישה, כי יש נשא יוצא"
+       },
+       {
+        "id": "c",
+        "value": "יש גלישה: התוצאה היא $480$",
+        "type": "text",
+        "html": "יש גלישה: התוצאה היא <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>480</mn></mrow><annotation encoding=\"application/x-tex\">480</annotation></semantics></math></span>"
+       },
+       {
+        "id": "d",
+        "value": "אין גלישה: התוצאה היא $224$",
+        "type": "text",
+        "html": "אין גלישה: התוצאה היא <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>224</mn></mrow><annotation encoding=\"application/x-tex\">224</annotation></semantics></math></span>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "$(-16)+(-16)=-32$, בטווח $-128$ עד $127$. התוצאה `11100000` שלילית כמו המחוברים, ולכן אין גלישה. הנשא היוצא נזרק ואינו מעיד על גלישה ב-signed. $480$ ו-$224$ הן קריאות unsigned.",
+      "recap": "נשא יוצא $\\ne$ גלישה ב-signed",
+      "questionHtml": "במחבר משלים ל-2 של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>8</mn></mrow><annotation encoding=\"application/x-tex\">8</annotation></semantics></math></span> סיביות מחשבים <code class=\"tok\" dir=\"ltr\">11110000 + 11110000</code>. מה נכון?",
+      "explanationHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">(</mo><mo>−</mo><mn>16</mn><mo stretchy=\"false\">)</mo><mo>+</mo><mo stretchy=\"false\">(</mo><mo>−</mo><mn>16</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mo>−</mo><mn>32</mn></mrow><annotation encoding=\"application/x-tex\">(-16)+(-16)=-32</annotation></semantics></math></span>, בטווח <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>128</mn></mrow><annotation encoding=\"application/x-tex\">-128</annotation></semantics></math></span> עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>127</mn></mrow><annotation encoding=\"application/x-tex\">127</annotation></semantics></math></span>. התוצאה <code class=\"tok\" dir=\"ltr\">11100000</code> שלילית כמו המחוברים, ולכן אין גלישה. הנשא היוצא נזרק ואינו מעיד על גלישה ב-signed. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>480</mn></mrow><annotation encoding=\"application/x-tex\">480</annotation></semantics></math></span> ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>224</mn></mrow><annotation encoding=\"application/x-tex\">224</annotation></semantics></math></span> הן קריאות unsigned.",
+      "recapHtml": "נשא יוצא <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo mathvariant=\"normal\">≠</mo></mrow><annotation encoding=\"application/x-tex\">\\ne</annotation></semantics></math></span> גלישה ב-signed"
+     },
+     {
+      "id": "C07-Q2",
+      "question": "באיזה מהחיבורים הבאים ($8$ סיביות, משלים ל-2) יש גלישה?",
+      "options": [
+       {
+        "id": "a",
+        "value": "`01111111 + 00000001`",
+        "type": "text",
+        "html": "<code class=\"tok\" dir=\"ltr\">01111111 + 00000001</code>"
+       },
+       {
+        "id": "b",
+        "value": "`10000000 + 01111111`",
+        "type": "text",
+        "html": "<code class=\"tok\" dir=\"ltr\">10000000 + 01111111</code>"
+       },
+       {
+        "id": "c",
+        "value": "`11111111 + 11111111`",
+        "type": "text",
+        "html": "<code class=\"tok\" dir=\"ltr\">11111111 + 11111111</code>"
+       },
+       {
+        "id": "d",
+        "value": "`00111111 + 00111111`",
+        "type": "text",
+        "html": "<code class=\"tok\" dir=\"ltr\">00111111 + 00111111</code>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "$127+1=128$, מעל $127$: גלישה (התוצאה `10000000` נקראת $-128$). $-128+127=-1$: סימנים שונים, לעולם אין גלישה. $(-1)+(-1)=-2$: בטווח. $63+63=126$: בטווח.",
+      "recap": "גלישה רק כששני המחוברים עם אותו סימן",
+      "questionHtml": "באיזה מהחיבורים הבאים (<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>8</mn></mrow><annotation encoding=\"application/x-tex\">8</annotation></semantics></math></span> סיביות, משלים ל-2) יש גלישה?",
+      "explanationHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>127</mn><mo>+</mo><mn>1</mn><mo>=</mo><mn>128</mn></mrow><annotation encoding=\"application/x-tex\">127+1=128</annotation></semantics></math></span>, מעל <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>127</mn></mrow><annotation encoding=\"application/x-tex\">127</annotation></semantics></math></span>: גלישה (התוצאה <code class=\"tok\" dir=\"ltr\">10000000</code> נקראת <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>128</mn></mrow><annotation encoding=\"application/x-tex\">-128</annotation></semantics></math></span>). <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>128</mn><mo>+</mo><mn>127</mn><mo>=</mo><mo>−</mo><mn>1</mn></mrow><annotation encoding=\"application/x-tex\">-128+127=-1</annotation></semantics></math></span>: סימנים שונים, לעולם אין גלישה. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">(</mo><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo>+</mo><mo stretchy=\"false\">(</mo><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mo>−</mo><mn>2</mn></mrow><annotation encoding=\"application/x-tex\">(-1)+(-1)=-2</annotation></semantics></math></span>: בטווח. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>63</mn><mo>+</mo><mn>63</mn><mo>=</mo><mn>126</mn></mrow><annotation encoding=\"application/x-tex\">63+63=126</annotation></semantics></math></span>: בטווח.",
+      "recapHtml": "גלישה רק כששני המחוברים עם אותו סימן"
+     },
+     {
+      "id": "C07-Q3",
+      "question": "באיזה מהחיסורים הבאים ($8$ סיביות, משלים ל-2) יש גלישה?",
+      "options": [
+       {
+        "id": "a",
+        "value": "`10000000 - 00000001`",
+        "type": "text",
+        "html": "<code class=\"tok\" dir=\"ltr\">10000000 - 00000001</code>"
+       },
+       {
+        "id": "b",
+        "value": "`00000000 - 01111111`",
+        "type": "text",
+        "html": "<code class=\"tok\" dir=\"ltr\">00000000 - 01111111</code>"
+       },
+       {
+        "id": "c",
+        "value": "`11111111 - 10000000`",
+        "type": "text",
+        "html": "<code class=\"tok\" dir=\"ltr\">11111111 - 10000000</code>"
+       },
+       {
+        "id": "d",
+        "value": "`01111111 - 01111111`",
+        "type": "text",
+        "html": "<code class=\"tok\" dir=\"ltr\">01111111 - 01111111</code>"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "$-128-1=-129$, מתחת ל-$-128$: גלישה. $0-127=-127$: בטווח. $(-1)-(-128)=127$: בטווח. $127-127=0$.",
+      "recap": "בחיסור: ממירים לעשרוני ובודקים את הטווח",
+      "questionHtml": "באיזה מהחיסורים הבאים (<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>8</mn></mrow><annotation encoding=\"application/x-tex\">8</annotation></semantics></math></span> סיביות, משלים ל-2) יש גלישה?",
+      "explanationHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>128</mn><mo>−</mo><mn>1</mn><mo>=</mo><mo>−</mo><mn>129</mn></mrow><annotation encoding=\"application/x-tex\">-128-1=-129</annotation></semantics></math></span>, מתחת ל-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>128</mn></mrow><annotation encoding=\"application/x-tex\">-128</annotation></semantics></math></span>: גלישה. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>0</mn><mo>−</mo><mn>127</mn><mo>=</mo><mo>−</mo><mn>127</mn></mrow><annotation encoding=\"application/x-tex\">0-127=-127</annotation></semantics></math></span>: בטווח. <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">(</mo><mo>−</mo><mn>1</mn><mo stretchy=\"false\">)</mo><mo>−</mo><mo stretchy=\"false\">(</mo><mo>−</mo><mn>128</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mn>127</mn></mrow><annotation encoding=\"application/x-tex\">(-1)-(-128)=127</annotation></semantics></math></span>: בטווח. <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>127</mn><mo>−</mo><mn>127</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding=\"application/x-tex\">127-127=0</annotation></semantics></math></span>.</span>",
+      "recapHtml": "בחיסור: ממירים לעשרוני ובודקים את הטווח"
+     },
+     {
+      "id": "C07-Q4",
+      "question": "מחשבים `11001000 + 01100100` במחבר של $8$ סיביות. מה נכון?",
+      "options": [
+       {
+        "id": "a",
+        "value": "כ-unsigned יש גלישה, וכ-signed אין",
+        "type": "text",
+        "html": "כ-unsigned יש גלישה, וכ-signed אין"
+       },
+       {
+        "id": "b",
+        "value": "כ-signed יש גלישה, וכ-unsigned אין",
+        "type": "text",
+        "html": "כ-signed יש גלישה, וכ-unsigned אין"
+       },
+       {
+        "id": "c",
+        "value": "יש גלישה בשתי הקריאות",
+        "type": "text",
+        "html": "יש גלישה בשתי הקריאות"
+       },
+       {
+        "id": "d",
+        "value": "אין גלישה באף קריאה",
+        "type": "text",
+        "html": "אין גלישה באף קריאה"
+       }
+      ],
+      "correctId": "a",
+      "explanation": "כ-unsigned: $200+100=300>255$, ויש נשא יוצא, כלומר גלישה. כ-signed: $(-56)+100=44$, בטווח (סימנים שונים לא גולשים). התוצאה `00101100` היא $44$.",
+      "recap": "unsigned: גלישה = נשא יוצא. signed: גלישה = סימן לא הגיוני",
+      "questionHtml": "מחשבים <code class=\"tok\" dir=\"ltr\">11001000 + 01100100</code> במחבר של <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>8</mn></mrow><annotation encoding=\"application/x-tex\">8</annotation></semantics></math></span> סיביות. מה נכון?",
+      "explanationHtml": "כ-unsigned: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>200</mn><mo>+</mo><mn>100</mn><mo>=</mo><mn>300</mn><mo>&gt;</mo><mn>255</mn></mrow><annotation encoding=\"application/x-tex\">200+100=300&gt;255</annotation></semantics></math></span>, ויש נשא יוצא, כלומר גלישה. כ-signed: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">(</mo><mo>−</mo><mn>56</mn><mo stretchy=\"false\">)</mo><mo>+</mo><mn>100</mn><mo>=</mo><mn>44</mn></mrow><annotation encoding=\"application/x-tex\">(-56)+100=44</annotation></semantics></math></span>, בטווח (סימנים שונים לא גולשים). התוצאה <code class=\"tok\" dir=\"ltr\">00101100</code> היא <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>44</mn></mrow><annotation encoding=\"application/x-tex\">44</annotation></semantics></math></span>.</span>",
+      "recapHtml": "unsigned: גלישה = נשא יוצא. signed: גלישה = סימן לא הגיוני"
+     },
+     {
+      "bankId": "22A-A-Q12",
+      "recap": "ממירים לעשרוני ובודקים אם התוצאה בין $-128$ ל-$127$",
+      "recapHtml": "ממירים לעשרוני ובודקים אם התוצאה בין <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><mn>128</mn></mrow><annotation encoding=\"application/x-tex\">-128</annotation></semantics></math></span> ל-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>127</mn></mrow><annotation encoding=\"application/x-tex\">127</annotation></semantics></math></span>"
+     },
+     {
+      "bankId": "24S-A-Q12",
+      "recap": "$(-100)+(-33)=-133$ מחוץ לטווח",
+      "recapHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">(</mo><mo>−</mo><mn>100</mn><mo stretchy=\"false\">)</mo><mo>+</mo><mo stretchy=\"false\">(</mo><mo>−</mo><mn>33</mn><mo stretchy=\"false\">)</mo><mo>=</mo><mo>−</mo><mn>133</mn></mrow><annotation encoding=\"application/x-tex\">(-100)+(-33)=-133</annotation></semantics></math></span> מחוץ לטווח"
+     }
+    ]
+   },
+   {
+    "id": "C08",
+    "order": 8,
+    "icon": "🏆",
+    "title": "בוס: שאלות מבחן אמיתיות",
+    "goal": "לפתור בלי רמזים שאלות מבחן על בסיסים, שברים מחזוריים, טווחים וגלישה.",
+    "source": "ai-verified",
+    "boss": true,
+    "lesson": {
+     "html": "\n<p>אלה שש שאלות אמיתיות מהמבחנים. רשימת בדיקה:</p>\n<ul>\n<li><b>בסיסים:</b> בין חזקות של אותו בסיס מקבצים ספרות מהנקודה החוצה. אחרת עוברים דרך העשרוני.</li>\n<li><b>שבר מחזורי:</b> <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mrow><mo stretchy=\"false\">[</mo><mi>p</mi><msub><mo stretchy=\"false\">]</mo><mi>b</mi></msub></mrow><mrow><msup><mi>b</mi><mi>k</mi></msup><mo>−</mo><mn>1</mn></mrow></mfrac></mrow><annotation encoding=\"application/x-tex\">\\frac{[p]_b}{b^k-1}</annotation></semantics></math></span>, וספרות שלפני המחזור מפרקים בנפרד.</li>\n<li><b>טווחים <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mi>n</mi><mi mathvariant=\"normal\">.</mi><mi>m</mi><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">[n.m]</annotation></semantics></math></span>:</span></b> unsigned עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup><mo>−</mo><msup><mn>2</mn><mrow><mo>−</mo><mi>m</mi></mrow></msup></mrow><annotation encoding=\"application/x-tex\">2^n-2^{-m}</annotation></semantics></math></span>. signed מ-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding=\"application/x-tex\">-2^{n-1}</annotation></semantics></math></span> עד <span class=\"math-run\" dir=\"rtl\"><span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>−</mo><msup><mn>2</mn><mrow><mo>−</mo><mi>m</mi></mrow></msup></mrow><annotation encoding=\"application/x-tex\">2^{n-1}-2^{-m}</annotation></semantics></math></span>.</span></li>\n<li><b>סיביות של מספר שלילי:</b> היפוך ועוד LSB, ורק אז בודקים.</li>\n<li><b>גלישה:</b> ממירים לעשרוני ובודקים את הטווח.</li>\n</ul>\n<div class=\"lesson-rule\">🔑 שימו לב אם השאלה מבקשת את מה ש<b>נכון</b> או את מה ש<b>אינו נכון</b>.</div>\n"
+    },
+    "questions": [
+     {
+      "bankId": "25B-A-Q11",
+      "recap": "בודקים כל שוויון דרך הבינארי",
+      "recapHtml": "בודקים כל שוויון דרך הבינארי"
+     },
+     {
+      "bankId": "25B-A-Q4",
+      "recap": "$[0.22\\,21\\,21\\ldots]_5=[0.01]_5+[0.2121\\ldots]_5$",
+      "recapHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mn>0.22</mn><mtext> </mtext><mn>21</mn><mtext> </mtext><mn>21</mn><mo>…</mo><msub><mo stretchy=\"false\">]</mo><mn>5</mn></msub><mo>=</mo><mo stretchy=\"false\">[</mo><mn>0.01</mn><msub><mo stretchy=\"false\">]</mo><mn>5</mn></msub><mo>+</mo><mo stretchy=\"false\">[</mo><mn>0.2121</mn><mo>…</mo><msub><mo stretchy=\"false\">]</mo><mn>5</mn></msub></mrow><annotation encoding=\"application/x-tex\">[0.22\\,21\\,21\\ldots]_5=[0.01]_5+[0.2121\\ldots]_5</annotation></semantics></math></span>"
+     },
+     {
+      "bankId": "25A-A-Q6",
+      "recap": "$[n.8]$: unsigned עד $2^n-2^{-8}$, signed מ-$-2^{n-1}$",
+      "recapHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">[</mo><mi>n</mi><mn>.8</mn><mo stretchy=\"false\">]</mo></mrow><annotation encoding=\"application/x-tex\">[n.8]</annotation></semantics></math></span>: unsigned עד <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup><mo>−</mo><msup><mn>2</mn><mrow><mo>−</mo><mn>8</mn></mrow></msup></mrow><annotation encoding=\"application/x-tex\">2^n-2^{-8}</annotation></semantics></math></span>, signed מ-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding=\"application/x-tex\">-2^{n-1}</annotation></semantics></math></span>"
+     },
+     {
+      "bankId": "25B-A-Q6",
+      "recap": "$-2^{14}$: $15$ סיביות שלם, ו-$\\frac1{64}$: $6$ סיביות שבר",
+      "recapHtml": "<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>−</mo><msup><mn>2</mn><mn>14</mn></msup></mrow><annotation encoding=\"application/x-tex\">-2^{14}</annotation></semantics></math></span>: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>15</mn></mrow><annotation encoding=\"application/x-tex\">15</annotation></semantics></math></span> סיביות שלם, ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mn>1</mn><mn>64</mn></mfrac></mrow><annotation encoding=\"application/x-tex\">\\frac1{64}</annotation></semantics></math></span>: <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>6</mn></mrow><annotation encoding=\"application/x-tex\">6</annotation></semantics></math></span> סיביות שבר"
+     },
+     {
+      "bankId": "25B-A-Q5",
+      "recap": "כותבים כל ערך בבינארי ובודקים את $X_4$, $X_2$ ו-$X_{-2}$",
+      "recapHtml": "כותבים כל ערך בבינארי ובודקים את <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>X</mi><mn>4</mn></msub></mrow><annotation encoding=\"application/x-tex\">X_4</annotation></semantics></math></span>, <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>X</mi><mn>2</mn></msub></mrow><annotation encoding=\"application/x-tex\">X_2</annotation></semantics></math></span> ו-<span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msub><mi>X</mi><mrow><mo>−</mo><mn>2</mn></mrow></msub></mrow><annotation encoding=\"application/x-tex\">X_{-2}</annotation></semantics></math></span>"
+     },
+     {
+      "bankId": "25B-A-Q12",
+      "recap": "רק $(-93)-25=-118$ נשאר בטווח",
+      "recapHtml": "רק <span class=\"math-inline\"><math dir=\"ltr\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo stretchy=\"false\">(</mo><mo>−</mo><mn>93</mn><mo stretchy=\"false\">)</mo><mo>−</mo><mn>25</mn><mo>=</mo><mo>−</mo><mn>118</mn></mrow><annotation encoding=\"application/x-tex\">(-93)-25=-118</annotation></semantics></math></span> נשאר בטווח"
      }
     ]
    }

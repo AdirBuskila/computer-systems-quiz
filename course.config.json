@@ -1,7 +1,7 @@
 {
   "slug": "computer-systems",
-  "titleHe": "מבוא למערכות מחשב",
-  "descriptionHe": "תרגול מבחנים - מבוא למערכות מחשב",
+  "titleHe": "מסיליקון לשפה עילית",
+  "descriptionHe": "תרגול מבחנים - מסיליקון לשפה עילית (לשעבר: מבוא למערכות מחשב)",
   "accent": "#94a3b8",
   "accent2": "#7c3aed",
   "sourceFolder": "C:/Users/Adir/Desktop/BSC/שנה א/סמסטר א/מבוא למערכות מחשב",
@@ -147,6 +147,13 @@
   ],
   "needHelp": [
     {
+      "id": "ints",
+      "titleHe": "בסיסים, unsigned ומשלים ל-2",
+      "icon": "🔢",
+      "topic": "signed_twos_complement",
+      "entryLabelHe": "צריך עזרה בייצוג מספרים שלמים?"
+    },
+    {
       "id": "ieee754",
       "titleHe": "נקודה צפה IEEE-754",
       "icon": "🔢",
@@ -161,6 +168,13 @@
       "entryLabelHe": "צריך עזרה באלגברה בוליאנית?"
     },
     {
+      "id": "circuits",
+      "titleHe": "רכיבי צירוף, מחברים ודלגלגים",
+      "icon": "🔌",
+      "topic": "decoders_muxes",
+      "entryLabelHe": "צריך עזרה במפענחים, מרבבים ודלגלגים?"
+    },
+    {
       "id": "mips_enc",
       "titleHe": "קידוד פקודות MIPS",
       "icon": "💾",
@@ -173,6 +187,13 @@
       "icon": "🧭",
       "topic": "mips_assembly_c",
       "entryLabelHe": "צריך עזרה במעקב MIPS ובאסמבלי?"
+    },
+    {
+      "id": "datapath",
+      "titleHe": "נתיב נתונים ובקרה",
+      "icon": "🖥️",
+      "topic": "datapath_control",
+      "entryLabelHe": "צריך עזרה בנתיב הנתונים ובאותות הבקרה?"
     }
   ],
   "storePrefix": "computer-systems"
