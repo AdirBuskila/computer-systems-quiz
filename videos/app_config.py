@@ -4,7 +4,7 @@ import pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
-APP_NAME = "מבוא למערכות מחשב"
+APP_NAME = "מסיליקון לשפה עילית"
 COURSE_CODE = ""
 SITE = "https://adirbuskila.github.io/computer-systems-quiz/"
 BANK = "questions.json"
@@ -13,12 +13,15 @@ SIM_PATHS = ["tools/verify/needhelp"]
 # same order, names and icons as course.config.json "needHelp" (the order course-ui.js shows). The guided levels are
 # C01.. in every course, so a video id is the course letter + the level number: B03 = boolean/C03.
 COURSES = [
+    ("ints", "בסיסים, unsigned ומשלים ל-2", "🔢"),
     ("ieee754", "נקודה צפה IEEE-754", "🔢"),
     ("boolean", "אלגברה בוליאנית ושקילויות", "🧮"),
+    ("circuits", "רכיבי צירוף, מחברים ודלגלגים", "🔌"),
     ("mips_enc", "קידוד פקודות MIPS", "💾"),
     ("mips_trace", "מעקב MIPS ואסמבלי↔C", "🧭"),
+    ("datapath", "נתיב נתונים ובקרה", "🖥️"),
 ]
-LETTER = {"I": "ieee754", "B": "boolean", "M": "mips_enc", "T": "mips_trace"}
+LETTER = {"N": "ints", "I": "ieee754", "B": "boolean", "G": "circuits", "M": "mips_enc", "T": "mips_trace", "D": "datapath"}
 
 BONUS_GOAL = {}
 
