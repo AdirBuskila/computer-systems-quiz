@@ -21,9 +21,9 @@
 .dp-mx{fill:#232650}
 .dp-hb{fill:rgba(45,212,191,.16);stroke:var(--brand);stroke-width:5}
 .dp-bl{font-family:"Segoe UI",sans-serif;font-size:21px;fill:var(--ink)}
-.dp-mn{font-family:Consolas,monospace;font-size:18px;fill:var(--muted)}
+.dp-mn{font-family:Consolas,monospace;font-size:20px;fill:var(--muted)}
 .dp-t rect{fill:#2a2300;stroke:var(--warn);stroke-width:2}
-.dp-t text{font-family:Consolas,monospace;font-size:19px;font-weight:700;fill:var(--warn)}
+.dp-t text{font-family:Consolas,monospace;font-size:20px;font-weight:700;fill:var(--warn)}
 
 .dp-ct{border-collapse:separate;border-spacing:0;font-size:29px;background:var(--card2);border:1px solid var(--line);
   border-radius:14px;overflow:hidden;direction:ltr}

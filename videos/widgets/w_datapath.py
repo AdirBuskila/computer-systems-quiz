@@ -162,7 +162,7 @@ def dpath(pfx, tags=None):
                  f'<text class="dp-mn" x="{x + w / 2}" y="{y + h - 8}" text-anchor="middle">1</text>')
     for name, txt in tags.items():
         x, y, a = TAGPOS[name]
-        wd = 11 * len(txt) + 14
+        wd = 12.5 * len(txt) + 14
         rx = x - wd / 2 if a == "middle" else x - 6
         o.append(f'<g class="dp-t h" id="{pfx}-t-{name}"><rect x="{rx}" y="{y - 20}" width="{wd}" height="28" rx="8"/>'
                  f'<text x="{x}" y="{y}" text-anchor="{a}">{txt}</text></g>')
@@ -283,7 +283,7 @@ def check_says(video):
 _SAY = {"rs": "אָר אֶס", "rt": "אָר טִי", "rd": "אָר דִּי", "imm": "אִימִידְיֵאט", "sext": "סַיין אֶקְסְטֶנְד",
         "lui": "אֵל יוּ אַיי", "ori": "אוֹרִי", "andi": "אֶנְדִי", "nor": "נוֹר", "or": "אוֹר", "and": "אֶנְד",
         "j": "גֶ'יי", "jr": "גֶ'יי אָר", "bltz": "בִּי אֶל טִי זִי", "bgtz": "בִּי גִי טִי זִי", "ldpc": "אֶל דִּי פִּי סִי",
-        "R": "אָר", "I": "אַיי", "J": "גֶ'יי", "push": "פּוּשׁ", "clr": "קְלִיר", "x": "אִקְס", "X": "אִקְס"}
+        "R": "אָר", "I": "אַיי", "J": "גֶ'יי", "push": "פּוּשׁ", "st0": "אֶס טִי אפס", "clr": "קְלִיר", "x": "אִקְס", "X": "אִקְס"}
 _TOK = re.compile(r"(?<![\w&#;])(" + "|".join(sorted(map(re.escape, _SAY), key=len, reverse=True)) + r")(?![\w])")
 
 
@@ -294,7 +294,7 @@ def spoken(sub):
 
 def Q(sub, say=None, do=(), hold=0.0):
     from vid import P
-    return P(sub, say=spoken(sub) if say is None else say, do=do, hold=hold)
+    return P(sub, say=spoken(sub if say is None else say), do=do, hold=hold)
 
 
 def ltr(t):

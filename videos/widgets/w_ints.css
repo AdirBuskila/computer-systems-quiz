@@ -84,3 +84,13 @@
 
 /* an exam option that is a bit string or number */
 .ints-opt{font-family:Consolas,monospace;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.ints-opt3{display:inline-block;font-size:28px;line-height:1.25;direction:ltr;text-align:left}
+.ints-opt3 math{font-size:1em}
+
+.ints-trow{display:flex;align-items:center;gap:22px;direction:ltr;font-size:30px;white-space:nowrap}
+.ints-tn{min-width:190px;text-align:right}
+.ints-tb{font-family:Consolas,monospace;font-size:34px;letter-spacing:2px}
+.ints-tb b{padding:0 2px;border-radius:6px}
+.ints-tb .y{background:rgba(52,211,153,.30)}
+.ints-tb .n{background:rgba(251,113,133,.35)}
+.ints-tv{font-size:30px;direction:rtl}
