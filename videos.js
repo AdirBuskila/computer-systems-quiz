@@ -11,24 +11,57 @@ window.VIDEO_COURSE = {
      "id": "N01",
      "level": "C01",
      "title": "ערך מיקומי והמרה בין בסיסים",
-     "minutes": 6
+     "minutes": 6,
+     "youtube": "ULGX_n7PsNg"
     },
     {
      "id": "N02",
      "level": "C02",
      "title": "קיצור דרך: בסיסים שהם חזקות",
-     "minutes": 6
+     "minutes": 6,
+     "youtube": "itKcPjuzUfU"
     },
     {
      "id": "N03",
      "level": "C03",
      "title": "שברים ושברים מחזוריים",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "L88ysGcs3ls"
     },
     {
      "id": "N04",
      "level": "C04",
-     "title": "Unsigned: טווח, נקודה קבועה ועיגול"
+     "title": "Unsigned: טווח, נקודה קבועה ועיגול",
+     "minutes": 6,
+     "youtube": "nR06plg-keU"
+    },
+    {
+     "id": "N05",
+     "level": "C05",
+     "title": "משלים ל-2: מספרים עם סימן",
+     "minutes": 5,
+     "youtube": "GpNcZOy7jBo"
+    },
+    {
+     "id": "N06",
+     "level": "C06",
+     "title": "משלים ל-2 עם שבר",
+     "minutes": 5,
+     "youtube": "keEeFIukos4"
+    },
+    {
+     "id": "N07",
+     "level": "C07",
+     "title": "חיבור, חיסור וגלישה (Overflow)",
+     "minutes": 6,
+     "youtube": "xRO6A-V3QLc"
+    },
+    {
+     "id": "N08",
+     "level": "C08",
+     "title": "בוס: שאלות מבחן אמיתיות",
+     "minutes": 5,
+     "youtube": "w_Xm5XKkISo"
     }
    ]
   },
@@ -41,49 +74,57 @@ window.VIDEO_COURSE = {
      "id": "I01",
      "level": "C01",
      "title": "מבנה 32 הביטים",
-     "minutes": 6
+     "minutes": 6,
+     "youtube": "pJNwuZ1D5hQ"
     },
     {
      "id": "I02",
      "level": "C02",
      "title": "פענוח מספר נורמלי",
-     "minutes": 6
+     "minutes": 6,
+     "youtube": "VItZ-IPDHD4"
     },
     {
      "id": "I03",
      "level": "C03",
      "title": "אפס, דנורמלים, אינסוף ו-NaN",
-     "minutes": 6
+     "minutes": 6,
+     "youtube": "vgOc8eqgOLo"
     },
     {
      "id": "I04",
      "level": "C04",
      "title": "קידוד מספר פשוט",
-     "minutes": 6
+     "minutes": 6,
+     "youtube": "W1CfAy1Rxvc"
     },
     {
      "id": "I05",
      "level": "C05",
      "title": "שברים מחזוריים ועיגול",
-     "minutes": 6
+     "minutes": 6,
+     "youtube": "OnjkLhEtuNI"
     },
     {
      "id": "I06",
      "level": "C06",
      "title": "מרווחים, יחסים וספירה",
-     "minutes": 6
+     "minutes": 6,
+     "youtube": "UE8isnnFdDE"
     },
     {
      "id": "I07",
      "level": "C07",
      "title": "חיבור, שגיאת עיגול ודנורמלים",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "of4GgC2UpVo"
     },
     {
      "id": "I08",
      "level": "C08",
      "title": "בוס: שאלות מבחן אמיתיות",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "AmbsNGhodfg"
     }
    ]
   },
@@ -96,48 +137,57 @@ window.VIDEO_COURSE = {
      "id": "B01",
      "level": "C01",
      "title": "AND, OR, NOT וטבלת אמת",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "8CfeB0WM5Ew"
     },
     {
      "id": "B02",
      "level": "C02",
      "title": "XOR: ההגדרה והחוקים",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "qpPIW-LHdDk"
     },
     {
      "id": "B03",
      "level": "C03",
-     "title": "דה מורגן, בליעה ופישוט"
+     "title": "דה מורגן, בליעה ופישוט",
+     "minutes": 5,
+     "youtube": "bfaT1CGIr3Q"
     },
     {
      "id": "B04",
      "level": "C04",
      "title": "משלים של XOR (XNOR)",
-     "minutes": 4
+     "minutes": 4,
+     "youtube": "Cff0k281GRQ"
     },
     {
      "id": "B05",
      "level": "C05",
      "title": "בדיקת שקילות והצבה פוסלת",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "u_aGYElTgpg"
     },
     {
      "id": "B06",
      "level": "C06",
      "title": "מינטרמים וסכום מכפלות",
-     "minutes": 4
+     "minutes": 4,
+     "youtube": "0sjrhbpDJtk"
     },
     {
      "id": "B07",
      "level": "C07",
      "title": "משוואות ארוכות כמו במבחן",
-     "minutes": 4
+     "minutes": 4,
+     "youtube": "mKmY_WoX3bk"
     },
     {
      "id": "B08",
      "level": "C08",
      "title": "מבחן גמר: שאלות מהמבחנים",
-     "minutes": 4
+     "minutes": 4,
+     "youtube": "z3Gn5K97Q4k"
     }
    ]
   },
@@ -150,35 +200,57 @@ window.VIDEO_COURSE = {
      "id": "G01",
      "level": "C01",
      "title": "מפענח (Decoder)",
-     "minutes": 4
+     "minutes": 4,
+     "youtube": "hh9s7bURs-s"
     },
     {
      "id": "G02",
      "level": "C02",
      "title": "מרבב (MUX)",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "68prmmb4ncw"
     },
     {
      "id": "G03",
      "level": "C03",
      "title": "מרבב שכניסותיו קבועים או D",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "oGep4-p_vX8"
     },
     {
      "id": "G04",
      "level": "C04",
      "title": "מפענח שמזין מרבב",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "70U1h8BAV2E"
     },
     {
      "id": "G05",
      "level": "C05",
-     "title": "חצי מחבר, מחבר מלא ומחבר שרשרת"
+     "title": "חצי מחבר, מחבר מלא ומחבר שרשרת",
+     "minutes": 6,
+     "youtube": "dDl_Z6sGRIg"
     },
     {
      "id": "G06",
      "level": "C06",
-     "title": "מכפל בקבוע מ-HA ומ-FA"
+     "title": "מכפל בקבוע מ-HA ומ-FA",
+     "minutes": 6,
+     "youtube": "34yQYw-QhIY"
+    },
+    {
+     "id": "G07",
+     "level": "C07",
+     "title": "דלגלגים ואוגרי הזזה",
+     "minutes": 6,
+     "youtube": "z6OqhhjmFNo"
+    },
+    {
+     "id": "G08",
+     "level": "C08",
+     "title": "בוס: שאלות מבחן אמיתיות",
+     "minutes": 5,
+     "youtube": "Oc66ynXeLHA"
     }
    ]
   },
@@ -254,55 +326,64 @@ window.VIDEO_COURSE = {
      "id": "T01",
      "level": "C01",
      "title": "קוראים פקודות ועוקבים אחרי אוגרים",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "9xiggNojBIE"
     },
     {
      "id": "T02",
      "level": "C02",
      "title": "חשבון בלי פקודת כפל",
-     "minutes": 4
+     "minutes": 4,
+     "youtube": "d0bBjNmOXUM"
     },
     {
      "id": "T03",
      "level": "C03",
      "title": "השוואה והסתעפות",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "kNJrubZ1ecQ"
     },
     {
      "id": "T04",
      "level": "C04",
      "title": "if ו-else בין C לאסמבלי",
-     "minutes": 4
+     "minutes": 4,
+     "youtube": "pQWd5FP22Eg"
     },
     {
      "id": "T05",
      "level": "C05",
      "title": "לולאות: מעקב וספירה",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "_T6p_qMyDQc"
     },
     {
      "id": "T06",
      "level": "C06",
      "title": "מערכים ומצביעים",
-     "minutes": 4
+     "minutes": 4,
+     "youtube": "0gV7EuFYJmo"
     },
     {
      "id": "T07",
      "level": "C07",
      "title": "מסכות וביטים",
-     "minutes": 4
+     "minutes": 4,
+     "youtube": "Ba8ERyGdfIA"
     },
     {
      "id": "T08",
      "level": "C08",
      "title": "השלמת קוד חסר בלולאה על מערך",
-     "minutes": 4
+     "minutes": 4,
+     "youtube": "sg_sioMVijw"
     },
     {
      "id": "T09",
      "level": "C09",
      "title": "בוס: שאלות מבחן אמיתיות",
-     "minutes": 4
+     "minutes": 4,
+     "youtube": "tOgvRVyPeSY"
     }
    ]
   },
@@ -315,19 +396,50 @@ window.VIDEO_COURSE = {
      "id": "D01",
      "level": "C01",
      "title": "חמשת השלבים של פקודה",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "i6vJzOQiuBE"
     },
     {
      "id": "D02",
      "level": "C02",
      "title": "פקודה חדשה: אילו שלבים?",
-     "minutes": 5
+     "minutes": 5,
+     "youtube": "9U4IahqWIic"
     },
     {
      "id": "D03",
      "level": "C03",
      "title": "רכיבי נתיב הנתונים והמרבבים",
-     "minutes": 6
+     "minutes": 6,
+     "youtube": "bWojhxDk9KQ"
+    },
+    {
+     "id": "D04",
+     "level": "C04",
+     "title": "אותות הבקרה: R, lw ו-sw",
+     "minutes": 5,
+     "youtube": "DMULq-PjIO4"
+    },
+    {
+     "id": "D05",
+     "level": "C05",
+     "title": "הסתעפות וקפיצה בנתיב הנתונים",
+     "minutes": 5,
+     "youtube": "PwCpq1Llgpk"
+    },
+    {
+     "id": "D06",
+     "level": "C06",
+     "title": "מ-Single Cycle לצנרת (Pipeline)",
+     "minutes": 5,
+     "youtube": "d9lr8-jUN90"
+    },
+    {
+     "id": "D07",
+     "level": "C07",
+     "title": "בוס: שאלות מבחן אמיתיות",
+     "minutes": 4,
+     "youtube": "qiDHIVPVfS8"
     }
    ]
   }
